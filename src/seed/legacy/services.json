@@ -1,0 +1,88 @@
+[
+  {
+    "id": "ai-automation",
+    "title": "AI & Machine Learning",
+    "tagline": "Transform Operations with Intelligent Automation",
+    "description": "Harness AI and RPA to increase efficiency, accuracy, and scalability across your enterprise operations.",
+    "stats": [
+      "97% of executives see AI transforming their industry",
+      "86% higher productivity",
+      "47% cite data readiness as top challenge"
+    ],
+    "keyBenefits": [
+      "Agentic AI Workflows",
+      "RPA & Process Mining",
+      "MLOps & Model Governance",
+      "Intelligent Document Processing"
+    ]
+  },
+  {
+    "id": "frontend-websites",
+    "title": "Frontend & Websites",
+    "tagline": "Crafting Engaging Digital Experiences",
+    "description": "Build modern, responsive, and performant web interfaces that captivate users and drive conversions.",
+    "stats": [
+      "Faster load times",
+      "Higher engagement",
+      "Responsive design"
+    ],
+    "keyBenefits": [
+      "React & Next.js",
+      "Responsive UI/UX",
+      "SEO Optimization",
+      "Performance Tuning"
+    ]
+  },
+  {
+    "id": "software-development",
+    "title": "Software Development",
+    "tagline": "Build Modern, Scalable Software",
+    "description": "Full-lifecycle software engineering from requirements to deployment using modern Agile and DevOps practices.",
+    "stats": [
+      "40% cycle time reduction",
+      "70% less friction",
+      "Daily deployment cadence"
+    ],
+    "keyBenefits": [
+      "AI-Assisted Development",
+      "Web Development",
+      "Microservices Architecture",
+      "API-First Design",
+      "Cloud-Native Apps"
+    ]
+  },
+  {
+    "id": "digital-transformation",
+    "title": "UI/UX Design",
+    "tagline": "Rewire Your Enterprise for the AI Age",
+    "description": "End-to-end transformation combining strategy, technology, and culture to drive competitive advantage.",
+    "stats": [
+      "Only 30% succeed",
+      "10x CX improvement possible",
+      "Digital-first operating models"
+    ],
+    "keyBenefits": [
+      "Digital Strategy & Roadmap",
+      "Legacy System Modernization",
+      "Change Management",
+      "Data Productization"
+    ]
+  },
+  {
+    "id": "mobile-applications",
+    "title": "Mobile Applications",
+    "tagline": "Design for Immersion, Engineer for Performance",
+    "description": "High-performance native and cross-platform mobile apps with AI-powered personalization and UI/UX Design excellence.",
+    "stats": [
+      "21% growth in m-commerce",
+      "60-120 FPS performance",
+      "5G-ready applications"
+    ],
+    "keyBenefits": [
+      "iOS & Android Development",
+      "UI/UX Design",
+      "Super App Architecture",
+      "AR/VR Integration"
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+-- Generated from src/migrations/20261121_140004_about_bento.ts by scripts/export-netlify-migrations.mjs
+CREATE TABLE "pages_blocks_about_bento_items" (
+  	"_order" integer NOT NULL,
+  	"_parent_id" varchar NOT NULL,
+  	"id" varchar PRIMARY KEY NOT NULL,
+  	"value" varchar,
+  	"label" varchar
+  );
+  
+  CREATE TABLE "pages_blocks_about_bento" (
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"_path" text NOT NULL,
+  	"id" varchar PRIMARY KEY NOT NULL,
+  	"pill" varchar,
+  	"heading" varchar,
+  	"text" varchar,
+  	"footnote" varchar,
+  	"logos_label" varchar,
+  	"block_name" varchar
+  );
+  
+  CREATE TABLE "_pages_v_blocks_about_bento_items" (
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"value" varchar,
+  	"label" varchar,
+  	"_uuid" varchar
+  );
+  
+  CREATE TABLE "_pages_v_blocks_about_bento" (
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"_path" text NOT NULL,
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"pill" varchar,
+  	"heading" varchar,
+  	"text" varchar,
+  	"footnote" varchar,
+  	"logos_label" varchar,
+  	"_uuid" varchar,
+  	"block_name" varchar
+  );
+  
+  ALTER TABLE "pages_blocks_about_bento_items" ADD CONSTRAINT "pages_blocks_about_bento_items_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."pages_blocks_about_bento"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "pages_blocks_about_bento" ADD CONSTRAINT "pages_blocks_about_bento_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."pages"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "_pages_v_blocks_about_bento_items" ADD CONSTRAINT "_pages_v_blocks_about_bento_items_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_pages_v_blocks_about_bento"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "_pages_v_blocks_about_bento" ADD CONSTRAINT "_pages_v_blocks_about_bento_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_pages_v"("id") ON DELETE cascade ON UPDATE no action;
+  CREATE INDEX "pages_blocks_about_bento_items_order_idx" ON "pages_blocks_about_bento_items" USING btree ("_order");
+  CREATE INDEX "pages_blocks_about_bento_items_parent_id_idx" ON "pages_blocks_about_bento_items" USING btree ("_parent_id");
+  CREATE INDEX "pages_blocks_about_bento_order_idx" ON "pages_blocks_about_bento" USING btree ("_order");
+  CREATE INDEX "pages_blocks_about_bento_parent_id_idx" ON "pages_blocks_about_bento" USING btree ("_parent_id");
+  CREATE INDEX "pages_blocks_about_bento_path_idx" ON "pages_blocks_about_bento" USING btree ("_path");
+  CREATE INDEX "_pages_v_blocks_about_bento_items_order_idx" ON "_pages_v_blocks_about_bento_items" USING btree ("_order");
+  CREATE INDEX "_pages_v_blocks_about_bento_items_parent_id_idx" ON "_pages_v_blocks_about_bento_items" USING btree ("_parent_id");
+  CREATE INDEX "_pages_v_blocks_about_bento_order_idx" ON "_pages_v_blocks_about_bento" USING btree ("_order");
+  CREATE INDEX "_pages_v_blocks_about_bento_parent_id_idx" ON "_pages_v_blocks_about_bento" USING btree ("_parent_id");
+  CREATE INDEX "_pages_v_blocks_about_bento_path_idx" ON "_pages_v_blocks_about_bento" USING btree ("_path");
