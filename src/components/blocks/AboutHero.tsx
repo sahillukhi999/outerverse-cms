@@ -27,15 +27,6 @@ export function AboutHero({ block }: { block: BlockOf<'aboutHero'> }) {
           <span data-reveal style={{ display: 'inline-block' }}><Pill text={block.pill} /></span>
           <h1 data-reveal style={{ ['--d' as string]: '.08s' }}><Accent text={block.heading} /></h1>
           {block.text && <p className="ab-sub" data-reveal style={{ ['--d' as string]: '.16s' }}>{block.text}</p>}
-          <div className="ab-btns" data-reveal style={{ ['--d' as string]: '.24s' }}>
-            {block.primaryButton?.label && <SmartLink href={block.primaryButton.url} className="btn btn-o">{block.primaryButton.label}<ArrowUpRight /></SmartLink>}
-            {block.secondaryButton?.label && <SmartLink href={block.secondaryButton.url} className="btn btn-k">{block.secondaryButton.label}</SmartLink>}
-          </div>
-          {!!block.badges?.length && (
-            <ul className="ab-badges" data-reveal style={{ ['--d' as string]: '.32s' }}>
-              {block.badges.map((b, i) => <li key={i}><i />{b.text}</li>)}
-            </ul>
-          )}
         </div>
         <div className="ab-orbit" aria-hidden="true" data-reveal style={{ ['--d' as string]: '.2s' }}>
           <span className="orb r1"><b /></span>
