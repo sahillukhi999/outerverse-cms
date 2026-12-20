@@ -1,12 +1,20 @@
+'use client'
+
+import { useCallback, useState } from 'react'
 import type { Media, Team } from '@/payload-types'
 import { Lines, Pill } from '../ui'
 
-const img = (m: unknown) => (m && typeof m === 'object' ? ((m as Media).sizes?.card?.url || (m as Media).url || '') : '')
-const tones = ['o', 'k', 'c'] as const
+const img = (m: unknown) =>
+  m && typeof m === 'object' ? ((m as Media).sizes?.card?.url || (m as Media).url || '') : ''
 
-const Check = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M3.5 8.5l3 3 6-7" />
+const ChevronLeft = () => (
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12.5 4.5L7 10l5.5 5.5" />
+  </svg>
+)
+const ChevronRight = () => (
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7.5 4.5L13 10l-5.5 5.5" />
   </svg>
 )
 const Mail = () => (
@@ -21,45 +29,141 @@ const LinkedIn = () => (
   </svg>
 )
 
-/** Everyone at once: one portrait card per person, in the theme's orange, black and cream. */
-export function TeamGrid({ pill, heading, text, members }: { pill?: string | null; heading: string; text?: string | null; members: Team[] }) {
+function splitName(name: string): [string, string] {
+  const parts = name.trim().split(/\s+/)
+  if (parts.length <= 1) return [name.trim(), '']
+  return [parts[0], parts.slice(1).join(' ')]
+}
+
+/** Editorial team showcase: centered portrait overlapping oversized black member name, straddling theme-orange controls, and clean bio below. */
+export function TeamGrid({
+  pill,
+  heading,
+  text,
+  members,
+}: {
+  pill?: string | null
+  heading: string
+  text?: string | null
+  members: Team[]
+}) {
+  const [idx, setIdx] = useState(0)
+  const [dir, setDir] = useState<1 | -1>(1)
+
+  const count = members.length
+  const safeIdx = count ? ((idx % count) + count) % count : 0
+
+  const go = useCallback(
+    (next: number, nextDir: 1 | -1) => {
+      if (count <= 1) return
+      setDir(nextDir)
+      setIdx(((next % count) + count) % count)
+    },
+    [count],
+  )
+
+  const prev = useCallback(() => go(safeIdx - 1, -1), [go, safeIdx])
+  const next = useCallback(() => go(safeIdx + 1, 1), [go, safeIdx])
+
+  if (!count) return null
+
+  const member = members[safeIdx]
+  const [leftWord, rightWord] = splitName(member.name)
+  const hasMultiple = count > 1
+  const firstName = leftWord || member.name
+
   return (
-    <section className="team" id="team">
+    <section
+      className="team"
+      id="team"
+      aria-roledescription={hasMultiple ? 'carousel' : undefined}
+      aria-label="Team members"
+      onKeyDown={(e) => {
+        if (!hasMultiple) return
+        if (e.key === 'ArrowLeft') prev()
+        else if (e.key === 'ArrowRight') next()
+      }}
+    >
       <div className="wrap">
         <div className="center" data-reveal>
           <Pill text={pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={heading} /></h2>
+          <h2 className="h2" style={{ marginTop: 16 }}>
+            <Lines text={heading} />
+          </h2>
           {text && <p className="lead">{text}</p>}
         </div>
-        <div className="tm-grid" data-count={members.length}>
-          {members.map((m, i) => (
-            <article key={m.id} className={`tm ${tones[i % 3]}`} data-reveal style={{ ['--d' as string]: `${i * 0.12}s` }}>
-              <div className="tm-photo">
-                <img src={img(m.photo)} alt={m.name} loading="lazy" />
-                <span className="tm-role">{m.role}</span>
-                <span className="tm-no">{String(i + 1).padStart(2, '0')}</span>
-              </div>
-              <div className="tm-body">
-                <h3>{m.name}</h3>
-                {m.credentials && <p className="tm-cred">{m.credentials}</p>}
-                {m.focus && <p className="tm-focus">{m.focus}</p>}
-                {m.bio && <p className="tm-bio">{m.bio}</p>}
-                {!m.bio && !!m.highlights?.length && (
-                  <ul>
-                    {m.highlights.map((h, k) => (
-                      <li key={k}><i><Check /></i><span>{h.text}</span></li>
-                    ))}
-                  </ul>
-                )}
-                {(m.email || m.linkedin) && (
-                  <div className="tm-actions">
-                    {m.email && <a href={`mailto:${m.email}`} className="tm-btn"><Mail />Email {m.name.split(' ')[0]}</a>}
-                    {m.linkedin && <a href={m.linkedin} className="tm-ico" target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`}><LinkedIn /></a>}
-                  </div>
-                )}
-              </div>
-            </article>
-          ))}
+
+        <div className="tm-stage" data-dir={dir} data-reveal style={{ ['--d' as string]: '.1s' }}>
+          <div className="tm-wordmark" aria-hidden="true">
+            <div className={`tm-wordmark-inner${rightWord ? '' : ' is-single'}`} key={member.id}>
+              <span className="tm-w-left">{leftWord}</span>
+              {rightWord && <span className="tm-w-right">{rightWord}</span>}
+            </div>
+          </div>
+
+          <div className="tm-frame">
+            <div className="tm-portrait" key={member.id}>
+              <img src={img(member.photo)} alt={member.name} />
+            </div>
+
+            {hasMultiple && (
+              <>
+                <button
+                  type="button"
+                  className="tm-arrow prev"
+                  onClick={prev}
+                  aria-label="Previous team member"
+                >
+                  <ChevronLeft />
+                </button>
+                <button
+                  type="button"
+                  className="tm-arrow next"
+                  onClick={next}
+                  aria-label="Next team member"
+                >
+                  <ChevronRight />
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="tm-meta" key={member.id} data-dir={dir} aria-live="polite">
+          <p className="tm-attr">{member.role}</p>
+          {member.credentials && <p className="tm-cred">{member.credentials}</p>}
+
+          {member.focus && <p className="tm-focus">{member.focus}</p>}
+          {member.bio ? (
+            <p className="tm-bio">{member.bio}</p>
+          ) : (
+            !!member.highlights?.length && (
+              <p className="tm-bio">{member.highlights.map((h) => h.text).join(' ')}</p>
+            )
+          )}
+
+          {(member.email || member.linkedin) && (
+            <div className="tm-actions">
+              {member.email && (
+                <a href={`mailto:${member.email}`} className="tm-link">
+                  <Mail />
+                  <span>Email</span>
+                </a>
+              )}
+              {member.linkedin && (
+                <a
+                  href={member.linkedin}
+                  className="tm-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${member.name} on LinkedIn`}
+                >
+                  <LinkedIn />
+                  <span>LinkedIn</span>
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>
