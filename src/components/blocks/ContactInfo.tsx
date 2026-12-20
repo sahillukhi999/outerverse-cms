@@ -2,6 +2,12 @@ import { getSettings } from '@/lib/payload'
 import { Lines, Pill, SmartLink } from '../ui'
 import type { BlockOf } from './types'
 
+const ArrowRight = () => (
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 8h10M9 4l4 4-4 4" />
+  </svg>
+)
+
 export async function ContactInfo({ block }: { block: BlockOf<'contactInfo'> }) {
   const s = await getSettings()
   const book = block.bookingLink ? (/^https?:\/\//.test(block.bookingLink) ? block.bookingLink : `https://cal.com/${block.bookingLink.replace(/^\//, '')}`) : ''
@@ -13,7 +19,12 @@ export async function ContactInfo({ block }: { block: BlockOf<'contactInfo'> }) 
           <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
           {block.text && <p className="lead">{block.text}</p>}
           <div className="contact-actions">
-            {book && <SmartLink href={book} className="btn btn-o">Book a free call</SmartLink>}
+            {book && (
+              <SmartLink href={book} className="contact-cta">
+                <span>Book a free call</span>
+                <span className="contact-cta-ico" aria-hidden="true"><ArrowRight /></span>
+              </SmartLink>
+            )}
             {s.email && <SmartLink href={`mailto:${s.email}`} className="btn btn-k">{s.email}</SmartLink>}
           </div>
         </div>
