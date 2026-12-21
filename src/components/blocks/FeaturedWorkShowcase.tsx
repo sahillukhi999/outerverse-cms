@@ -221,7 +221,28 @@ export function FeaturedWorkShowcase({ pill, heading, projects, viewAll }: Props
     const update = () => {
       const vh = window.innerHeight || 900
       const vw = window.innerWidth || 1440
-      const mobile = vw < 768
+      const stacked = vw <= 1024
+
+      if (stacked) {
+        frameRefs.current.forEach((el, i) => {
+          if (!el) return
+          el.style.clipPath = 'none'
+          el.style.setProperty('--p', '1')
+          linkRefs.current[i]?.style.setProperty('--inset', '0px')
+          getCursorState(i).inset = 0
+          if (getCursorState(i).active) handlePointerLeave(i)
+        })
+        if (pinInnerRef.current) {
+          pinInnerRef.current.style.opacity = '1'
+          pinInnerRef.current.style.visibility = 'visible'
+        }
+        if (ctaMoverRef.current) {
+          ctaMoverRef.current.style.transform = 'translate3d(0, 0, 0)'
+          ctaMoverRef.current.style.opacity = '1'
+        }
+        syncHeaderVisibility()
+        return
+      }
 
       frameRefs.current.forEach((el, i) => {
         if (!el) return
@@ -233,7 +254,7 @@ export function FeaturedWorkShowcase({ pill, heading, projects, viewAll }: Props
         const norm = clamp((delta - vh * 0.08) / (vh * 0.42), 0, 1)
         const eased = norm * norm * (3 - 2 * norm)
         const maxInset = Math.max(0, (r.width - r.height) / 2)
-        const inset = mobile ? Math.min(maxInset, r.width * 0.09) * eased : maxInset * eased
+        const inset = maxInset * eased
         const progress = 1 - eased
 
         el.style.clipPath = `inset(0 ${inset.toFixed(1)}px 0 ${inset.toFixed(1)}px)`
@@ -376,6 +397,10 @@ export function FeaturedWorkShowcase({ pill, heading, projects, viewAll }: Props
                           imageAlt={p.imageAlt}
                         />
                       </div>
+                    </div>
+                    <div className="fw-mobile-meta">
+                      <h3 className="fw-mobile-title">{p.title}</h3>
+                      {p.practice && <span className="fw-mobile-type">{p.practice}</span>}
                     </div>
                   </SmartLink>
 

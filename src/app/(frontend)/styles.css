@@ -5090,15 +5090,93 @@ body.loaded.in-fw header:not(.open) {
   50% { left: 68%; }
 }
 
+.fw-mobile-meta {
+  display: none;
+}
+
 @media (max-width: 1024px) {
-  .fwa-voice-wing {
+  .fw {
+    --fw-hold: 0px;
+  }
+  .fw-pin {
+    position: static;
+    height: auto;
+    margin-bottom: 0;
+    padding: clamp(72px, 10vw, 104px) clamp(24px, 6vw, 48px) 0;
+    pointer-events: auto;
+  }
+  .fw-pin-inner {
+    opacity: 1 !important;
+    visibility: visible !important;
+    max-width: 720px;
+  }
+  .fw-h2 {
+    font-size: clamp(42px, 6.8vw, 60px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+  .fw-track {
+    gap: clamp(72px, 9vw, 96px);
+    padding: clamp(72px, 10vw, 104px) clamp(36px, 7vw, 64px) 0;
+  }
+  .fw-item {
+    min-height: 0;
+  }
+  .fw-item-pin {
+    position: static;
+  }
+  .fw-link {
+    width: 100%;
+    max-width: 680px;
+  }
+  .fw-card-frame {
+    height: auto;
+    aspect-ratio: 1 / 0.88;
+    clip-path: none !important;
+    cursor: auto;
+  }
+  .fw-side,
+  .fw-cursor,
+  .fwa-voice-wing,
+  .fwa-vision-box.is-left,
+  .fwa-vision-box.is-right {
     display: none;
+  }
+  .fwa-photo {
+    padding: 20px;
   }
   .fwa-browser {
-    width: 86%;
+    width: 90%;
   }
-  .fw-side {
-    display: none;
+  .fw-mobile-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 5px;
+    margin-top: 16px;
+  }
+  .fw-mobile-title {
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: #fff;
+  }
+  .fw-mobile-type {
+    font-size: 11.5px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+  }
+  .fw-cta-zone {
+    padding: clamp(56px, 8vw, 84px) var(--pad) clamp(76px, 10vw, 112px);
+  }
+  .fw-cta-mover {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -5112,33 +5190,25 @@ body.loaded.in-fw header:not(.open) {
 }
 
 @media (max-width: 767px) {
-  .fw {
-    --fw-h: clamp(290px, 42svh, 350px);
-    --fw-w: calc(100vw - 32px);
-    --fw-hold: clamp(140px, 24svh, 210px);
+  .fw-pin {
+    padding: 64px 20px 0;
   }
   .fw-h2 {
-    font-size: clamp(38px, 11vw, 56px);
+    font-size: clamp(34px, 9.2vw, 44px);
+    line-height: 1.06;
   }
   .fw-track {
-    gap: 96px;
-    padding: 86svh 16px 88px;
+    gap: 56px;
+    padding: 64px 18px 0;
   }
-  .fw-card-frame {
-    clip-path: inset(0 0px 0 0px);
-  }
-  .fw-cursor {
-    display: none;
+  .fw-link {
+    max-width: none;
   }
   .fwa-photo {
-    padding: 16px;
+    padding: 14px;
   }
   .fwa-browser {
-    width: 92%;
-  }
-  .fwa-vision-box.is-left,
-  .fwa-vision-box.is-right {
-    display: none;
+    width: 94%;
   }
   .fwa-wave {
     height: 80px;
@@ -5152,8 +5222,18 @@ body.loaded.in-fw header:not(.open) {
     font-size: 10.5px;
     gap: 8px;
   }
+  .fw-mobile-meta {
+    gap: 4px;
+    margin-top: 14px;
+  }
+  .fw-mobile-title {
+    font-size: 19px;
+  }
+  .fw-mobile-type {
+    font-size: 11px;
+  }
   .fw-cta-zone {
-    padding: 8px 16px 88px;
+    padding: 56px 18px 80px;
   }
 }
 
