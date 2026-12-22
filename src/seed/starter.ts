@@ -376,7 +376,7 @@ export async function importContent(c: Ctx, covers: Record<string, number>, ids:
     slug: 'site-settings',
     data: {
       siteName: 'OuterVerse', logo, showLoader: true,
-      nav: [{ label: 'About', url: '/about' }, { label: 'Services', url: '/services' }, { label: 'Work', url: '/projects' }, { label: 'Contact', url: '/contact' }],
+      nav: [{ label: 'About', url: '/about' }, { label: 'Services', url: '/services' }, { label: 'Products', url: '/products' }, { label: 'Work', url: '/projects' }, { label: 'Contact', url: '/contact' }],
       headerButtonLabel: 'Book a free call', headerButtonUrl: '/contact',
       email: SITE.contact.email, phone: SITE.contact.phone, location: SITE.contact.addresses.join(' • '),
       socials: [],
