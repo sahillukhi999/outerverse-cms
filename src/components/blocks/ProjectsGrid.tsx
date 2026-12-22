@@ -1,30 +1,59 @@
-import { getPayloadClient } from '@/lib/payload'
+import { getPayloadClient, mediaAlt, mediaUrl } from '@/lib/payload'
+import type { Media } from '@/payload-types'
 import type { Where } from 'payload'
-import { Lines, Pill } from '../ui'
-import { ProjectsExplorer, type PItem } from './ProjectsExplorer'
+import { WorkCanvas, type WorkTile } from './WorkCanvas'
 import type { BlockOf } from './types'
+
+function aspectOf(m: number | Media | null | undefined): number {
+  if (!m || typeof m === 'number' || !m.width || !m.height) return 16 / 10
+  return Math.max(0.75, Math.min(2.15, m.width / m.height))
+}
 
 export async function ProjectsGrid({ block }: { block: BlockOf<'projectsGrid'> }) {
   const payload = await getPayloadClient()
   const where: Where | undefined = block.practice ? { practice: { equals: block.practice } } : undefined
   const { docs } = await payload.find({ collection: 'projects', where, sort: 'order', limit: 200, depth: 1 })
-  const items: PItem[] = docs.map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    practice: p.practice || '',
-    summary: p.summary,
-    status: p.status || '',
-  }))
-  const featured = docs.filter((p) => p.featured).map((p) => p.slug)
-  return (
-    <section className="pgrid-section">
-      <div className="wrap">
-        <div className="center" data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
-        </div>
-        <ProjectsExplorer items={items} featured={featured} featuredHeading={block.featuredHeading || 'Featured case studies'} moreHeading={block.moreHeading || 'More projects'} />
-      </div>
-    </section>
-  )
+
+  const mapped: WorkTile[] = docs.map((p) => {
+    const img = mediaUrl(p.image, 'card') || mediaUrl(p.image)
+    return {
+      id: p.id,
+      slug: p.slug,
+      title: p.title,
+      practice: p.practice || '',
+      summary: p.summary,
+      status: p.status || '',
+      featured: Boolean(p.featured),
+      imageUrl: img || undefined,
+      imageAlt: mediaAlt(p.image) || p.title,
+      aspectRatio: aspectOf(p.image),
+    }
+  })
+
+  // Place the strongest flagship visuals across the initial center viewport while alternating photos and bespoke plates.
+  const photos = mapped.filter((x) => Boolean(x.imageUrl))
+  const art = mapped.filter((x) => !x.imageUrl)
+  const heroSlugs = ['ai-voice-agent-platform', 'radiographic-weld-inspection']
+  const flagshipArt = heroSlugs.map((slug) => art.find((x) => x.slug === slug)).filter((x): x is WorkTile => Boolean(x))
+  const restArt = art.filter((x) => !heroSlugs.includes(x.slug))
+  const orderedArt = [...flagshipArt, ...restArt]
+
+  const ranked: WorkTile[] = []
+  let pi = 0
+  let ai = 0
+  while (pi < photos.length || ai < orderedArt.length) {
+    if (pi < photos.length) ranked.push(photos[pi++])
+    if (pi < photos.length) ranked.push(photos[pi++])
+    if (ai < orderedArt.length) ranked.push(orderedArt[ai++])
+  }
+
+  // Shift so the flagship Voice AI / Jewelry ERP cluster opens right at the center of the 5x7 grid.
+  const centerIdx = Math.floor((ranked.length >= 15 ? 5 : 3) / 2) * Math.max(7, Math.ceil(ranked.length / (ranked.length >= 15 ? 5 : 3))) + Math.floor(Math.max(7, Math.ceil(ranked.length / (ranked.length >= 15 ? 5 : 3))) / 2)
+  const heroIdx = ranked.findIndex((x) => x.slug === 'ai-voice-agent-platform')
+  if (heroIdx >= 0 && ranked.length > 0) {
+    const shift = (heroIdx - centerIdx + ranked.length * 4) % ranked.length
+    ranked.push(...ranked.splice(0, shift))
+  }
+
+  return <WorkCanvas items={ranked} heading={block.heading || 'Selected work'} />
 }
