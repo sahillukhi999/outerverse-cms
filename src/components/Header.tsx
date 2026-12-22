@@ -1,39 +1,245 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { SmartLink } from './ui'
 
-type Props = { siteName: string; logoUrl?: string; nav: { label: string; url: string }[]; button?: { label?: string | null; url?: string | null } }
+type Props = {
+  siteName: string
+  logoUrl?: string
+  nav: { label: string; url: string }[]
+  button?: { label?: string | null; url?: string | null }
+  email?: string | null
+  headquarters: string
+  projectCount: number
+}
 
-export function Header({ siteName, logoUrl, nav, button }: Props) {
+const CLOSED = { w: 185, h: 32 }
+const PANEL_MAX = 540
+/** The two curved shoulders (19px each) sit outside the panel. */
+const SHOULDERS = 38
+const CLOSE_DELAY = 240
+
+/** Hover opens and closes the notch on desktop only. On tablets and phones it is tap to open, and stays open until closed. */
+const hoverDriven = (e: React.PointerEvent) =>
+  e.pointerType === 'mouse' && matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1025px)').matches
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t
+
+/** Notch outline: flares out of the top edge, then rounds in at the bottom. Radii grow as it opens. */
+function notchPath(w: number, h: number, open: number) {
+  const s = lerp(6, 19, open)
+  const r = Math.min(lerp(14, 24, open), h - s)
+  const p = [
+    `M0 0Q${s} 0 ${s} ${s}`,
+    `L${s} ${h - r}Q${s} ${h} ${s + r} ${h}`,
+    `L${w - s - r} ${h}Q${w - s} ${h} ${w - s} ${h - r}`,
+    `L${w - s} ${s}Q${w - s} 0 ${w} 0Z`,
+  ]
+  return p.join('')
+}
+
+const istFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+
+/** Current time in India, whatever the visitor's own time zone. Empty until mounted so server and client HTML match. */
+function useIndiaTime() {
+  const [time, setTime] = useState('')
+  useEffect(() => {
+    const tick = () => setTime(istFormat.format(new Date()))
+    tick()
+    const id = setInterval(tick, 1000)
+    return () => clearInterval(id)
+  }, [])
+  return time
+}
+
+const Icon = ({ d }: { d: string }) => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+)
+
+/** Site-wide navigation: a notch at the top centre that springs open on hover, tap or keyboard focus. */
+export function Header({ siteName, logoUrl, nav, button, email, headquarters, projectCount }: Props) {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const time = useIndiaTime()
   const pathname = usePathname()
+
+  const rootRef = useRef<HTMLElement>(null)
+  const pathRef = useRef<SVGPathElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const tapRef = useRef<HTMLButtonElement>(null)
+  const openRef = useRef(false)
+  const wakeRef = useRef<() => void>(() => {})
+  const closeTimer = useRef(0)
+  const copyTimer = useRef(0)
+  const ignoreFocus = useRef(false)
+
   // Section links like #team only exist on the homepage, so point them there from other pages.
   const fix = (u?: string | null) => (u && u.startsWith('#') && pathname !== '/' ? `/${u}` : u || '#')
+  const isCurrent = (u: string) => u !== '/' && u.startsWith('/') && (pathname === u || pathname.startsWith(`${u}/`))
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(scrollY > 10)
-    onScroll()
-    addEventListener('scroll', onScroll, { passive: true })
-    return () => removeEventListener('scroll', onScroll)
+  const show = useCallback((next: boolean) => {
+    clearTimeout(closeTimer.current)
+    openRef.current = next
+    setOpen(next)
+    wakeRef.current()
   }, [])
-  useEffect(() => setOpen(false), [pathname])
+  const closeSoon = useCallback(() => {
+    clearTimeout(closeTimer.current)
+    closeTimer.current = window.setTimeout(() => show(false), CLOSE_DELAY)
+  }, [show])
+  /** Close from inside the panel, handing keyboard focus back to the notch without reopening it. */
+  const collapse = () => {
+    if (rootRef.current?.contains(document.activeElement)) {
+      ignoreFocus.current = true
+      tapRef.current?.focus({ preventScroll: true })
+      ignoreFocus.current = false
+    }
+    show(false)
+  }
+
+  useEffect(() => show(false), [pathname, show])
+
+  // Spring that drives width, height, outline and panel fade together.
+  useEffect(() => {
+    const root = rootRef.current, path = pathRef.current, panel = panelRef.current
+    if (!root || !path || !panel) return
+    const svg = path.ownerSVGElement!
+    const still = matchMedia('(prefers-reduced-motion: reduce)')
+    const omega = (2 * Math.PI) / 0.42
+    const damping = 0.78
+    let x = openRef.current ? 1 : 0, v = 0, raf = 0, last = 0
+    let full = { w: PANEL_MAX + SHOULDERS, h: 166 }
+
+    const draw = () => {
+      const w = lerp(CLOSED.w, full.w, x), h = lerp(CLOSED.h, full.h, x)
+      root.style.width = `${w.toFixed(2)}px`
+      root.style.height = `${h.toFixed(2)}px`
+      svg.setAttribute('viewBox', `0 0 ${w.toFixed(2)} ${h.toFixed(2)}`)
+      path.setAttribute('d', notchPath(w, h, x))
+      // Content only appears once there is room for it; the closed label leaves first.
+      const k = Math.max(0, Math.min(1, (x - 0.55) / 0.4))
+      const fade = k * k * (3 - 2 * k)
+      panel.style.opacity = fade.toFixed(3)
+      panel.style.filter = fade < 1 ? `blur(${((1 - fade) * 6).toFixed(2)}px)` : ''
+      panel.style.transform = `translateX(-50%) scale(${(0.94 + 0.06 * fade).toFixed(4)})`
+      if (tapRef.current) tapRef.current.style.opacity = Math.max(0, Math.min(1, 1 - x / 0.3)).toFixed(3)
+    }
+    const step = (now: number) => {
+      const target = openRef.current ? 1 : 0
+      let dt = Math.min(0.1, last ? (now - last) / 1000 : 1 / 60)
+      last = now
+      for (; dt > 0; dt -= 1 / 240) {
+        const t = Math.min(dt, 1 / 240)
+        v += (omega * omega * (target - x) - 2 * damping * omega * v) * t
+        x += v * t
+      }
+      const settled = still.matches || (Math.abs(target - x) < 0.001 && Math.abs(v) < 0.01)
+      if (settled) { x = target; v = 0 }
+      draw()
+      raf = settled ? 0 : requestAnimationFrame(step)
+      if (settled) last = 0
+    }
+    const wake = () => { raf ||= requestAnimationFrame(step) }
+    const measure = () => {
+      const w = Math.min(PANEL_MAX, document.documentElement.clientWidth - 16 - SHOULDERS)
+      panel.style.width = `${w}px`
+      full = { w: w + SHOULDERS, h: panel.offsetHeight }
+      wake()
+    }
+    const onOutside = (e: PointerEvent) => {
+      if (openRef.current && !root.contains(e.target as Node)) show(false)
+    }
+
+    wakeRef.current = wake
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(panel)
+    addEventListener('resize', measure)
+    addEventListener('pointerdown', onOutside)
+    return () => {
+      cancelAnimationFrame(raf)
+      wakeRef.current = () => {}
+      ro.disconnect()
+      removeEventListener('resize', measure)
+      removeEventListener('pointerdown', onOutside)
+      clearTimeout(closeTimer.current)
+      clearTimeout(copyTimer.current)
+    }
+  }, [show])
+
+  const copyEmail = async () => {
+    if (!email) return
+    try {
+      await navigator.clipboard.writeText(email)
+    } catch {
+      location.href = `mailto:${email}`
+      return
+    }
+    setCopied(true)
+    clearTimeout(copyTimer.current)
+    copyTimer.current = window.setTimeout(() => setCopied(false), 1800)
+  }
 
   return (
-    <header id="hdr" className={`${scrolled ? 'scrolled' : ''}${open ? ' open' : ''}`}>
-      <div className="wrap nav">
-        <SmartLink href="/" className="logo" aria-label={`${siteName} home`}>
-          {logoUrl && <img src={logoUrl} alt="" />}
-          {siteName}
-        </SmartLink>
-        <ul>
-          {nav.map((n, i) => (
-            <li key={i}><SmartLink href={fix(n.url)} onClick={() => setOpen(false)}>{n.label}</SmartLink></li>
-          ))}
-        </ul>
-        {button?.label && <SmartLink href={fix(button.url)} className="btn btn-o">{button.label}</SmartLink>}
-        <button className="menu-btn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(!open)}><span /></button>
+    <header
+      id="hdr"
+      ref={rootRef}
+      className={open ? 'open' : undefined}
+      onPointerEnter={(e) => { if (hoverDriven(e)) show(true) }}
+      onPointerLeave={(e) => { if (hoverDriven(e)) closeSoon() }}
+      onFocus={() => { if (!ignoreFocus.current) show(true) }}
+      onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) closeSoon() }}
+      onKeyDown={(e) => { if (e.key === 'Escape' && open) collapse() }}
+    >
+      <svg className="nt-shape" viewBox={`0 0 ${CLOSED.w} ${CLOSED.h}`} preserveAspectRatio="none" aria-hidden="true">
+        <path ref={pathRef} d={notchPath(CLOSED.w, CLOSED.h, 0)} />
+      </svg>
+
+      <button ref={tapRef} type="button" className="nt-tap" aria-expanded={open} aria-controls="nt-panel" aria-label="Open menu" onClick={() => show(true)}>
+        <span className="nt-tap-name">{siteName}</span>
+        <span className="nt-tap-time">{time || '--:--'} IST</span>
+      </button>
+
+      <div id="nt-panel" ref={panelRef} className="nt-panel" inert={!open}>
+        <div className="nt-top">
+          <SmartLink href="/" className="nt-tab nt-brand" aria-label={`${siteName} home`} aria-current={pathname === '/' ? 'page' : undefined}>
+            {logoUrl && <img src={logoUrl} alt="" />}
+            {siteName}
+          </SmartLink>
+          <nav className="nt-links" aria-label="Primary">
+            {nav.map((n, i) => (
+              <SmartLink key={i} href={fix(n.url)} className="nt-tab" aria-current={isCurrent(n.url) ? 'page' : undefined} onClick={() => show(false)}>
+                {n.label}
+              </SmartLink>
+            ))}
+          </nav>
+          <button type="button" className="nt-shut" aria-label="Close menu" onClick={collapse}>
+            <Icon d="M12 19V5M6 11l6-6 6 6" />
+          </button>
+        </div>
+
+        <div className="nt-main">
+          <div className="nt-clock">
+            <p className="nt-time"><time>{time || '--:--'}</time><small>IST</small></p>
+            <p className="nt-where">{headquarters}</p>
+          </div>
+          <div className="nt-pills">
+            {button?.label && (
+              <SmartLink href={fix(button.url)} className="nt-pill nt-go" onClick={() => show(false)}>
+                <Icon d="M21 3 3 10.6l7.4 3 3 7.4L21 3zM10.4 13.6 21 3" />
+                {button.label}
+              </SmartLink>
+            )}
+            {email && (
+              <button type="button" className="nt-pill" onClick={copyEmail}>
+                <Icon d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" />
+                <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
+              </button>
+            )}
+          </div>
+        </div>
       </div>
     </header>
   )
