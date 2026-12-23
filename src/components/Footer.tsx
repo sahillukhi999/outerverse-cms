@@ -1,7 +1,5 @@
 import type { SiteSetting } from '@/payload-types'
-import { getPayloadClient, mediaUrl } from '@/lib/payload'
 import { Lines, SmartLink } from './ui'
-import { Ribbon } from './Ribbon'
 import { flags } from './blocks/LocationArt'
 
 const ArrowRight = () => (
@@ -22,20 +20,13 @@ function splitHeading(text: string): { lead: string; main: string } | null {
   return null
 }
 
-export async function Footer({ s }: { s: SiteSetting }) {
-  const payload = await getPayloadClient()
-  const services = (await payload.find({ collection: 'services', sort: 'order', limit: 16, depth: 0 })).docs.map((x) => ({
-    name: x.name,
-    icon: x.icon,
-    color: x.color,
-  }))
+export function Footer({ s }: { s: SiteSetting }) {
   const customLabel = s.footerButtonLabel?.trim()
   const ctaLabel = !customLabel || customLabel === s.email || customLabel.includes('@') ? 'Start a project' : customLabel
   const ctaUrl =
     s.footerButtonUrl && !s.footerButtonUrl.startsWith('mailto:')
       ? s.footerButtonUrl
       : s.headerButtonUrl || '/contact'
-  const ribbon = (s.ribbonImages || []).map((m) => mediaUrl(m, 'thumb')).filter(Boolean)
   const parts = s.footerHeading ? splitHeading(s.footerHeading) : null
 
   return (
@@ -84,7 +75,6 @@ export async function Footer({ s }: { s: SiteSetting }) {
             </div>
           )}
         </div>
-        {(!!services.length || !!ribbon.length) && <Ribbon images={ribbon} services={services} />}
         {!!s.footerLocations?.length && (
           <div className="wrap fl">
             {s.footerLocations.map((l, i) => (
