@@ -38,7 +38,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const s = await getSettings()
   const logoUrl = mediaUrl(s.logo, 'thumb') || mediaUrl(s.logo)
   const { totalDocs: projectCount } = await (await getPayloadClient()).count({ collection: 'projects' })
-  const hqCity = s.footerLocations?.find((l) => l.flag === 'in')?.city
   return (
     <html lang="en">
       <head>
@@ -58,7 +57,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           nav={(s.nav || []).map((n) => ({ label: n.label, url: n.url }))}
           button={{ label: s.headerButtonLabel, url: s.headerButtonUrl }}
           email={s.email}
-          headquarters={`${hqCity ? `${hqCity}, ` : ''}India`}
           projectCount={projectCount}
         />
         <main id="top">{children}</main>

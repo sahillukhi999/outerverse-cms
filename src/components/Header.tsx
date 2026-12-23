@@ -1,6 +1,7 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import { localTime, type LocalTime } from '@/lib/localTime'
 import { SmartLink } from './ui'
 
 type Props = {
@@ -9,7 +10,6 @@ type Props = {
   nav: { label: string; url: string }[]
   button?: { label?: string | null; url?: string | null }
   email?: string | null
-  headquarters: string
   projectCount: number
 }
 
@@ -38,18 +38,19 @@ function notchPath(w: number, h: number, open: number) {
   return p.join('')
 }
 
-const istFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-
-/** Current time in India, whatever the visitor's own time zone. Empty until mounted so server and client HTML match. */
-function useIndiaTime() {
-  const [time, setTime] = useState('')
+/** The visitor's own local time. Empty until mounted, because the server cannot know their time zone. */
+function useLocalTime() {
+  const [now, setNow] = useState<LocalTime>({ time: '', zone: '', place: '' })
   useEffect(() => {
-    const tick = () => setTime(istFormat.format(new Date()))
+    const tick = () => {
+      const next = localTime()
+      setNow((cur) => (cur.time === next.time && cur.zone === next.zone && cur.place === next.place ? cur : next))
+    }
     tick()
     const id = setInterval(tick, 1000)
     return () => clearInterval(id)
   }, [])
-  return time
+  return now
 }
 
 const Icon = ({ d }: { d: string }) => (
@@ -59,10 +60,10 @@ const Icon = ({ d }: { d: string }) => (
 )
 
 /** Site-wide navigation: a notch at the top centre that springs open on hover, tap or keyboard focus. */
-export function Header({ siteName, logoUrl, nav, button, email, headquarters, projectCount }: Props) {
+export function Header({ siteName, logoUrl, nav, button, email, projectCount }: Props) {
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
-  const time = useIndiaTime()
+  const { time, zone, place } = useLocalTime()
   const pathname = usePathname()
 
   const rootRef = useRef<HTMLElement>(null)
@@ -199,7 +200,7 @@ export function Header({ siteName, logoUrl, nav, button, email, headquarters, pr
 
       <button ref={tapRef} type="button" className="nt-tap" aria-expanded={open} aria-controls="nt-panel" aria-label="Open menu" onClick={() => show(true)}>
         <span className="nt-tap-name">{siteName}</span>
-        <span className="nt-tap-time">{time || '--:--'} IST</span>
+        <span className="nt-tap-time">{time || '--:--'}{zone.length <= 5 && ` ${zone}`}</span>
       </button>
 
       <div id="nt-panel" ref={panelRef} className="nt-panel" inert={!open}>
@@ -222,8 +223,8 @@ export function Header({ siteName, logoUrl, nav, button, email, headquarters, pr
 
         <div className="nt-main">
           <div className="nt-clock">
-            <p className="nt-time"><time>{time || '--:--'}</time><small>IST</small></p>
-            <p className="nt-where">{headquarters}</p>
+            <p className="nt-time"><time>{time || '--:--'}</time><small>{zone}</small></p>
+            <p className="nt-where">{place ? `Your local time, ${place}` : 'Your local time'}</p>
           </div>
           <div className="nt-pills">
             {button?.label && (
