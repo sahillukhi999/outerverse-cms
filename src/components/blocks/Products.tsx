@@ -22,7 +22,7 @@ export async function Products({ block }: { block: BlockOf<'products'> }) {
               {p.tag && <span className={`pill tag${p.tagStyle === 'dark' ? ' dark' : ''}`}>{p.tag}</span>}
               <div className="img"><img src={mediaUrl(p.image, 'card')} alt={mediaAlt(p.image)} /></div>
               <h3>{p.name}</h3>
-              <p>{p.description}</p>
+              <p>{p.description.split('\n')[0]}</p>
               {p.link && (
                 <SmartLink className="more" href={p.link}>
                   {p.linkLabel || 'View product'} <span className="arrow"><ArrowUpRight /></span>

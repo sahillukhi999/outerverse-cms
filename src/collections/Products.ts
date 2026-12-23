@@ -14,7 +14,7 @@ export const Products: CollectionConfig = {
   hooks: { afterChange: [revalidateSite], afterDelete: [revalidateSite] },
   fields: [
     { name: 'name', type: 'text', required: true },
-    { name: 'description', type: 'textarea', required: true },
+    { name: 'description', type: 'textarea', required: true, admin: { rows: 6, description: 'First line: one-sentence summary. Each line after it becomes a key point on the Products page.' } },
     { name: 'image', type: 'upload', relationTo: 'media', required: true },
     {
       type: 'row',
