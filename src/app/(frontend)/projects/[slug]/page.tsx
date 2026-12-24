@@ -17,7 +17,7 @@ async function getProject(slug: string) {
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   if (!isConfigured) return {}
   const p = await getProject((await params).slug)
-  if (!p) return {}
+  if (!p) return { title: 'Page not found' }
   return { title: p.title, description: p.summary, openGraph: mediaUrl(p.image, 'large') ? { images: [mediaUrl(p.image, 'large')] } : undefined }
 }
 

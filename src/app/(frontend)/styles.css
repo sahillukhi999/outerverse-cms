@@ -9,6 +9,7 @@
   --dark: #1B1B1B;
   --line: rgba(0, 0, 0, .1);
   --sans: "Geist", system-ui, sans-serif;
+  --display: "Bricolage Grotesque", var(--sans);
   --wrap: 1240px;
   --pad: clamp(20px, 4vw, 40px);
 }
@@ -946,10 +947,6 @@ body.loaded .hero-aside {
   padding: 6px 0
 }
 
-.about-text h2 {
-  margin-top: 18px
-}
-
 .about-text p {
   margin-top: 20px;
   color: var(--mute);
@@ -1228,12 +1225,7 @@ body.loaded .hero-aside {
   color: var(--orange-2)
 }
 
-.pr-right .pill {
-  background: var(--ink)
-}
-
 .pr-right h2 {
-  margin-top: 16px;
   font-size: 22px;
   font-weight: 500;
   line-height: 1.3;
@@ -2301,7 +2293,6 @@ body.no-loader .hero-aside {
 }
 
 .page-header h1 {
-  margin-top: 18px;
   font-size: clamp(40px, 6vw, 84px);
   line-height: 1;
   letter-spacing: -.045em;
@@ -2342,10 +2333,6 @@ body.no-loader .hero-aside {
 
 .ti-left .ti-text {
   order: 2
-}
-
-.ti-text h2 {
-  margin-top: 16px
 }
 
 .ti-text p {
@@ -2957,6 +2944,7 @@ body.no-loader .hero-aside {
 /* contact: the headline finishes with the topic you pick */
 .contact-sec {
   --cf: clamp(40px, 6.7vw, 96px);
+  --ct-col: calc(min(100vw, var(--wrap)) - 2 * var(--pad));
   padding: 84px 0 90px
 }
 
@@ -2973,7 +2961,7 @@ body.no-loader .hero-aside {
   display: flex;
   align-items: flex-end;
   height: calc(var(--cf) * .97);
-  font-size: min(var(--cf), calc((min(100vw, var(--wrap)) - 2 * var(--pad)) / (var(--len) * .5)));
+  font-size: min(var(--cf), calc(var(--ct-col) / (var(--len) * var(--ct-k, .5))));
   transition: color .3s
 }
 
@@ -3120,7 +3108,7 @@ body.no-loader .hero-aside {
     padding: 76px 0 64px
   }
 
-  .ct-end {
+  .contact-sec .ct-end {
     align-items: flex-start;
     height: calc(var(--cf) * 1.94);
     font-size: var(--cf)
@@ -3790,7 +3778,6 @@ body.no-loader .hero-aside {
 }
 
 .ab-hero h1 {
-  margin-top: 22px;
   font-size: clamp(42px, 6.2vw, 92px);
   line-height: .98;
   letter-spacing: -.05em;
@@ -6840,27 +6827,10 @@ body.loaded.in-fw header:not(.open) {
 
 /* ================= Services page v2: dark hero, capability explorer, finder ================= */
 .sh{position:relative;background:#121212;color:#fff;padding:90px 0 100px;overflow:hidden}
-.sh::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.1px,transparent 1.1px);background-size:22px 22px;mask-image:radial-gradient(ellipse at 70% 50%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 70% 50%,#000 20%,transparent 75%);pointer-events:none}
-.sh-grid{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center}
 @media(min-width:1001px){
   .sh{min-height:100svh;display:flex;align-items:center;padding:70px 0 88px}
   .sh-grid{width:100%}
 }
-.sh-eyebrow{display:inline-block;text-transform:uppercase;font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--orange);margin-bottom:22px}
-.sh-h1{font-size:clamp(42px,6.2vw,92px);line-height:.98;letter-spacing:-.05em;font-weight:500}
-.sh-line{display:block;overflow:hidden;padding-bottom:.08em}
-.sh-line>span{display:block;animation:shUp .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.14s + .1s)}
-.sh-line:last-child>span{color:var(--orange)}
-@keyframes shUp{from{transform:translateY(105%)}to{transform:none}}
-.sh-text{margin-top:26px;max-width:520px;font-size:clamp(17px,1.5vw,20px);color:rgba(255,255,255,.68);animation:shFade .8s .5s both}
-.sh-cta{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:22px;animation:shFade .8s .65s both}
-.sh-cta .btn-o:hover{background:#fff;color:var(--ink)}
-.sh-sec{display:inline-flex;align-items:center;gap:7px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px;transition:border-color .2s,color .2s}
-.sh-sec:hover{color:var(--orange);border-color:var(--orange)}
-@keyframes shFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.sh-scroll{position:absolute;left:50%;bottom:26px;width:24px;height:38px;border:1.5px solid rgba(255,255,255,.4);border-radius:14px;transform:translateX(-50%)}
-.sh-scroll i{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:shDot 1.8s infinite}
-@keyframes shDot{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 
 .sh::before {
   content: "";
@@ -6881,84 +6851,46 @@ body.loaded.in-fw header:not(.open) {
   align-items: center
 }
 
-.sh-eyebrow {
-  display: inline-block;
-  text-transform: uppercase;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .18em;
-  color: var(--orange);
-  margin-bottom: 22px
+.sh {
+  --ct-k: .5;
+  --cf: min(116px, calc((100vw - 2 * var(--pad)) / 6));
+  --ct-col: calc(100vw - 2 * var(--pad))
 }
 
 .sh-h1 {
-  font-size: clamp(42px, 6.2vw, 92px);
-  line-height: .98;
-  letter-spacing: -.05em;
+  font-size: var(--cf);
+  line-height: .95;
   font-weight: 500
 }
 
-.sh-line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: .08em
-}
-
-.sh-line>span {
-  display: block;
-  animation: shUp .9s cubic-bezier(.2, .8, .2, 1) both;
-  animation-delay: calc(var(--i)*.14s + .1s)
-}
-
-.sh-line:last-child>span {
-  color: var(--orange)
-}
-
-@keyframes shUp {
-  from {
-    transform: translateY(105%)
-  }
-
-  to {
-    transform: none
-  }
-}
-
-.sh-text {
-  margin-top: 26px;
-  max-width: 520px;
-  font-size: clamp(17px, 1.5vw, 20px);
-  color: rgba(255, 255, 255, .68);
+.sh-foot {
+  margin-top: 32px;
   animation: shFade .8s .5s both
 }
 
-.sh-cta {
-  margin-top: 34px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 22px;
-  animation: shFade .8s .65s both
+.sh-text {
+  max-width: 420px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .72);
+  text-wrap: pretty
 }
 
-.sh-cta .btn-o:hover {
+.sh-foot .btn {
+  margin-top: 26px
+}
+
+.sh-foot .btn-o:hover {
   background: #fff;
   color: var(--ink)
 }
 
-.sh-sec {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 500;
-  border-bottom: 1px solid rgba(255, 255, 255, .35);
-  padding-bottom: 2px;
-  transition: border-color .2s, color .2s
-}
-
-.sh-sec:hover {
-  color: var(--orange);
-  border-color: var(--orange)
+@media (min-width:1001px) {
+  .sh {
+    --ct-col: calc((min(100vw, var(--wrap)) - 2 * var(--pad) - 40px) * 6 / 11);
+    --ct-k: .465;
+    --cf: calc(var(--ct-col) / 5.6)
+  }
 }
 
 @keyframes shFade {
@@ -7471,10 +7403,6 @@ body.loaded.in-fw header:not(.open) {
   color: #55514c
 }
 
-.sf .sh-eyebrow {
-  margin-bottom: 16px
-}
-
 .sf-grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -7687,9 +7615,8 @@ body.loaded.in-fw header:not(.open) {
 
 @media(prefers-reduced-motion:reduce) {
 
-  .sh-line>span,
-  .sh-text,
-  .sh-cta,
+  .sh-foot,
+  .ct-swap>span,
   .hg-line,
   .hg-core,
   .cx-bento.is-entering .cx-card,
@@ -9221,4 +9148,172 @@ body:has(.wcanvas) main {
   .lib-sheet {
     transition: none
   }
+}
+
+/* 404: stands alone, without the header and footer */
+body:has(.nf) #hdr,
+body:has(.nf) footer {
+  display: none
+}
+
+.nf {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px var(--pad);
+  text-align: center;
+  color: #fff;
+  background: #121212 radial-gradient(rgba(255, 255, 255, .07) 1.1px, transparent 1.1px) 0 0 / 22px 22px;
+  overflow: hidden
+}
+
+.nf-art {
+  width: min(100%, 940px, 118svh);
+  height: auto;
+  overflow: visible
+}
+
+.nf-four {
+  font: 600 440px/1 var(--display);
+  fill: #fff
+}
+
+.nf-stars {
+  opacity: .5
+}
+
+.nf-orbit {
+  fill: none;
+  stroke: rgba(255, 255, 255, .55);
+  stroke-width: 2;
+  stroke-dasharray: 7 9
+}
+
+/* one satellite drawn twice: the back copy shows while it is behind the planet, the front copy otherwise */
+.nf-sat {
+  offset-path: path("M-270 0A270 74 0 0 1 270 0A270 74 0 0 1-270 0");
+  offset-rotate: 0deg;
+  offset-distance: 68%;
+  animation: nfOrbit 16s linear infinite
+}
+
+.nf-sat.back {
+  opacity: 0;
+  animation: nfOrbit 16s linear infinite, nfBack 16s step-end infinite
+}
+
+.nf-sat.front {
+  animation: nfOrbit 16s linear infinite, nfFront 16s step-end infinite
+}
+
+@keyframes nfOrbit {
+  from {
+    offset-distance: 0%
+  }
+
+  to {
+    offset-distance: 100%
+  }
+}
+
+@keyframes nfBack {
+  0% {
+    opacity: 1
+  }
+
+  50%,
+  100% {
+    opacity: 0
+  }
+}
+
+@keyframes nfFront {
+  0% {
+    opacity: 0
+  }
+
+  50%,
+  100% {
+    opacity: 1
+  }
+}
+
+.nf-blink {
+  animation: nfBlink 1.6s ease-in-out infinite
+}
+
+@keyframes nfBlink {
+  50% {
+    opacity: .2
+  }
+}
+
+.nf h1 {
+  margin-top: 28px;
+  font-size: clamp(36px, 5.4vw, 72px);
+  line-height: 1;
+  letter-spacing: -.03em;
+  font-weight: 500;
+  text-wrap: balance
+}
+
+.nf p {
+  margin-top: 16px;
+  font-size: 18px;
+  color: rgba(255, 255, 255, .72)
+}
+
+.nf .btn {
+  margin-top: 28px
+}
+
+.nf .btn-o:hover {
+  background: #fff;
+  color: var(--ink)
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  .nf-sat.back,
+  .nf-sat.front,
+  .nf-blink {
+    animation: none
+  }
+}
+
+/* headline font: h1 and h2 only, everything else stays in Geist.
+   Bricolage is drawn tighter than Geist at large sizes, so it needs less negative tracking. */
+h1,
+h2 {
+  font-family: var(--display)
+}
+
+.h2,
+.hero h1,
+.cta h2,
+.page-header h1,
+.cta-card h2,
+.proj-hero h1,
+.contact-sec h1,
+.ab-hero h1,
+.fw-h2,
+.sa-head h2,
+.sa-every h2,
+.ww-h2,
+.sh-h1,
+.cx-head h2,
+.sf-head h2,
+.wt-side h2,
+.lib-front h1,
+.lib-info h2 {
+  letter-spacing: -.03em
+}
+
+.proj-sections h2,
+.pr-right h2,
+.rt h1,
+.rt h2 {
+  letter-spacing: -.02em
 }

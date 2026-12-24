@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   if (!isConfigured) return {}
   const { slug } = await params
   const page = await getPage(slug?.join('/') || 'home')
-  if (!page) return {}
+  if (!page) return slug?.length ? { title: 'Page not found' } : {}
   const img = mediaUrl(page.meta?.image)
   return {
     title: slug?.length ? page.meta?.title || page.title : { absolute: page.meta?.title || (await getSettings()).defaultTitle || page.title },
@@ -44,7 +44,6 @@ export default async function Page({ params }: Args) {
     return (
       <section className="page-header dots" style={{ minHeight: '70vh' }}>
         <div className="wrap">
-          <span className="pill">Setup</span>
           <h1>The site is live. Add the content to finish.</h1>
           <p>Open <a href="/admin" style={{ textDecoration: 'underline' }}>/admin</a>, create your admin account, then click <b>Import starter content</b> on the dashboard.</p>
         </div>

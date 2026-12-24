@@ -44,7 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet" />
         <noscript>
           <style>{`#loader{display:none}header,.stage-wrap,.hero-word > span,.hero-aside,[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
         </noscript>
