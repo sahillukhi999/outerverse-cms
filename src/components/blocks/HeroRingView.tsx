@@ -1,6 +1,6 @@
 'use client'
 import React, { useEffect, useRef } from 'react'
-import { Lines, Pill } from '../ui'
+import { ArrowUpRight, RiseLines, SmartLink } from '../ui'
 import type { BlockOf } from './types'
 import type { Media, Service } from '@/payload-types'
 import { ServiceIcon } from '../ServiceIcon'
@@ -8,7 +8,20 @@ import { slugify } from '@/lib/slug'
 
 const url = (m: unknown) => (m && typeof m === 'object' ? ((m as Media).sizes?.thumb?.url || (m as Media).url || '') : '')
 
-export function HeroRingView({ block, services }: { block: BlockOf<'heroRing'>; services: Service[] }) {
+/** Long names, or names with one long word, get the smaller size so they never touch the card edge. */
+const isLong = (name: string) => name.length > 22 || name.split(/\s+/).some((w) => w.length > 9)
+
+type Props = {
+  block: BlockOf<'heroRing'>
+  services: Service[]
+  button?: { label?: string | null; url?: string | null }
+}
+
+export function HeroRingView({ block, services, button }: Props) {
+  const lines = (block.heading || '').split('\n').map((l) => l.trim()).filter(Boolean)
+  // A long first line over a short second one leaves room for the intro beside it on wide screens.
+  const split = lines.length === 2 && lines[0].length <= 30 && lines[1].length <= lines[0].length * 0.72
+
   const stageRef = useRef<HTMLDivElement>(null)
   const ringRef = useRef<HTMLDivElement>(null)
   const tipRef = useRef<HTMLDivElement>(null)
@@ -74,55 +87,57 @@ export function HeroRingView({ block, services }: { block: BlockOf<'heroRing'>; 
   }, [])
 
   return (
-    <section className="hero dots">
-      <div className="wrap hero-head">
-        <Pill text={block.pill} />
-        <h1><Lines text={block.heading} /></h1>
-        {block.subheading && <p className="hero-sub">{block.subheading}</p>}
-      </div>
-
-      {(block.ringHeading || block.ringText) && (
-        <div className="wrap ring-head">
-          {block.ringHeading && <h2>{block.ringHeading}</h2>}
-          {block.ringText && <p>{block.ringText}</p>}
-        </div>
-      )}
-      <div className="stage-wrap">
-        <div className="stage" ref={stageRef} aria-label="Our work, drag to spin">
-          <div className="ring" ref={ringRef}>
-            {services.map((sv, i) => (
-              <div key={sv.id} className={`card svc-card ${sv.color || 'o'}`}>
-                <div className="svc-in">
-                  <div className="face front">
-                    <span className="svc-n">{String(i + 1).padStart(2, '0')}</span>
-                    <b className={sv.name.length > 22 ? 'long' : undefined}>{sv.name}</b>
-                    <div className="svc-techs">
-                      {sv.techs?.length ? (
-                        sv.techs.map((t) => (
-                          <span key={t.id || t.name} className="svc-tech" title={t.name}>
-                            <img src={url(t.logo)} alt={t.name} draggable={false} />
-                          </span>
-                        ))
-                      ) : (
-                        <span className="svc-tech">
-                          {sv.customLogo ? <img src={url(sv.customLogo)} alt="" draggable={false} /> : <ServiceIcon name={sv.icon} size={20} />}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="face back">
-                    <span className="svc-n">{sv.name}</span>
-                    {sv.summary && <p>{sv.summary}</p>}
-                    {!!sv.points?.length && <ul>{sv.points.map((pt) => <li key={pt.id || pt.text}>{pt.text}</li>)}</ul>}
-                    <a className="svc-more" href={`/services#${slugify(sv.name)}`}>Learn more <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-              </div>
-            ))}
+    <section className="hero">
+      <div className="hero-screen">
+        <div className={`wrap hero-head${split ? ' split' : ''}`}>
+          <h1><RiseLines text={block.heading} /></h1>
+          <div className="hero-aside">
+            {block.subheading && <p>{block.subheading}</p>}
+            {button?.label && (
+              <SmartLink href={button.url} className="btn btn-o">
+                {button.label} <ArrowUpRight />
+              </SmartLink>
+            )}
           </div>
         </div>
+
+        <div className="stage-wrap">
+          <div className="stage" ref={stageRef} aria-label="Our work, drag to spin">
+            <div className="ring" ref={ringRef}>
+              {services.map((sv, i) => (
+                <div key={sv.id} className={`card svc-card ${sv.color || 'o'}`}>
+                  <div className="svc-in">
+                    <div className="face front">
+                      <span className="svc-n">{String(i + 1).padStart(2, '0')}</span>
+                      <b className={isLong(sv.name) ? 'long' : undefined}>{sv.name}</b>
+                      <div className="svc-techs">
+                        {sv.techs?.length ? (
+                          sv.techs.map((t) => (
+                            <span key={t.id || t.name} className="svc-tech" title={t.name}>
+                              <img src={url(t.logo)} alt={t.name} draggable={false} />
+                            </span>
+                          ))
+                        ) : (
+                          <span className="svc-tech">
+                            {sv.customLogo ? <img src={url(sv.customLogo)} alt="" draggable={false} /> : <ServiceIcon name={sv.icon} size={20} />}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="face back">
+                      <span className="svc-n">{sv.name}</span>
+                      {sv.summary && <p>{sv.summary}</p>}
+                      {!!sv.points?.length && <ul>{sv.points.map((pt) => <li key={pt.id || pt.text}>{pt.text}</li>)}</ul>}
+                      <a className="svc-more" href={`/services#${slugify(sv.name)}`}>Learn more <span aria-hidden="true">→</span></a>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        {block.dragHint && <p className="spin-hint">{block.dragHint}</p>}
       </div>
-      {block.dragHint && <p className="spin-hint">{block.dragHint}</p>}
 
       {!!block.stats?.length && (
         <div className="wrap">

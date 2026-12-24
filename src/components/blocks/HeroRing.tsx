@@ -1,4 +1,4 @@
-import { getPayloadClient } from '@/lib/payload'
+import { getPayloadClient, getSettings } from '@/lib/payload'
 import type { Service } from '@/payload-types'
 import { HeroRingView } from './HeroRingView'
 import type { BlockOf } from './types'
@@ -10,5 +10,6 @@ export async function HeroRing({ block }: { block: BlockOf<'heroRing'> }) {
     const payload = await getPayloadClient()
     services = (await payload.find({ collection: 'services', sort: 'order', limit: 16, depth: 1 })).docs
   }
-  return <HeroRingView block={block} services={services} />
+  const s = await getSettings()
+  return <HeroRingView block={block} services={services} button={{ label: s.headerButtonLabel, url: s.headerButtonUrl }} />
 }

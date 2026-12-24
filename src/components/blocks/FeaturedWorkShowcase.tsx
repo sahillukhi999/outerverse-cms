@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { Lines, Pill, SmartLink } from '../ui'
+import { ArrowUpRight, Lines, Pill, SmartLink } from '../ui'
 import { FeaturedWorkArt } from './FeaturedWorkArt'
 
 export type ShowcaseProject = {
@@ -21,12 +21,6 @@ type Props = {
   projects: ShowcaseProject[]
   viewAll?: { label?: string | null; url?: string | null } | null
 }
-
-const ArrowRight = () => (
-  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M3 8h10M9 4l4 4-4 4" />
-  </svg>
-)
 
 const CursorArrow = () => (
   <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -335,11 +329,8 @@ export function FeaturedWorkShowcase({ pill, heading, projects, viewAll }: Props
           )}
           {viewAll?.label && viewAll?.url && (
             <div className="fw-cta-zone is-static">
-              <SmartLink href={viewAll.url} className="fw-cta-btn">
-                <span>{viewAll.label}</span>
-                <span className="fw-cta-ico" aria-hidden="true">
-                  <ArrowRight />
-                </span>
+              <SmartLink href={viewAll.url} className="btn btn-w">
+                {viewAll.label} <ArrowUpRight />
               </SmartLink>
             </div>
           )}
@@ -435,11 +426,8 @@ export function FeaturedWorkShowcase({ pill, heading, projects, viewAll }: Props
       {viewAll?.label && viewAll?.url && (
         <div className="fw-cta-zone" ref={ctaZoneRef}>
           <div className="fw-cta-mover" ref={ctaMoverRef}>
-            <SmartLink href={viewAll.url} className="fw-cta-btn">
-              <span>{viewAll.label}</span>
-              <span className="fw-cta-ico" aria-hidden="true">
-                <ArrowRight />
-              </span>
+            <SmartLink href={viewAll.url} className="btn btn-w">
+              {viewAll.label} <ArrowUpRight />
             </SmartLink>
           </div>
         </div>

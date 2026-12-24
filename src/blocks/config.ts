@@ -18,9 +18,9 @@ export const HeroRing: Block = {
   admin: { disableBlockName: true },
   labels: { singular: 'Hero with 3D ring', plural: 'Heroes with 3D ring' },
   fields: [
-    pillField,
+    { name: 'pill', type: 'text', admin: { hidden: true } },
     headingField('We build AI products that businesses run on.'),
-    { name: 'subheading', type: 'textarea' },
+    { name: 'subheading', type: 'textarea', admin: { description: 'One or two short sentences. On wide screens it sits beside the second line of the heading.' } },
     {
       name: 'services',
       type: 'relationship',
@@ -28,8 +28,8 @@ export const HeroRing: Block = {
       hasMany: true,
       admin: { description: 'Services on the spinning ring. Leave empty to show all services, in their order (10–14 works best). Edit them under Content → Services.' },
     },
-    { name: 'ringHeading', type: 'text', admin: { description: 'Small heading above the ring, e.g. What we build' } },
-    { name: 'ringText', type: 'text', admin: { description: 'One line under that heading.' } },
+    { name: 'ringHeading', type: 'text', admin: { hidden: true } },
+    { name: 'ringText', type: 'text', admin: { hidden: true } },
     { name: 'dragHint', type: 'text', defaultValue: 'DRAG TO SPIN' },
     {
       name: 'stats',
@@ -425,7 +425,8 @@ export const ContactInfo: Block = {
   admin: { disableBlockName: true },
   labels: { singular: 'Contact details', plural: 'Contact details' },
   fields: [
-    pillField,
+    // No longer shown in the design. Kept (hidden) so existing content and the database stay as they are.
+    { name: 'pill', type: 'text', admin: { hidden: true } },
     headingField(),
     { name: 'text', type: 'textarea' },
     { name: 'bookingLink', type: 'text', admin: { description: 'Cal.com path, e.g. name/meeting, or a full URL. Shown as a "Book a call" button.' } },

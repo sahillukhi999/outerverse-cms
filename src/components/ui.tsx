@@ -35,6 +35,24 @@ export function Lines({ text }: { text?: string | null }) {
   )
 }
 
+/** Big page headline: each word rises out of its own mask once the page has loaded. */
+export function RiseLines({ text }: { text?: string | null }) {
+  const lines = (text || '').split('\n').map((l) => l.trim()).filter(Boolean)
+  return lines.map((line, l) => (
+    <React.Fragment key={l}>
+      {l > 0 && ' '}
+      <span className="hero-line">
+        {line.split(/\s+/).map((word, w) => (
+          <React.Fragment key={w}>
+            {w > 0 && ' '}
+            <span className="hero-word"><span style={{ '--i': l * 3 + w } as React.CSSProperties}>{word}</span></span>
+          </React.Fragment>
+        ))}
+      </span>
+    </React.Fragment>
+  ))
+}
+
 export const ArrowUpRight = ({ size = 12 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
     <path d="M3 11 11 3M5 3h6v6" />

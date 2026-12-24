@@ -9,8 +9,8 @@ export const HOME = {
   description: 'OuterVerse is an AI and software engineering company in Surat, London, Jordan and Dubai. AI agents, machine learning, CRMs and ERPs, web and mobile apps, and the cloud they run on.',
   hero: {
     pill: 'AI & software engineering · Surat, London, Jordan, Dubai',
-    heading: 'We build the AI, software and automation that run your business.',
-    sub: 'AI agents and voice agents, machine learning and computer vision, CRMs and ERPs, web and mobile apps, and the cloud they run on. One team, from first workshop to production.',
+    heading: 'We build the AI and software\nbusinesses run on.',
+    sub: 'Agents, custom software, apps and the cloud behind them. One team, from first workshop to production.',
   },
   ring: { heading: 'What we build', text: '12 areas, one team. Spin the ring and pick an area to see what we build.' },
   work: {
