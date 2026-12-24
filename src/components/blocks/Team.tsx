@@ -9,5 +9,5 @@ export async function Team({ block }: { block: BlockOf<'team'> }) {
     const payload = await getPayloadClient()
     list = (await payload.find({ collection: 'team', sort: 'order', limit: 30, depth: 1 })).docs
   }
-  return <TeamGrid pill={block.pill} heading={block.heading} text={block.text} members={list} />
+  return <TeamGrid heading={block.heading} text={block.text} members={list} />
 }

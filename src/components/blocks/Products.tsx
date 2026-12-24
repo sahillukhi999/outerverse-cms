@@ -1,6 +1,6 @@
 import { getPayloadClient, mediaAlt, mediaUrl } from '@/lib/payload'
 import type { Product } from '@/payload-types'
-import { ArrowUpRight, Lines, Pill, SmartLink } from '../ui'
+import { ArrowUpRight, Lines, SmartLink } from '../ui'
 import type { BlockOf } from './types'
 
 export async function Products({ block }: { block: BlockOf<'products'> }) {
@@ -13,8 +13,7 @@ export async function Products({ block }: { block: BlockOf<'products'> }) {
     <section className="products dots" id="products">
       <div className="wrap">
         <div className="center" data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+          <h2 className="h2"><Lines text={block.heading} /></h2>
         </div>
         <div className="prod-grid">
           {list.map((p, i) => (

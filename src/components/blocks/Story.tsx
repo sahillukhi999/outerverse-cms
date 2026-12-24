@@ -1,6 +1,6 @@
 import { getPayloadClient, mediaUrl } from '@/lib/payload'
 import type { Team } from '@/payload-types'
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 import type { BlockOf } from './types'
 
 export async function Story({ block }: { block: BlockOf<'story'> }) {
@@ -14,8 +14,7 @@ export async function Story({ block }: { block: BlockOf<'story'> }) {
     <section className="story" id="story">
       <div className="wrap story-grid">
         <div className="story-left" data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+          <h2 className="h2"><Lines text={block.heading} /></h2>
           {!!founders.length && (
             <div className="founders">
               <div className="faces">

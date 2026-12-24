@@ -1,5 +1,5 @@
 import { slugify } from '@/lib/slug'
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 import { WaysArt } from './WaysArt'
 import type { BlockOf } from './types'
 
@@ -13,7 +13,6 @@ export function WaysToWork({ block }: { block: BlockOf<'waysToWork'> }) {
     <section className="ww" id="ways-to-work">
       <div className="wrap ww-layout">
         <div className="ww-head" data-reveal>
-          <Pill text={block.pill} />
           <h2 className="ww-h2">
             <Lines text={block.heading} />
           </h2>

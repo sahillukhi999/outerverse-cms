@@ -1,11 +1,10 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 
 /** A lightweight system graphic: connected nodes around a centre. Tilts gently with the cursor; nodes highlight on hover or focus. */
-export function HeroGraphic({ nodes, centre }: { nodes: string[]; centre: string }) {
+export function HeroGraphic({ nodes, centre, on, onActive: setOn }: { nodes: string[]; centre: string; on: number | null; onActive: (i: number | null) => void }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [on, setOn] = useState<number | null>(null)
   const n = Math.max(nodes.length, 1)
   const pts = nodes.map((label, i) => {
     const a = (-90 + (360 / n) * i) * (Math.PI / 180)

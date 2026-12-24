@@ -1,4 +1,4 @@
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 import type { BlockOf } from './types'
 
 const Shield = () => (
@@ -14,8 +14,7 @@ export function Commitments({ block }: { block: BlockOf<'commitments'> }) {
       <div className="wrap">
         <div className="cm-card" data-reveal>
           <div className="cm-left">
-            <Pill text={block.pill} />
-            <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+            <h2 className="h2"><Lines text={block.heading} /></h2>
             {block.text && <p>{block.text}</p>}
           </div>
           <ul className="cm-list">

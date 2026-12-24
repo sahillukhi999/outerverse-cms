@@ -1,5 +1,5 @@
 import { getPayloadClient, mediaUrl } from '@/lib/payload'
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 import { ServiceIcon } from '../ServiceIcon'
 import { CountUp } from './CountUp'
 import type { BlockOf } from './types'
@@ -30,8 +30,7 @@ export async function AboutBento({ block }: { block: BlockOf<'aboutBento'> }) {
       <div className="wrap">
         <div className="bento-grid">
           <div className="bento-copy" data-reveal>
-            <Pill text={block.pill} />
-            <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+            <h2 className="h2"><Lines text={block.heading} /></h2>
             {block.text && <p>{block.text}</p>}
             {block.footnote && <small>{block.footnote}</small>}
           </div>

@@ -1,15 +1,14 @@
 import { mediaAlt, mediaUrl } from '@/lib/payload'
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 import type { BlockOf } from './types'
 
 export function Gallery({ block }: { block: BlockOf<'gallery'> }) {
   return (
     <section className="gallery-section">
       <div className="wrap">
-        {(block.pill || block.heading) && (
+        {block.heading && (
           <div className="center" data-reveal>
-            <Pill text={block.pill} />
-            {block.heading && <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>}
+            {block.heading && <h2 className="h2"><Lines text={block.heading} /></h2>}
           </div>
         )}
         <div className="gallery">

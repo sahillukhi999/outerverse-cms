@@ -1,6 +1,6 @@
 import { getPayloadClient, mediaUrl } from '@/lib/payload'
 import type { Team } from '@/payload-types'
-import { ArrowUpRight, Lines, Pill, SmartLink } from '../ui'
+import { ArrowUpRight, Lines, SmartLink } from '../ui'
 import type { BlockOf } from './types'
 
 /** Home: a short "who we are" with the leadership as a photo strip (photo, name, title). Full bios live on About. */
@@ -14,8 +14,7 @@ export async function AboutShort({ block }: { block: BlockOf<'aboutShort'> }) {
     <section className="ashort" id="about">
       <div className="wrap ashort-grid">
         <div className="ashort-copy" data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+          <h2 className="h2"><Lines text={block.heading} /></h2>
           {block.text && <p>{block.text}</p>}
           {block.link?.label && <SmartLink href={block.link.url} className="btn btn-k">{block.link.label}<ArrowUpRight /></SmartLink>}
         </div>

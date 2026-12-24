@@ -1,4 +1,4 @@
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 import type { BlockOf } from './types'
 
 const Check = () => (
@@ -13,8 +13,7 @@ export function ProcessSteps({ block }: { block: BlockOf<'processSteps'> }) {
     <section className="psteps dots" id="process">
       <div className="wrap">
         <div className="center" data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+          <h2 className="h2"><Lines text={block.heading} /></h2>
           {block.text && <p className="lead">{block.text}</p>}
         </div>
         <ol className="psteps-list" style={{ ['--cols' as string]: Math.min(steps.length, 4) }}>

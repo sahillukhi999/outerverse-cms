@@ -1,4 +1,4 @@
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 import { CountUp } from './CountUp'
 import type { BlockOf } from './types'
 
@@ -8,9 +8,8 @@ export function NumbersBand({ block }: { block: BlockOf<'numbersBand'> }) {
       <div className="wrap">
         <div className="nb-card" data-reveal>
           <div className="nb-glow" aria-hidden="true" />
-          {(block.pill || block.heading) && (
+          {block.heading && (
             <div className="nb-head">
-              <Pill text={block.pill} />
               {block.heading && <h2 className="h2"><Lines text={block.heading} /></h2>}
             </div>
           )}

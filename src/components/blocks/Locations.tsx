@@ -1,4 +1,4 @@
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 import { flags, landmarks } from './LocationArt'
 import type { BlockOf } from './types'
 
@@ -12,8 +12,7 @@ export function Locations({ block }: { block: BlockOf<'locations'> }) {
     <section className="loc">
       <div className="wrap">
         <div className="center" data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+          <h2 className="h2"><Lines text={block.heading} /></h2>
           {block.text && <p className="lead">{block.text}</p>}
         </div>
         <div className="loc-grid">

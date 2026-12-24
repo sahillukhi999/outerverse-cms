@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { ArrowUpRight, Lines, Pill, SmartLink } from '../ui'
+import { ArrowUpRight, Lines, SmartLink } from '../ui'
 import { FeaturedWorkArt } from './FeaturedWorkArt'
 
 export type ShowcaseProject = {
@@ -16,7 +16,6 @@ export type ShowcaseProject = {
 }
 
 type Props = {
-  pill?: string | null
   heading?: string | null
   projects: ShowcaseProject[]
   viewAll?: { label?: string | null; url?: string | null } | null
@@ -41,7 +40,7 @@ type CursorState = {
 }
 
 /** Scroll-driven showcase: centered text stays fixed behind opaque project plates that rise as squares, widen smoothly at viewport center while keeping constant height, and contract back to squares exiting upward, with a movable VIEW cursor and hover-only side metadata. */
-export function FeaturedWorkShowcase({ pill, heading, projects, viewAll }: Props) {
+export function FeaturedWorkShowcase({ heading, projects, viewAll }: Props) {
   const sectionRef = useRef<HTMLElement | null>(null)
   const pinInnerRef = useRef<HTMLDivElement | null>(null)
   const linkRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -312,18 +311,13 @@ export function FeaturedWorkShowcase({ pill, heading, projects, viewAll }: Props
     }
   }, [projects.length])
 
-  const showPill = Boolean(
-    pill && (!heading || pill.trim().toLowerCase() !== heading.replace(/\s+/g, ' ').trim().toLowerCase()),
-  )
-
   if (!projects.length) {
-    if (!pill && !heading && !viewAll?.label) return null
+    if (!heading && !viewAll?.label) return null
     return (
       <section className="fw fw-empty">
         <div className="wrap center">
-          {showPill && <Pill text={pill} />}
           {heading && (
-            <h2 className="fw-h2" style={showPill ? { marginTop: 18 } : undefined}>
+            <h2 className="fw-h2">
               <Lines text={heading} />
             </h2>
           )}
@@ -344,7 +338,6 @@ export function FeaturedWorkShowcase({ pill, heading, projects, viewAll }: Props
       <div className="fw-stage">
         <div className="fw-pin">
           <div className="fw-pin-inner" ref={pinInnerRef}>
-            {showPill && <Pill text={pill} />}
             {heading && (
               <h2 className="fw-h2">
                 <Lines text={heading} />

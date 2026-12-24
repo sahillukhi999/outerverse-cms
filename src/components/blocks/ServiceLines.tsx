@@ -1,4 +1,4 @@
-import { ArrowUpRight, Lines, Pill, SmartLink } from '../ui'
+import { ArrowUpRight, Lines, SmartLink } from '../ui'
 import type { BlockOf } from './types'
 
 export function ServiceLines({ block }: { block: BlockOf<'serviceLines'> }) {
@@ -6,8 +6,7 @@ export function ServiceLines({ block }: { block: BlockOf<'serviceLines'> }) {
     <section className="sl" id="what-we-do">
       <div className="wrap">
         <div className="center" data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+          <h2 className="h2"><Lines text={block.heading} /></h2>
           {block.text && <p className="lead">{block.text}</p>}
         </div>
         <div className="sl-grid">

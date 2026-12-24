@@ -1,4 +1,4 @@
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 import type { BlockOf } from './types'
 
 export function ChipsBand({ block }: { block: BlockOf<'chipsBand'> }) {
@@ -6,8 +6,7 @@ export function ChipsBand({ block }: { block: BlockOf<'chipsBand'> }) {
     <section className="chips-band">
       <div className="wrap">
         <div className="center" data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+          <h2 className="h2"><Lines text={block.heading} /></h2>
           {block.text && <p className="lead">{block.text}</p>}
         </div>
         <ul className="chips-wall">

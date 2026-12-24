@@ -1,5 +1,5 @@
 import { mediaAlt, mediaUrl } from '@/lib/payload'
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 import type { BlockOf } from './types'
 
 export function PageHeader({ block }: { block: BlockOf<'pageHeader'> }) {
@@ -7,7 +7,6 @@ export function PageHeader({ block }: { block: BlockOf<'pageHeader'> }) {
     <section className="page-header dots">
       <div className="wrap">
         <div className="ph-inner" data-reveal>
-          <Pill text={block.pill} />
           <h1><Lines text={block.heading} /></h1>
           {block.text && <p>{block.text}</p>}
         </div>

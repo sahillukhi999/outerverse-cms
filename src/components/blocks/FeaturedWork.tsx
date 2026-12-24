@@ -23,7 +23,6 @@ export async function FeaturedWork({ block }: { block: BlockOf<'featuredWork'> }
 
   return (
     <FeaturedWorkShowcase
-      pill={block.pill}
       heading={block.heading}
       projects={projects}
       viewAll={block.viewAll}

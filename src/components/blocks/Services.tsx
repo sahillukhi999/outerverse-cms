@@ -1,5 +1,5 @@
 import { mediaUrl } from '@/lib/payload'
-import { ArrowUpRight, Lines, Pill, SmartLink } from '../ui'
+import { ArrowUpRight, Lines, SmartLink } from '../ui'
 import type { BlockOf } from './types'
 
 export function Services({ block }: { block: BlockOf<'services'> }) {
@@ -7,8 +7,7 @@ export function Services({ block }: { block: BlockOf<'services'> }) {
     <section className="services" id="services">
       <div className="wrap">
         <div className="center" data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+          <h2 className="h2"><Lines text={block.heading} /></h2>
         </div>
         <div className="svc-grid">
           {(block.items || []).map((s, i) => (

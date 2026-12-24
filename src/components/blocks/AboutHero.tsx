@@ -1,5 +1,5 @@
 import React from 'react'
-import { Pill, SmartLink, ArrowUpRight } from '../ui'
+import { SmartLink, ArrowUpRight } from '../ui'
 import type { BlockOf } from './types'
 
 /** "*word*" in the heading becomes an orange highlight. */
@@ -24,7 +24,6 @@ export function AboutHero({ block }: { block: BlockOf<'aboutHero'> }) {
       <div className="ab-glow" aria-hidden="true" />
       <div className="wrap ab-hero-grid">
         <div className="ab-hero-copy">
-          <span data-reveal style={{ display: 'inline-block' }}><Pill text={block.pill} /></span>
           <h1 data-reveal style={{ ['--d' as string]: '.08s' }}><Accent text={block.heading} /></h1>
           {block.text && <p className="ab-sub" data-reveal style={{ ['--d' as string]: '.16s' }}>{block.text}</p>}
         </div>

@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { Lines, Pill, SmartLink } from '../ui'
+import { Lines, SmartLink } from '../ui'
 import type { BlockOf } from './types'
 import type { Media } from '@/payload-types'
 
@@ -22,7 +22,6 @@ export function Practices({ block }: { block: BlockOf<'practices'> }) {
           {d.link?.label && <SmartLink href={d.link.url}>{d.link.label}</SmartLink>}
         </div>
         <div className="pr-right" data-reveal>
-          <Pill text={block.pill} />
           <h2><Lines text={block.heading} /></h2>
           <div className="pr-list" role="tablist" aria-label="Practices">
             {items.map((it, k) => (

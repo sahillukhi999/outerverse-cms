@@ -1,5 +1,5 @@
 import { mediaAlt, mediaUrl } from '@/lib/payload'
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 import type { BlockOf } from './types'
 
 export function About({ block }: { block: BlockOf<'about'> }) {
@@ -8,7 +8,6 @@ export function About({ block }: { block: BlockOf<'about'> }) {
       <div className="wrap about-grid">
         <div className="about-text">
           <div>
-            <Pill text={block.pill} />
             <h2 className="h2" data-reveal><Lines text={block.heading} /></h2>
             {block.text && <p data-reveal style={{ ['--d' as string]: '.15s' }}>{block.text}</p>}
           </div>

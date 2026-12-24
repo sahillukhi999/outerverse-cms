@@ -1,5 +1,5 @@
 import { getPayloadClient, mediaAlt, mediaUrl } from '@/lib/payload'
-import { ArrowUpRight, Lines, Pill, SmartLink } from '../ui'
+import { ArrowUpRight, Lines, SmartLink } from '../ui'
 import type { BlockOf } from './types'
 
 export const fmtDate = (d?: string | null) =>
@@ -12,8 +12,7 @@ export async function PostsList({ block }: { block: BlockOf<'postsList'> }) {
     <section className="pgrid-section">
       <div className="wrap">
         <div className="center" data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+          <h2 className="h2"><Lines text={block.heading} /></h2>
         </div>
         {!docs.length && <p className="center" style={{ marginTop: 40, color: 'var(--mute)' }}>No articles yet. Check back soon.</p>}
         <div className="pgrid">

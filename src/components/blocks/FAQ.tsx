@@ -1,4 +1,4 @@
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 import type { BlockOf } from './types'
 
 export function FAQ({ block }: { block: BlockOf<'faq'> }) {
@@ -12,8 +12,7 @@ export function FAQ({ block }: { block: BlockOf<'faq'> }) {
     <section className="faq" id="faq">
       <div className="wrap faq-wrap">
         <div className="faq-head" data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+          <h2 className="h2"><Lines text={block.heading} /></h2>
         </div>
         <div className="faq-list">
           {items.map((q, i) => (

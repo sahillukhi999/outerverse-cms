@@ -14,7 +14,6 @@ export function SolutionFinder({ block }: { block: BlockOf<'solutionFinder'> }) 
     <section className="sf">
       <div className="wrap">
         <div className="sf-head" data-reveal>
-          {block.pill && <span className="sh-eyebrow">{block.pill}</span>}
           <h2>{block.heading}</h2>
           {block.text && <p>{block.text}</p>}
         </div>

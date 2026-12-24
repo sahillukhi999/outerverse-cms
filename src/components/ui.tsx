@@ -53,14 +53,22 @@ export function RiseLines({ text }: { text?: string | null }) {
   ))
 }
 
+/** Last line of a headline that can be swapped for another; long text scales down so nothing below moves. */
+export function SwapLine({ text, on, swapped }: { text: string; on: boolean; swapped: boolean }) {
+  return (
+    <span className={`ct-end${on ? ' on' : ''}`} style={{ '--len': text.length } as React.CSSProperties}>
+      <span key={text} className={swapped ? 'ct-swap' : undefined}>
+        {swapped ? <span>{text}</span> : <RiseLines text={text} />}
+      </span>
+    </span>
+  )
+}
+
 export const ArrowUpRight = ({ size = 12 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
     <path d="M3 11 11 3M5 3h6v6" />
   </svg>
 )
-
-export const Pill = ({ text, dark }: { text?: string | null; dark?: boolean }) =>
-  text ? <span className={`pill${dark ? ' dark' : ''}`}>{text}</span> : null
 
 export const flagIcons: Record<string, React.ReactNode> = {
   search: (

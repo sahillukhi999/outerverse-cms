@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from 'react'
 import type { Media, Team } from '@/payload-types'
-import { Lines, Pill } from '../ui'
+import { Lines } from '../ui'
 
 const img = (m: unknown) =>
   m && typeof m === 'object' ? ((m as Media).sizes?.card?.url || (m as Media).url || '') : ''
@@ -26,12 +26,10 @@ const Check = () => (
 
 /** Editorial leadership index: every leader visible in a cohesive monochrome-to-color gallery with an expansive profile spotlight below. */
 export function TeamGrid({
-  pill,
   heading,
   text,
   members,
 }: {
-  pill?: string | null
   heading: string
   text?: string | null
   members: Team[]
@@ -68,7 +66,6 @@ export function TeamGrid({
       <div className="wrap">
         <div className="tm-head" data-reveal>
           <div className="tm-head-left">
-            <Pill text={pill} />
             <h2 className="h2">
               <Lines text={heading} />
             </h2>

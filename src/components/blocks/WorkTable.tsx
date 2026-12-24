@@ -1,6 +1,6 @@
 import { getPayloadClient, mediaUrl } from '@/lib/payload'
 import type { Project } from '@/payload-types'
-import { Lines, Pill, SmartLink } from '../ui'
+import { Lines, SmartLink } from '../ui'
 import type { BlockOf } from './types'
 import { WorkPeek } from './WorkPeek'
 
@@ -14,8 +14,7 @@ export async function WorkTable({ block }: { block: BlockOf<'workTable'> }) {
     <section className="work dots" id="work">
       <div className="wrap">
         <div className="center" data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
+          <h2 className="h2"><Lines text={block.heading} /></h2>
         </div>
         <div className="table">
           <div className="t-head"><span>Project</span><span>Practice</span><span>Built with</span><span /></div>

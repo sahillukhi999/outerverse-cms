@@ -1,11 +1,11 @@
 import type { Field } from 'payload'
 
-/** Small orange label shown above a section heading. */
+/** Label that used to sit above section headings. No longer shown on the site; kept so saved content still loads. */
 export const pillField: Field = {
   name: 'pill',
   type: 'text',
   label: 'Label above heading',
-  admin: { description: 'The small orange tag above the heading, e.g. "Our services".' },
+  admin: { hidden: true },
 }
 
 export const headingField = (defaultValue?: string): Field => ({

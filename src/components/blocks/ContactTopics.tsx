@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { ArrowUpRight, RiseLines, SmartLink } from '../ui'
+import { ArrowUpRight, RiseLines, SmartLink, SwapLine } from '../ui'
 
 type Props = { heading: string; text?: string | null; book?: string; email?: string | null; topics: string[] }
 
@@ -34,11 +34,7 @@ export function ContactTopics({ heading, text, book, email, topics }: Props) {
     <>
       <h1>
         <RiseLines text={lead} />{' '}
-        <span className={`ct-end${shown ? ' on' : ''}`} style={{ '--len': ending.length } as React.CSSProperties}>
-          <span key={ending} className={touched ? 'ct-swap' : undefined}>
-            {touched ? <span>{ending}</span> : <RiseLines text={ending} />}
-          </span>
-        </span>
+        <SwapLine text={ending} on={!!shown} swapped={touched} />
       </h1>
 
       <div className="contact-grid">
