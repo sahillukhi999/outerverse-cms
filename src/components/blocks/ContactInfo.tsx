@@ -1,47 +1,39 @@
-import { getSettings } from '@/lib/payload'
-import { Lines, Pill, SmartLink } from '../ui'
+import { getPayloadClient, getSettings } from '@/lib/payload'
+import { ContactTopics } from './ContactTopics'
 import type { BlockOf } from './types'
 
-const ArrowRight = () => (
-  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M3 8h10M9 4l4 4-4 4" />
-  </svg>
-)
-
+/** Contact page opener: say what you want to build, then book, email or call. */
 export async function ContactInfo({ block }: { block: BlockOf<'contactInfo'> }) {
   const s = await getSettings()
   const book = block.bookingLink ? (/^https?:\/\//.test(block.bookingLink) ? block.bookingLink : `https://cal.com/${block.bookingLink.replace(/^\//, '')}`) : ''
+  const { docs } = await (await getPayloadClient()).find({ collection: 'services', sort: 'order', limit: 16, depth: 0, select: { name: true } })
+
   return (
     <section className="contact-sec" id="contact">
-      <div className="wrap contact-grid">
-        <div data-reveal>
-          <Pill text={block.pill} />
-          <h2 className="h2" style={{ marginTop: 16 }}><Lines text={block.heading} /></h2>
-          {block.text && <p className="lead">{block.text}</p>}
-          <div className="contact-actions">
-            {book && (
-              <SmartLink href={book} className="contact-cta">
-                <span>Book a free call</span>
-                <span className="contact-cta-ico" aria-hidden="true"><ArrowRight /></span>
-              </SmartLink>
-            )}
-            {s.email && <SmartLink href={`mailto:${s.email}`} className="btn btn-k">{s.email}</SmartLink>}
-          </div>
-        </div>
-        <div className="contact-card" data-reveal style={{ ['--d' as string]: '.1s' }}>
-          {!!block.addresses?.length && (
-            <div><h4>Locations</h4>{block.addresses.map((a, i) => <p key={i}><b>{a.text}</b>{a.note && <em>{a.note}</em>}</p>)}</div>
+      <div className="wrap">
+        <ContactTopics heading={block.heading} text={block.text} book={book} email={s.email} topics={docs.map((d) => d.name)} />
+        <ul className="contact-direct" data-reveal>
+          {s.phone && (
+            <li>
+              <b>Phone</b>
+              {block.phoneNote && <span>{block.phoneNote}</span>}
+              <a href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a>
+            </li>
           )}
-          {s.phone && <div><h4>Phone</h4><p><SmartLink href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</SmartLink>{block.phoneNote && <em>{block.phoneNote}</em>}</p></div>}
-          {!!block.people?.length && (
-            <div>
-              <h4>Talk to us directly</h4>
-              {block.people.map((p, i) => (
-                <p key={i}><SmartLink href={`mailto:${p.email}`}>{p.email}</SmartLink>{(p.name || p.role) && <em>{[p.name, p.role].filter(Boolean).join(' · ')}</em>}</p>
-              ))}
-            </div>
-          )}
-        </div>
+          {block.people?.map((p) => (
+            <li key={p.email}>
+              <b>{p.name}</b>
+              {p.role && <span>{p.role}</span>}
+              <a href={`mailto:${p.email}`}>{p.email}</a>
+            </li>
+          ))}
+          {block.addresses?.map((a, i) => (
+            <li key={i}>
+              <b>{a.text}</b>
+              {a.note && <span>{a.note}</span>}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

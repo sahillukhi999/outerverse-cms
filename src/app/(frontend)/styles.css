@@ -137,6 +137,17 @@ img {
   background: var(--orange)
 }
 
+/* on dark backgrounds */
+.btn-w {
+  background: var(--white);
+  color: var(--ink)
+}
+
+.btn-w:hover {
+  background: var(--orange);
+  color: var(--white)
+}
+
 .arrow {
   width: 30px;
   height: 30px;
@@ -448,31 +459,137 @@ header.open .nt-tap {
 
 /* ---------- hero: 3D ring ---------- */
 .hero {
-  padding: 64px 0 40px;
+  /* sized so the first line spans the same column as every other section */
+  --fs: calc((min(100vw, var(--wrap)) - 2 * var(--pad)) * .083);
+  padding: 0 0 40px;
   overflow: hidden
 }
 
-.hero-head {
-  text-align: center;
+/* the first screen: headline at the top, ring resting just above the bottom edge */
+.hero-screen {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center
+  min-height: min(100vh, 1100px);
+  min-height: min(100svh, 1100px);
+  padding: 84px 0 30px
+}
+
+.hero-screen .stage-wrap {
+  margin-top: auto
+}
+
+/* the site's dot grid, gathered around the ring instead of running behind the headline */
+.hero-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(#D2D2CD 1.2px, transparent 1.2px) 50% 0/22px 22px;
+  -webkit-mask-image: radial-gradient(58% 330px at 50% calc(100% - 300px), #000 25%, transparent);
+  mask-image: radial-gradient(58% 330px at 50% calc(100% - 300px), #000 25%, transparent)
+}
+
+.hero-head {
+  position: relative;
+  z-index: 1;
+  width: 100%
 }
 
 .hero h1 {
-  margin-top: 20px;
-  font-size: clamp(40px, 5.6vw, 76px);
-  line-height: 1;
-  letter-spacing: -.045em;
+  font-size: var(--fs);
+  line-height: .97;
+  letter-spacing: -.055em;
   font-weight: 500;
-  max-width: 900px
+  text-wrap: balance
 }
 
-.hero-sub {
-  margin-top: 20px;
-  max-width: 560px;
-  color: var(--mute);
-  font-size: 18px
+.hero-line {
+  display: block
+}
+
+/* each word rises out of its own mask; the padding keeps descenders inside it */
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  padding: .04em .06em .2em 0;
+  margin: -.04em -.06em -.2em 0;
+  vertical-align: top
+}
+
+.hero-word>span {
+  display: inline-block;
+  transform: translateY(125%);
+  transition: transform 1.1s cubic-bezier(.16, 1, .3, 1);
+  transition-delay: calc(.35s + var(--i) * .07s)
+}
+
+body.loaded .hero-word>span {
+  transform: none
+}
+
+.hero-aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px 40px;
+  margin-top: 30px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .8s 1s, transform .9s cubic-bezier(.16, 1, .3, 1) 1s
+}
+
+body.loaded .hero-aside {
+  opacity: 1;
+  transform: none
+}
+
+.hero-aside p {
+  max-width: 400px;
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  color: #55554F;
+  text-wrap: pretty
+}
+
+/* wide screens: the intro sits in the space beside the shorter second line */
+@media (min-width:1200px) {
+  .hero-head.split .hero-aside {
+    position: absolute;
+    right: var(--pad);
+    top: calc(var(--fs) * 1.13);
+    width: 330px;
+    margin: 0;
+    flex-direction: column;
+    align-items: flex-start
+  }
+}
+
+/* short laptop screens: tighten the space so the whole ring still shows */
+@media (min-width:1200px) and (max-height:820px) {
+  .hero-screen {
+    padding: 64px 0 14px
+  }
+
+  .hero-screen .stage {
+    margin-top: -22px
+  }
+}
+
+/* below the full column width, leave room for the scrollbar so the first line never wraps */
+@media (min-width:761px) and (max-width:1260px) {
+  .hero {
+    --fs: calc((100vw - 2 * var(--pad)) * .081)
+  }
+}
+
+/* tall tablets: keep the headline and ring together */
+@media (max-width:1024px) {
+  .hero-screen {
+    min-height: min(100svh, 900px)
+  }
 }
 
 .stage {
@@ -702,7 +819,7 @@ header.open .nt-tap {
 
 .svc-techs {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   flex-wrap: wrap
 }
 
@@ -1546,7 +1663,7 @@ footer {
 }
 
 .cta {
-  padding: clamp(56px, 6vw, 88px) var(--pad) 0;
+  padding: clamp(52px, 4.4vw, 76px) var(--pad) 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1554,7 +1671,8 @@ footer {
 }
 
 .cta h2 {
-  font-size: clamp(min(50px, 12.4vw), 7.4vw, 124px);
+  /* stays a step below the hero headline */
+  font-size: clamp(min(50px, 12.4vw), 5vw, 80px);
   line-height: 1;
   letter-spacing: -.05em;
   font-weight: 500
@@ -1571,67 +1689,24 @@ footer {
 }
 
 .cta-sub {
-  margin-top: 24px;
+  margin-top: 18px;
   color: #9d9d97;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.45;
   max-width: 640px
 }
 
 .cta-actions {
-  margin-top: 32px;
+  margin-top: 26px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 18px 28px;
+  gap: 18px 24px;
   flex-wrap: wrap
 }
 
-.cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  height: 66px;
-  padding: 0 7px 0 32px;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  transition: background .25s ease, color .25s ease
-}
-
-.cta-ico {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--orange);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  flex: none;
-  transition: background .25s ease, color .25s ease, transform .25s cubic-bezier(.22, 1, .36, 1)
-}
-
-.cta-ico svg {
-  width: 20px;
-  height: 20px
-}
-
-.cta-btn:hover {
-  background: var(--orange);
-  color: #fff
-}
-
-.cta-btn:hover .cta-ico {
-  background: #fff;
-  color: var(--orange);
-  transform: translateX(2px)
-}
-
 .cta-mail {
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 500;
   color: rgba(255, 255, 255, .8);
   border-bottom: 1px solid transparent;
@@ -1650,9 +1725,11 @@ footer {
   justify-content: space-between;
   gap: 14px 24px;
   flex-wrap: wrap;
+  /* the divider line keeps to the same column as the content */
+  width: calc(100% - 2 * var(--pad));
+  max-width: calc(var(--wrap) - 2 * var(--pad));
   margin-top: 16px;
-  padding-top: 13px;
-  padding-bottom: 13px;
+  padding: 10px 0;
   font-size: 13.5px;
   color: #a9a9a4;
   border-top: 1px solid rgba(255, 255, 255, .1)
@@ -1679,8 +1756,8 @@ footer {
   justify-content: center;
   width: 100%;
   max-width: none;
-  /* fills the width between the page margins */
-  font-size: calc((100vw - 2 * var(--pad)) * .159);
+  /* fills the same column as every other section */
+  font-size: calc((min(100vw, var(--wrap)) - 2 * var(--pad)) * .1638);
   font-weight: 600;
   letter-spacing: -.045em;
   line-height: .82;
@@ -1850,31 +1927,6 @@ body.loaded header {
 body.loaded .stage-wrap {
   transform: none;
   opacity: 1
-}
-
-.hero-head>* {
-  opacity: 0;
-  transform: translateY(24px);
-  filter: blur(8px);
-  transition: opacity .8s, transform .8s cubic-bezier(.2, .7, .2, 1), filter .8s
-}
-
-body.loaded .hero-head>* {
-  opacity: 1;
-  transform: none;
-  filter: none
-}
-
-body.loaded .hero-head> :nth-child(1) {
-  transition-delay: 1.2s
-}
-
-body.loaded .hero-head> :nth-child(2) {
-  transition-delay: 1.3s
-}
-
-body.loaded .hero-head> :nth-child(3) {
-  transition-delay: 1.4s
 }
 
 /* ring hover label */
@@ -2047,7 +2099,8 @@ h3[data-reveal],
 
   header,
   .stage-wrap,
-  .hero-head>*,
+  .hero-word>span,
+  .hero-aside,
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
@@ -2092,7 +2145,19 @@ h3[data-reveal],
 
 @media (max-width:760px) {
   .hero {
-    padding-top: 64px
+    --fs: clamp(40px, 12.6vw, 84px)
+  }
+
+  .hero-screen {
+    padding: 76px 0 24px
+  }
+
+  .hero-aside {
+    margin-top: 24px
+  }
+
+  .hero-aside p {
+    font-size: 17px
   }
 
   .stage {
@@ -2218,7 +2283,7 @@ body.no-loader #loader {
 
 body.no-loader header,
 body.no-loader .stage-wrap,
-body.no-loader .hero-head>* {
+body.no-loader .hero-aside {
   transition-delay: 0s !important
 }
 
@@ -2889,102 +2954,185 @@ body.no-loader .hero-head>* {
   color: var(--mute)
 }
 
+/* contact: the headline finishes with the topic you pick */
 .contact-sec {
-  padding: 100px 0
+  --cf: clamp(40px, 6.7vw, 96px);
+  padding: 84px 0 90px
+}
+
+.contact-sec h1 {
+  font-size: var(--cf);
+  line-height: .97;
+  letter-spacing: -.055em;
+  font-weight: 500;
+  text-wrap: balance
+}
+
+/* one line tall whatever the topic, so nothing below moves: long names scale down to fit the column */
+.ct-end {
+  display: flex;
+  align-items: flex-end;
+  height: calc(var(--cf) * .97);
+  font-size: min(var(--cf), calc((min(100vw, var(--wrap)) - 2 * var(--pad)) / (var(--len) * .5)));
+  transition: color .3s
+}
+
+.ct-end.on {
+  color: var(--orange)
+}
+
+.ct-swap {
+  display: block;
+  overflow: hidden;
+  padding: .04em .06em .2em 0;
+  margin: -.04em -.06em -.2em 0
+}
+
+.ct-swap>span {
+  display: block;
+  animation: ctUp .55s cubic-bezier(.16, 1, .3, 1) both
+}
+
+@keyframes ctUp {
+  from {
+    transform: translateY(110%)
+  }
 }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 48px;
-  align-items: start
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 40px;
+  margin-top: 60px
 }
 
-.contact-grid .lead {
-  margin-left: 0
+.contact-text {
+  max-width: 340px;
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  color: #55554F;
+  text-wrap: pretty
 }
 
 .contact-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: 28px
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 26px
 }
 
-.contact-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  height: 50px;
-  padding: 0 6px 0 22px;
-  border-radius: 999px;
-  background: var(--orange);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 500;
+.ct-ask {
+  font-size: 18px;
+  line-height: 1.45;
   letter-spacing: -.01em;
-  transition: background .25s ease, color .25s ease
+  color: #55554F
 }
 
-.contact-cta-ico {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--orange);
+.ct-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 20px
+}
+
+.ct-list button {
+  padding: 3px 0;
+  text-align: left;
+  font-size: clamp(23px, 2.35vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  font-weight: 500;
+  color: #878782;
+  transition: color .2s
+}
+
+.ct-list button:hover {
+  color: var(--ink)
+}
+
+.ct-list button[aria-pressed="true"] {
+  color: var(--orange)
+}
+
+.contact-direct {
+  list-style: none;
   display: grid;
-  place-items: center;
-  flex: none;
-  transition: background .25s ease, color .25s ease, transform .25s cubic-bezier(.22, 1, .36, 1)
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 24px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.45
 }
 
-.contact-cta-ico svg {
-  width: 14px;
-  height: 14px
-}
-
-.contact-cta:hover {
-  background: var(--ink);
-  color: #fff
-}
-
-.contact-cta:hover .contact-cta-ico {
-  background: var(--orange);
-  color: #fff;
-  transform: translateX(2px)
-}
-
-.contact-card {
-  background: var(--peach);
-  border-radius: 24px;
-  padding: 32px;
-  display: grid;
-  gap: 24px
-}
-
-.contact-card h4 {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: var(--orange);
-  margin-bottom: 6px
-}
-
-.contact-card p {
-  margin: 2px 0
-}
-
-.contact-card em {
+.contact-direct b {
   display: block;
-  font-style: normal;
-  font-size: 13px;
+  font-weight: 500
+}
+
+.contact-direct span {
+  display: block;
   color: var(--mute)
 }
 
-.contact-card a:hover {
-  color: var(--orange)
+.contact-direct a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 0;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 0, 0, .25);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color .2s, text-decoration-color .2s
+}
+
+.contact-direct a:hover {
+  color: var(--orange);
+  text-decoration-color: currentColor
+}
+
+@media (max-width:1024px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    margin-top: 32px
+  }
+
+  .contact-actions {
+    flex-direction: row;
+    flex-wrap: wrap
+  }
+
+  .contact-direct {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 52px
+  }
+}
+
+/* phones: the topic may take two lines, so keep room for both */
+@media (max-width:640px) {
+  .contact-sec {
+    --cf: calc((100vw - 2 * var(--pad)) / 8.4);
+    padding: 76px 0 64px
+  }
+
+  .ct-end {
+    align-items: flex-start;
+    height: calc(var(--cf) * 1.94);
+    font-size: var(--cf)
+  }
+
+  .ct-list {
+    gap: 2px 20px
+  }
+
+  .ct-list button {
+    padding: 6px 0
+  }
 }
 
 .proj-sections {
@@ -3075,7 +3223,6 @@ body.no-loader .hero-head>* {
 @media(max-width:860px) {
 
   .psteps-list,
-  .contact-grid,
   .faq-wrap {
     grid-template-columns: 1fr
   }
@@ -4763,45 +4910,6 @@ body.loaded.in-fw header:not(.open) {
   will-change: transform, opacity;
 }
 
-.fw-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  height: 56px;
-  padding: 0 6px 0 28px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.04);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  transition: background 0.28s ease, border-color 0.28s ease, color 0.28s ease;
-}
-
-.fw-cta-ico {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #fff;
-  color: #121212;
-  display: grid;
-  place-items: center;
-  flex: none;
-  transition: background 0.28s ease, color 0.28s ease;
-}
-
-.fw-cta-btn:hover {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: #fff;
-}
-
-.fw-cta-btn:hover .fw-cta-ico {
-  background: #fff;
-  color: var(--orange);
-}
-
 .fw-status {
   position: absolute;
   left: 14px;
@@ -5443,11 +5551,6 @@ body.loaded.in-fw header:not(.open) {
   height: 20px
 }
 
-/* --- contact polish --- */
-.contact-card b {
-  font-weight: 600
-}
-
 /* --- responsive --- */
 @media(max-width:1000px) {
 
@@ -5854,48 +5957,49 @@ body.loaded.in-fw header:not(.open) {
 
 /* ================= Restructure: ring heading, short about, services page, work page ================= */
 
-/* ring heading + learn more */
-.ring-head {
-  text-align: center;
-  margin: 10px auto 0
+/* back of a ring card: sized so the summary, points and link all fit, nothing is clipped */
+.face.back {
+  padding: 14px 13px 13px 15px;
+  gap: 7px
 }
 
-.ring-head h2 {
-  font-size: clamp(26px, 3vw, 40px);
-  letter-spacing: -.035em;
-  font-weight: 500
+.face.back>* {
+  flex: none
 }
 
-.ring-head p {
-  margin-top: 8px;
-  color: var(--mute);
-  font-size: 16px
+.face.back .svc-n {
+  font-size: 10px;
+  line-height: 1.25
 }
 
 .face.back p {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-size: 12.5px
+  font-size: 12px;
+  line-height: 1.32
 }
 
 .face.back ul {
-  gap: 4px;
-  margin-top: 6px
+  margin-top: 0;
+  gap: 3px
 }
 
 .face.back li {
-  font-size: 11.5px
+  padding-left: 11px;
+  font-size: 11.5px;
+  line-height: 1.25
+}
+
+.face.back li::before {
+  width: 5px;
+  height: 5px
 }
 
 .svc-more {
   margin-top: auto;
-  padding-top: 8px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
+  line-height: 1.3;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -5906,8 +6010,48 @@ body.loaded.in-fw header:not(.open) {
   text-decoration-thickness: 2px
 }
 
-.face.back ul {
-  margin-top: 6px
+/* phones: the cards are too small for everything, so the back keeps the summary and link, and grows when tapped */
+@media (max-width:760px) {
+  .face b.long {
+    font-size: 16.5px
+  }
+
+  .svc-techs {
+    gap: 2px
+  }
+
+  .svc-tech {
+    width: 19px;
+    height: 19px
+  }
+
+  .face.back {
+    padding: 10px 9px 9px 10px;
+    gap: 4px
+  }
+
+  .face.back ul {
+    display: none
+  }
+
+  .face.back .svc-n {
+    font-size: 8px;
+    letter-spacing: .04em
+  }
+
+  .face.back p {
+    font-size: 10px;
+    line-height: 1.25
+  }
+
+  .svc-more {
+    padding-top: 0;
+    font-size: 10px
+  }
+
+  .card.svc-card:hover .svc-in {
+    transform: translateY(-10px) rotateY(180deg) scale(1.35)
+  }
 }
 
 /* home: short about + team strip */
@@ -7562,15 +7706,6 @@ body.loaded.in-fw header:not(.open) {
   }
 }
 
-.contact-card h4~p,
-.contact-card div>p+p {
-  margin-top: 14px
-}
-
-.contact-card em {
-  display: block
-}
-
 /* ================= Locations tiles ================= */
 .loc {
   padding: 90px 0 80px
@@ -7947,7 +8082,7 @@ body:has(.contact-sec) footer .fl {
 /* footer locations: one slim row of flag + city */
 .fl {
   gap: 10px;
-  margin: 64px auto 0
+  margin: 48px auto 0
 }
 
 .fl-tile {
@@ -7984,11 +8119,6 @@ body:has(.contact-sec) footer .fl {
   .fl-tile span {
     display: none
   }
-}
-
-/* contact is the first thing on its page now */
-.contact-sec {
-  padding-top: 100px
 }
 
 /* locations tiles: shorter */
