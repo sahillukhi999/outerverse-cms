@@ -1,12 +1,6 @@
 import type { SiteSetting } from '@/payload-types'
-import { Lines, SmartLink } from './ui'
+import { ArrowUpRight, Lines, SmartLink } from './ui'
 import { flags } from './blocks/LocationArt'
-
-const ArrowRight = () => (
-  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M3 8h10M9 4l4 4-4 4" />
-  </svg>
-)
 
 function splitHeading(text: string): { lead: string; main: string } | null {
   const clean = text.trim()
@@ -60,11 +54,8 @@ export function Footer({ s }: { s: SiteSetting }) {
           {(ctaLabel || s.email) && (
             <div className="cta-actions">
               {ctaLabel && (
-                <SmartLink href={ctaUrl} className="cta-btn">
-                  <span>{ctaLabel}</span>
-                  <span className="cta-ico" aria-hidden="true">
-                    <ArrowRight />
-                  </span>
+                <SmartLink href={ctaUrl} className="btn btn-w">
+                  {ctaLabel} <ArrowUpRight />
                 </SmartLink>
               )}
               {s.email && (
