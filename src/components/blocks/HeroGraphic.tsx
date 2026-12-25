@@ -1,6 +1,20 @@
 'use client'
 
 import { useRef } from 'react'
+import { ServiceIcon } from '../ServiceIcon'
+
+/** Labels are typed in the CMS, so the icon is picked from the words in them. */
+const ICONS: [RegExp, string][] = [
+  [/automat|workflow/i, 'erp'],
+  [/\bai\b|agent/i, 'agents'],
+  [/data|analytic/i, 'database'],
+  [/cloud|devops/i, 'cloud'],
+  [/mobile|app/i, 'mobile'],
+  [/web|site/i, 'web'],
+  [/design|ux/i, 'design'],
+  [/software|code|backend|api/i, 'frontend'],
+]
+const iconFor = (label: string) => ICONS.find(([re]) => re.test(label))?.[1] || 'cube'
 
 /** A lightweight system graphic: connected nodes around a centre. Tilts gently with the cursor; nodes highlight on hover or focus. */
 export function HeroGraphic({ nodes, centre, on, onActive: setOn }: { nodes: string[]; centre: string; on: number | null; onActive: (i: number | null) => void }) {
@@ -48,7 +62,7 @@ export function HeroGraphic({ nodes, centre, on, onActive: setOn }: { nodes: str
             onBlur={() => setOn(null)}
             onClick={() => setOn(i)}
           >
-            <i />{p.label}
+            <ServiceIcon name={iconFor(p.label)} size={18} />{p.label}
           </button>
         ))}
       </div>
