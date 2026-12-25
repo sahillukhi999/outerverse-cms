@@ -1,332 +1,416 @@
-const S_GUIDE = 'rgba(23,23,23,.13)'
-const S_MUTED = 'rgba(23,23,23,.26)'
-const S_INK = 'rgba(23,23,23,.54)'
-const F_TOP = '#FFFFFF'
-const F_SIDE = '#F3EEE8'
-const F_SOFT = '#FAF8F5'
-const F_ACCENT = 'rgba(242,96,4,.08)'
+import { SERVICE_ICONS } from '../ServiceIcon'
+import { LiveArt } from './LiveArt'
+import { mv } from './motion'
+
+const GUIDE = 'rgba(23,23,23,.13)'
+const MUTED = 'rgba(23,23,23,.28)'
+const INK = 'rgba(23,23,23,.58)'
+const TOP = '#FFFFFF'
+const SIDE = '#F3EEE8'
+const SOFT = '#FAF8F5'
+const PALE = '#FEEFE6'
 const ORANGE = '#F26004'
 
-export function CapabilityArt({ slug }: { slug: string }) {
-  const renderArt = () => {
-    switch (slug) {
-      case 'ai-generative-ai':
-        return (
-          <>
-            <line x1="36" y1="150" x2="284" y2="26" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <line x1="56" y1="42" x2="268" y2="148" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <g>
-              <polygon points="160,82 246,125 160,168 74,125" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-              <line x1="126" y1="126" x2="178" y2="100" stroke={S_MUTED} strokeWidth="1.2" strokeLinecap="round" />
-              <line x1="138" y1="132" x2="196" y2="103" stroke={S_GUIDE} strokeWidth="1.1" strokeLinecap="round" />
-              <line x1="150" y1="138" x2="192" y2="117" stroke={S_GUIDE} strokeWidth="1.1" strokeLinecap="round" />
-            </g>
-            <line x1="88" y1="68" x2="88" y2="118" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 3" />
-            <line x1="232" y1="68" x2="232" y2="118" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 3" />
-            <g className="iso-lift">
-              <polygon points="160,24 238,63 160,102 82,63" fill={F_TOP} stroke={S_INK} strokeWidth="1.25" />
-              <polygon points="160,24 238,63 160,102 82,63" fill="none" stroke={S_GUIDE} strokeWidth="0.8" transform="translate(0 -5)" />
-              <polygon points="160,46 168,59 184,63 168,67 160,80 152,67 136,63 152,59" fill={F_ACCENT} stroke={ORANGE} strokeWidth="1.3" strokeLinejoin="round" />
-              <circle cx="160" cy="63" r="2.2" fill={ORANGE} />
-              <rect x="157.5" y="21.5" width="5" height="5" fill={F_TOP} stroke={S_INK} strokeWidth="1" />
-              <rect x="235.5" y="60.5" width="5" height="5" fill={F_TOP} stroke={ORANGE} strokeWidth="1" />
-              <rect x="157.5" y="99.5" width="5" height="5" fill={F_TOP} stroke={S_INK} strokeWidth="1" />
-              <rect x="79.5" y="60.5" width="5" height="5" fill={F_TOP} stroke={S_INK} strokeWidth="1" />
-            </g>
-          </>
-        )
+type Kids = { children?: React.ReactNode }
 
-      case 'machine-learning':
-        return (
-          <>
-            <line x1="42" y1="156" x2="282" y2="36" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <line x1="48" y1="68" x2="274" y2="181" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <polygon points="160,64 256,112 160,160 64,112" fill={F_SOFT} stroke={S_MUTED} strokeWidth="1" />
-            <line x1="112" y1="88" x2="208" y2="136" stroke={S_GUIDE} strokeWidth="0.85" />
-            <line x1="136" y1="76" x2="232" y2="124" stroke={S_GUIDE} strokeWidth="0.85" />
-            <line x1="88" y1="100" x2="184" y2="148" stroke={S_GUIDE} strokeWidth="0.85" />
-            <line x1="112" y1="136" x2="208" y2="88" stroke={S_GUIDE} strokeWidth="0.85" />
-            <line x1="136" y1="148" x2="232" y2="100" stroke={S_GUIDE} strokeWidth="0.85" />
-            <line x1="88" y1="124" x2="184" y2="76" stroke={S_GUIDE} strokeWidth="0.85" />
-            <g className="iso-lift">
-              <polygon points="116,102 132,94 148,102 132,110" fill={F_TOP} stroke={S_MUTED} strokeWidth="1" />
-              <polygon points="116,102 132,110 132,126 116,118" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-              <polygon points="132,110 148,102 148,118 132,126" fill={F_TOP} stroke={S_MUTED} strokeWidth="1" />
-              <polygon points="144,74 160,66 176,74 160,82" fill={F_TOP} stroke={S_INK} strokeWidth="1.05" />
-              <polygon points="144,74 160,82 160,114 144,106" fill={F_SIDE} stroke={S_INK} strokeWidth="1.05" />
-              <polygon points="160,82 176,74 176,106 160,114" fill={F_TOP} stroke={S_INK} strokeWidth="1.05" />
-              <polygon points="172,42 188,34 204,42 188,50" fill={F_ACCENT} stroke={ORANGE} strokeWidth="1.25" />
-              <polygon points="172,42 188,50 188,102 172,94" fill={F_SIDE} stroke={S_INK} strokeWidth="1.1" />
-              <polygon points="188,50 204,42 204,94 188,102" fill={F_TOP} stroke={S_INK} strokeWidth="1.1" />
-              <polyline points="96,112 132,96 160,68 188,36 226,22" fill="none" stroke={ORANGE} strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="132" cy="96" r="2.6" fill={F_TOP} stroke={ORANGE} strokeWidth="1.2" />
-              <circle cx="160" cy="68" r="2.6" fill={F_TOP} stroke={ORANGE} strokeWidth="1.2" />
-              <circle cx="188" cy="36" r="3" fill={ORANGE} />
-            </g>
-          </>
-        )
-
-      case 'deep-learning-computer-vision':
-        return (
-          <>
-            <line x1="50" y1="154" x2="274" y2="42" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <line x1="60" y1="36" x2="262" y2="137" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <polygon points="168,30 236,64 236,134 168,100" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-            <line x1="185" y1="38.5" x2="185" y2="108.5" stroke={S_GUIDE} strokeWidth="0.85" />
-            <line x1="202" y1="47" x2="202" y2="117" stroke={S_GUIDE} strokeWidth="0.85" />
-            <line x1="219" y1="55.5" x2="219" y2="125.5" stroke={S_GUIDE} strokeWidth="0.85" />
-            <line x1="168" y1="54" x2="236" y2="88" stroke={S_GUIDE} strokeWidth="0.85" />
-            <line x1="168" y1="77" x2="236" y2="111" stroke={S_GUIDE} strokeWidth="0.85" />
-            <g className="iso-lift">
-              <polygon points="128,50 196,84 196,154 128,120" fill={F_TOP} fillOpacity="0.9" stroke={S_INK} strokeWidth="1.15" />
-              <polygon points="145,74 162,82.5 162,102.5 145,94" fill={F_ACCENT} stroke={ORANGE} strokeWidth="1.2" />
-              <polygon points="162,82.5 179,91 179,111 162,102.5" fill={F_SIDE} stroke={S_MUTED} strokeWidth="0.9" />
-              <polygon points="145,94 162,102.5 162,122.5 145,114" fill={F_SOFT} stroke={S_MUTED} strokeWidth="0.9" />
-              <polygon points="88,70 156,104 156,174 88,140" fill={F_TOP} fillOpacity="0.72" stroke={S_MUTED} strokeWidth="1" />
-              <polyline points="103,103 103,95 111,99" fill="none" stroke={ORANGE} strokeWidth="1.5" />
-              <polyline points="133,110 141,114 141,122" fill="none" stroke={ORANGE} strokeWidth="1.5" />
-              <polyline points="103,127 103,135 111,139" fill="none" stroke={ORANGE} strokeWidth="1.5" />
-              <polyline points="133,150 141,154 141,146" fill="none" stroke={ORANGE} strokeWidth="1.5" />
-              <line x1="103" y1="95" x2="145" y2="74" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 3" />
-              <line x1="141" y1="154" x2="179" y2="135" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 3" />
-            </g>
-          </>
-        )
-
-      case 'ai-agents':
-        return (
-          <>
-            <ellipse cx="160" cy="96" rx="110" ry="52" fill="none" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="3 4" />
-            <ellipse cx="160" cy="96" rx="68" ry="32" fill="none" stroke={S_MUTED} strokeWidth="0.95" />
-            <line x1="160" y1="88" x2="86" y2="112" stroke={S_MUTED} strokeWidth="1" />
-            <line x1="160" y1="88" x2="236" y2="74" stroke={ORANGE} strokeWidth="1.15" />
-            <line x1="160" y1="88" x2="220" y2="134" stroke={S_MUTED} strokeWidth="1" />
-            <line x1="160" y1="88" x2="108" y2="56" stroke={S_MUTED} strokeWidth="1" />
-            <g>
-              <polygon points="86,98 110,110 86,122 62,110" fill={F_TOP} stroke={S_MUTED} strokeWidth="1.05" />
-              <polygon points="62,110 86,122 86,129 62,117" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-              <polygon points="86,122 110,110 110,117 86,129" fill={F_TOP} stroke={S_MUTED} strokeWidth="1" />
-            </g>
-            <g>
-              <polygon points="220,120 244,132 220,144 196,132" fill={F_TOP} stroke={S_MUTED} strokeWidth="1.05" />
-              <polygon points="196,132 220,144 220,151 196,139" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-              <polygon points="220,144 244,132 244,139 220,151" fill={F_TOP} stroke={S_MUTED} strokeWidth="1" />
-            </g>
-            <g>
-              <polygon points="108,43 130,54 108,65 86,54" fill={F_TOP} stroke={S_MUTED} strokeWidth="1.05" />
-              <polygon points="86,54 108,65 108,71 86,60" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-              <polygon points="108,65 130,54 130,60 108,71" fill={F_TOP} stroke={S_MUTED} strokeWidth="1" />
-            </g>
-            <g className="iso-lift">
-              <polygon points="236,56 262,69 236,82 210,69" fill={F_ACCENT} stroke={ORANGE} strokeWidth="1.25" />
-              <polygon points="210,69 236,82 236,89 210,76" fill={F_SIDE} stroke={S_INK} strokeWidth="1" />
-              <polygon points="236,82 262,69 262,76 236,89" fill={F_TOP} stroke={S_INK} strokeWidth="1" />
-            </g>
-            <g className="iso-lift">
-              <polygon points="160,58 192,74 160,90 128,74" fill={F_TOP} stroke={S_INK} strokeWidth="1.3" />
-              <polygon points="128,74 160,90 160,114 128,98" fill={F_SIDE} stroke={S_INK} strokeWidth="1.2" />
-              <polygon points="160,90 192,74 192,98 160,114" fill={F_TOP} stroke={S_INK} strokeWidth="1.2" />
-              <circle cx="160" cy="74" r="3.4" fill={ORANGE} />
-            </g>
-          </>
-        )
-
-      case 'agentic-os':
-        return (
-          <>
-            <line x1="48" y1="158" x2="280" y2="42" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <polygon points="196,26 266,61 266,125 196,90" fill={F_SOFT} stroke={S_GUIDE} strokeWidth="1" />
-            <polygon points="174,37 244,72 244,136 174,101" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-            <polygon points="152,48 222,83 222,147 152,112" fill={F_TOP} stroke={S_MUTED} strokeWidth="1.05" />
-            <g className="iso-lift">
-              <polygon points="130,59 200,94 200,158 130,123" fill={F_TOP} stroke={S_INK} strokeWidth="1.2" />
-              <line x1="130" y1="73" x2="200" y2="108" stroke={S_MUTED} strokeWidth="0.9" />
-              <circle cx="139" cy="70" r="1.8" fill={ORANGE} />
-              <circle cx="145" cy="73" r="1.8" fill={S_MUTED} />
-              <circle cx="151" cy="76" r="1.8" fill={S_MUTED} />
-              <polygon points="142,88 188,111 188,125 142,102" fill={F_ACCENT} stroke={ORANGE} strokeWidth="1.1" />
-              <line x1="142" y1="112" x2="178" y2="130" stroke={S_MUTED} strokeWidth="1.1" strokeLinecap="round" />
-              <line x1="142" y1="120" x2="170" y2="134" stroke={S_GUIDE} strokeWidth="1.1" strokeLinecap="round" />
-            </g>
-            <polygon points="74,90 124,115 124,160 74,135" fill={F_SIDE} fillOpacity="0.92" stroke={S_MUTED} strokeWidth="1" />
-            <circle cx="99" cy="126" r="7" fill={F_TOP} stroke={S_INK} strokeWidth="1" />
-            <circle cx="99" cy="126" r="2.2" fill={ORANGE} />
-            <line x1="124" y1="134" x2="130" y2="131" stroke={ORANGE} strokeWidth="1.2" strokeDasharray="2 2" />
-          </>
-        )
-
-      case 'crm-systems':
-        return (
-          <>
-            <line x1="42" y1="148" x2="278" y2="30" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <polygon points="160,34 268,88 160,142 52,88" fill={F_SOFT} stroke={S_MUTED} strokeWidth="1.05" />
-            <polygon points="52,88 160,142 160,152 52,98" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-            <polygon points="160,142 268,88 268,98 160,152" fill={F_TOP} stroke={S_MUTED} strokeWidth="1" />
-            <line x1="124" y1="52" x2="232" y2="106" stroke={S_GUIDE} strokeWidth="1" />
-            <line x1="88" y1="70" x2="196" y2="124" stroke={S_GUIDE} strokeWidth="1" />
-            <polygon points="116,74 140,86 124,94 100,82" fill={F_TOP} stroke={S_MUTED} strokeWidth="1" />
-            <polygon points="148,90 172,102 156,110 132,98" fill={F_TOP} stroke={S_MUTED} strokeWidth="1" />
-            <polygon points="154,58 178,70 162,78 138,66" fill={F_TOP} stroke={S_INK} strokeWidth="1" />
-            <g className="iso-lift">
-              <polygon points="196,64 226,79 208,88 178,73" fill={F_ACCENT} stroke={ORANGE} strokeWidth="1.25" />
-              <circle cx="202" cy="76" r="2.2" fill={ORANGE} />
-              <line x1="184" y1="100" x2="218" y2="83" stroke={ORANGE} strokeWidth="1" strokeDasharray="2 3" />
-            </g>
-          </>
-        )
-
-      case 'erp-systems':
-        return (
-          <>
-            <line x1="40" y1="154" x2="280" y2="34" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <polygon points="160,64 252,110 160,156 68,110" fill={F_SOFT} stroke={S_MUTED} strokeWidth="1" />
-            <polygon points="122,74 150,88 122,102 94,88" fill={F_TOP} stroke={S_INK} strokeWidth="1.1" />
-            <polygon points="94,88 122,102 122,126 94,112" fill={F_SIDE} stroke={S_INK} strokeWidth="1.1" />
-            <polygon points="122,102 150,88 150,112 122,126" fill={F_TOP} stroke={S_INK} strokeWidth="1.1" />
-            <polygon points="198,74 226,88 198,102 170,88" fill={F_TOP} stroke={S_INK} strokeWidth="1.1" />
-            <polygon points="170,88 198,102 198,126 170,112" fill={F_SIDE} stroke={S_INK} strokeWidth="1.1" />
-            <polygon points="198,102 226,88 226,112 198,126" fill={F_TOP} stroke={S_INK} strokeWidth="1.1" />
-            <g className="iso-lift">
-              <polygon points="160,30 192,46 160,62 128,46" fill={F_ACCENT} stroke={ORANGE} strokeWidth="1.3" />
-              <polygon points="128,46 160,62 160,92 128,76" fill={F_SIDE} stroke={S_INK} strokeWidth="1.15" />
-              <polygon points="160,62 192,46 192,76 160,92" fill={F_TOP} stroke={S_INK} strokeWidth="1.15" />
-              <line x1="128" y1="68" x2="108" y2="78" stroke={ORANGE} strokeWidth="1" strokeDasharray="2 3" />
-              <line x1="192" y1="68" x2="212" y2="78" stroke={ORANGE} strokeWidth="1" strokeDasharray="2 3" />
-            </g>
-            <polygon points="160,104 188,118 160,132 132,118" fill={F_TOP} stroke={S_MUTED} strokeWidth="1.05" />
-            <polygon points="132,118 160,132 160,146 132,132" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-            <polygon points="160,132 188,118 188,132 160,146" fill={F_TOP} stroke={S_MUTED} strokeWidth="1" />
-          </>
-        )
-
-      case 'backend-apis':
-        return (
-          <>
-            <line x1="40" y1="150" x2="282" y2="29" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <line x1="62" y1="38" x2="262" y2="138" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <polygon points="160,44 246,87 160,130 74,87" fill={F_SOFT} stroke={S_MUTED} strokeWidth="1" transform="translate(0 18)" />
-            <g className="iso-lift">
-              <polygon points="160,40 234,77 160,114 86,77" fill={F_TOP} stroke={S_INK} strokeWidth="1.25" />
-              <polygon points="86,77 160,114 160,136 86,99" fill={F_SIDE} stroke={S_INK} strokeWidth="1.15" />
-              <polygon points="160,114 234,77 234,99 160,136" fill={F_TOP} stroke={S_INK} strokeWidth="1.15" />
-              <polygon points="160,58 202,79 160,100 118,79" fill={F_SOFT} stroke={S_MUTED} strokeWidth="1" />
-              <polyline points="150,75 142,79 150,83" fill="none" stroke={ORANGE} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-              <polyline points="170,75 178,79 170,83" fill="none" stroke={ORANGE} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-              <line x1="163" y1="73" x2="157" y2="85" stroke={S_INK} strokeWidth="1.2" strokeLinecap="round" />
-              <circle cx="106" cy="98" r="2.2" fill={ORANGE} />
-              <circle cx="116" cy="103" r="2.2" fill={S_MUTED} />
-              <circle cx="126" cy="108" r="2.2" fill={S_MUTED} />
-            </g>
-            <line x1="216" y1="54" x2="254" y2="35" stroke={S_MUTED} strokeWidth="1" strokeDasharray="2 3" />
-            <circle cx="256" cy="34" r="3" fill={F_TOP} stroke={ORANGE} strokeWidth="1.3" />
-          </>
-        )
-
-      case 'websites-frontend':
-        return (
-          <>
-            <line x1="42" y1="158" x2="280" y2="39" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <polygon points="176,26 254,65 254,129 176,90" fill={F_SOFT} stroke={S_GUIDE} strokeWidth="1" />
-            <polygon points="146,41 224,80 224,144 146,105" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-            <g className="iso-lift">
-              <polygon points="108,58 196,102 196,162 108,118" fill={F_TOP} stroke={S_INK} strokeWidth="1.25" />
-              <line x1="108" y1="72" x2="196" y2="116" stroke={S_MUTED} strokeWidth="0.95" />
-              <circle cx="118" cy="69" r="1.9" fill={ORANGE} />
-              <circle cx="124" cy="72" r="1.9" fill={S_MUTED} />
-              <circle cx="130" cy="75" r="1.9" fill={S_MUTED} />
-              <polygon points="120,88 184,120 184,136 120,104" fill={F_ACCENT} stroke={ORANGE} strokeWidth="1.05" />
-              <polygon points="120,111 149,125.5 149,138 120,123.5" fill={F_SIDE} stroke={S_MUTED} strokeWidth="0.9" />
-              <polygon points="155,128.5 184,143 184,155.5 155,141" fill={F_SIDE} stroke={S_MUTED} strokeWidth="0.9" />
-            </g>
-          </>
-        )
-
-      case 'mobile-apps':
-        return (
-          <>
-            <line x1="48" y1="156" x2="274" y2="43" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <polygon points="178,44 226,68 226,144 178,120" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1.05" />
-            <line x1="196" y1="59" x2="208" y2="65" stroke={S_MUTED} strokeWidth="1.3" strokeLinecap="round" />
-            <g className="iso-lift">
-              <polygon points="118,46 168,71 168,155 118,130" fill={F_TOP} stroke={S_INK} strokeWidth="1.25" />
-              <line x1="137" y1="62" x2="149" y2="68" stroke={S_INK} strokeWidth="1.2" strokeLinecap="round" />
-              <polygon points="128,74 158,89 158,113 128,98" fill={F_ACCENT} stroke={ORANGE} strokeWidth="1.15" />
-              <line x1="128" y1="108" x2="156" y2="122" stroke={S_MUTED} strokeWidth="1.1" strokeLinecap="round" />
-              <line x1="128" y1="116" x2="150" y2="127" stroke={S_GUIDE} strokeWidth="1.1" strokeLinecap="round" />
-              <polygon points="94,94 128,111 128,129 94,112" fill={F_TOP} stroke={S_INK} strokeWidth="1.05" />
-              <circle cx="104" cy="107" r="2.5" fill={ORANGE} />
-              <line x1="110" y1="110" x2="122" y2="116" stroke={S_MUTED} strokeWidth="1.1" strokeLinecap="round" />
-            </g>
-          </>
-        )
-
-      case 'ui-ux-graphic-design':
-        return (
-          <>
-            <line x1="46" y1="154" x2="276" y2="39" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <polygon points="168,32 238,67 238,131 168,96" fill={F_SOFT} stroke={S_MUTED} strokeWidth="1" />
-            <circle cx="192" cy="70" r="10" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-            <line x1="208" y1="74" x2="228" y2="84" stroke={S_MUTED} strokeWidth="1.2" strokeLinecap="round" />
-            <line x1="208" y1="84" x2="224" y2="92" stroke={S_GUIDE} strokeWidth="1.1" strokeLinecap="round" />
-            <g className="iso-lift">
-              <polygon points="104,56 174,91 174,155 104,120" fill={F_TOP} fillOpacity="0.95" stroke={S_INK} strokeWidth="1.2" />
-              <polygon points="116,74 134,83 134,101 116,92" fill={F_ACCENT} stroke={ORANGE} strokeWidth="1.15" />
-              <polygon points="140,86 158,95 158,113 140,104" fill={F_SIDE} stroke={S_MUTED} strokeWidth="0.95" />
-              <polygon points="116,98 134,107 134,125 116,116" fill={F_SIDE} stroke={S_MUTED} strokeWidth="0.95" />
-              <polygon points="140,110 158,119 158,137 140,128" fill={F_SOFT} stroke={S_MUTED} strokeWidth="0.95" />
-              <circle cx="104" cy="56" r="2.5" fill={F_TOP} stroke={ORANGE} strokeWidth="1.2" />
-              <circle cx="174" cy="155" r="2.5" fill={F_TOP} stroke={ORANGE} strokeWidth="1.2" />
-            </g>
-          </>
-        )
-
-      case 'devops-cloud':
-        return (
-          <>
-            <line x1="28" y1="146" x2="292" y2="14" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <line x1="36" y1="54" x2="286" y2="179" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <polygon points="160,52 272,108 160,164 48,108" fill={F_SOFT} stroke={S_MUTED} strokeWidth="1" />
-            <line x1="112" y1="98" x2="160" y2="74" stroke={ORANGE} strokeWidth="1.2" strokeDasharray="3 3" />
-            <line x1="160" y1="74" x2="208" y2="98" stroke={ORANGE} strokeWidth="1.2" strokeDasharray="3 3" />
-            <line x1="112" y1="98" x2="160" y2="122" stroke={S_MUTED} strokeWidth="1" />
-            <line x1="208" y1="98" x2="160" y2="122" stroke={S_MUTED} strokeWidth="1" />
-            <polygon points="112,78 136,90 112,102 88,90" fill={F_TOP} stroke={S_INK} strokeWidth="1.1" />
-            <polygon points="88,90 112,102 112,120 88,108" fill={F_SIDE} stroke={S_INK} strokeWidth="1.05" />
-            <polygon points="112,102 136,90 136,108 112,120" fill={F_TOP} stroke={S_INK} strokeWidth="1.05" />
-            <polygon points="208,78 232,90 208,102 184,90" fill={F_TOP} stroke={S_INK} strokeWidth="1.1" />
-            <polygon points="184,90 208,102 208,120 184,108" fill={F_SIDE} stroke={S_INK} strokeWidth="1.05" />
-            <polygon points="208,102 232,90 232,108 208,120" fill={F_TOP} stroke={S_INK} strokeWidth="1.05" />
-            <g className="iso-lift">
-              <polygon points="160,32 190,47 160,62 130,47" fill={F_ACCENT} stroke={ORANGE} strokeWidth="1.3" />
-              <polygon points="130,47 160,62 160,86 130,71" fill={F_SIDE} stroke={S_INK} strokeWidth="1.15" />
-              <polygon points="160,62 190,47 190,71 160,86" fill={F_TOP} stroke={S_INK} strokeWidth="1.15" />
-              <circle cx="160" cy="47" r="2.8" fill={ORANGE} />
-            </g>
-            <polygon points="160,110 184,122 160,134 136,122" fill={F_TOP} stroke={S_MUTED} strokeWidth="1.05" />
-            <polygon points="136,122 160,134 160,148 136,136" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-            <polygon points="160,134 184,122 184,136 160,148" fill={F_TOP} stroke={S_MUTED} strokeWidth="1" />
-          </>
-        )
-
-      default:
-        return (
-          <>
-            <line x1="48" y1="152" x2="272" y2="40" stroke={S_GUIDE} strokeWidth="0.9" strokeDasharray="2 4" />
-            <polygon points="160,64 236,102 160,140 84,102" fill={F_SIDE} stroke={S_MUTED} strokeWidth="1" />
-            <g className="iso-lift">
-              <polygon points="160,36 228,70 160,104 92,70" fill={F_TOP} stroke={S_INK} strokeWidth="1.2" />
-              <circle cx="160" cy="70" r="3.2" fill={ORANGE} />
-            </g>
-          </>
-        )
-    }
-  }
-
+/** Isometric box. x,y = centre of the top face, r = half its width, h = height. */
+const Box = ({ x, y, r, h, line = INK, top = TOP, edge = line }: { x: number; y: number; r: number; h: number; line?: string; top?: string; edge?: string }) => {
+  const q = r / 2
   return (
-    <div className="cx-art" aria-hidden="true">
-      <svg viewBox="0 0 320 184" fill="none" focusable="false">
-        {renderArt()}
-      </svg>
-    </div>
+    <>
+      <path d={`M${x - r} ${y}L${x} ${y + q}V${y + q + h}L${x - r} ${y + h}Z`} fill={SIDE} stroke={line} strokeWidth="1.1" strokeLinejoin="round" />
+      <path d={`M${x} ${y + q}L${x + r} ${y}V${y + h}L${x} ${y + q + h}Z`} fill={TOP} stroke={line} strokeWidth="1.1" strokeLinejoin="round" />
+      <path d={`M${x} ${y - q}L${x + r} ${y}L${x} ${y + q}L${x - r} ${y}Z`} fill={top} stroke={edge} strokeWidth="1.2" strokeLinejoin="round" />
+    </>
   )
+}
+
+/** Upright isometric panel; children are drawn flat in its own coordinates. */
+const Panel = ({ x, y, w, h, fill = TOP, line = INK, rx = 0, children }: { x: number; y: number; w: number; h: number; fill?: string; line?: string; rx?: number } & Kids) => (
+  <g transform={`matrix(1 .5 0 1 ${x} ${y})`}>
+    <rect width={w} height={h} rx={rx} fill={fill} stroke={line} strokeWidth="1.15" />
+    {children}
+  </g>
+)
+
+/** Flat isometric square lying on the floor, from its back corner; children are drawn flat in its own coordinates. */
+const Floor = ({ x, y, s, fill = SOFT, line = MUTED, children }: { x: number; y: number; s: number; fill?: string; line?: string } & Kids) => (
+  <g transform={`matrix(1 .5 -1 .5 ${x} ${y})`}>
+    <rect width={s} height={s} fill={fill} stroke={line} strokeWidth="1" />
+    {children}
+  </g>
+)
+
+/** One of the site's service icons. x,y = its centre, s = its size. */
+const Icon = ({ n, x, y, s, line = INK, w = 1.3, fill }: { n: string; x: number; y: number; s: number; line?: string; w?: number; fill?: string }) => (
+  <path
+    transform={`translate(${x - s / 2} ${y - s / 2}) scale(${s / 24})`}
+    d={SERVICE_ICONS[n].d}
+    fill={fill}
+    stroke={line}
+    strokeWidth={(w * 24) / s}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+)
+
+/** Icon lying on the top face of a box. */
+const TopIcon = ({ n, x, y, s, line }: { n: string; x: number; y: number; s: number; line?: string }) => (
+  <g transform={`matrix(1 .5 -1 .5 ${x} ${y})`}><Icon n={n} x={0} y={0} s={s} line={line} /></g>
+)
+
+const Guides = () => <path d="M40 156L280 36M48 36L272 148" stroke={GUIDE} strokeWidth=".9" strokeDasharray="2 4" />
+
+const CURSOR = 'M0 0V13L3.4 9.8L6 15.4L8.6 14.2L6 8.8H10.6Z'
+
+/* A box that rises out of the floor: the clip hides whatever is still below its base. */
+const Rise = ({ id, x, y, r, h, d, ...box }: { id: string; x: number; y: number; r: number; h: number; d: number; line?: string; top?: string; edge?: string }) => (
+  <>
+    <clipPath id={id}><path d={`M${x - r - 2} -40V${y + h}L${x} ${y + h + r / 2 + 1}L${x + r + 2} ${y + h}V-40Z`} /></clipPath>
+    <g clipPath={`url(#${id})`}>
+      <g className="sc-rise" style={mv({ d, h: h + r + 2 })}><Box x={x} y={y} r={r} h={h} {...box} /></g>
+    </g>
+  </>
+)
+
+const ART: Record<string, () => React.ReactNode> = {
+  /* The model writes: text and an image appear on the page below it. */
+  'ai-generative-ai': () => (
+    <>
+      <Guides />
+      <Floor x={160} y={86} s={86} fill={SIDE}>
+        {[[14, 74, ORANGE], [24, 64, INK], [34, 70, INK], [44, 52, INK]].map(([v, u, c], i) => (
+          <path key={i} className="sc-draw" style={mv({ d: i * 0.45 })} pathLength={1} d={`M12 ${v}H${u}`} stroke={c as string} strokeWidth="2.2" />
+        ))}
+        <g className="sc-pop" style={mv({ d: 2 })}>
+          <rect x="12" y="54" width="30" height="22" fill={PALE} stroke={ORANGE} strokeWidth="1.2" />
+          <path d="M15 73L23 62L29 69L33 65L39 73Z" fill={ORANGE} />
+        </g>
+        <path className="sc-draw" style={mv({ d: 2.3 })} pathLength={1} d="M50 60H74" stroke={INK} strokeWidth="2.2" />
+        <path className="sc-draw" style={mv({ d: 2.6 })} pathLength={1} d="M50 70H66" stroke={INK} strokeWidth="2.2" />
+      </Floor>
+      <path className="sc-flow" d="M112 76V112M160 92V122M208 76V112" stroke={ORANGE} strokeWidth="1.2" strokeDasharray="3 5" opacity=".7" />
+      <g className="sc-bob">
+        <path d="M160 18L238 57L160 96L82 57Z" fill={TOP} stroke={INK} strokeWidth="1.25" />
+        <path d="M238 57V61L160 100L82 61V57" stroke={MUTED} strokeWidth="1" />
+        <g transform="matrix(1 .5 -1 .5 160 57)">
+          <path className="sc-spark" d="M0-23Q3.4-3.4 23 0Q3.4 3.4 0 23Q-3.4 3.4-23 0Q-3.4-3.4 0-23Z" fill={ORANGE} />
+          <path className="sc-pop" style={mv({ d: 0.8, t: 3 })} d="M24-24Q25-17 32-16Q25-15 24-8Q23-15 16-16Q23-17 24-24Z" fill={INK} />
+          <path className="sc-pop" style={mv({ d: 1.6, t: 3 })} d="M-24 10Q-23 16-17 17Q-23 18-24 24Q-25 18-31 17Q-25 16-24 10Z" fill={INK} />
+        </g>
+      </g>
+    </>
+  ),
+
+  /* Data grows, then the prediction line runs through it. */
+  'machine-learning': () => (
+    <>
+      <Guides />
+      <Floor x={160} y={64} s={96}><path d="M24 0V96M48 0V96M72 0V96M0 24H96M0 48H96M0 72H96" stroke={GUIDE} strokeWidth=".85" /></Floor>
+      <Rise id="ca-ml-3" x={194} y={44} r={16} h={52} d={0.6} top={PALE} edge={ORANGE} />
+      <Rise id="ca-ml-2" x={160} y={76} r={16} h={36} d={0.3} />
+      <Rise id="ca-ml-1" x={126} y={108} r={16} h={20} d={0} />
+      <path className="sc-draw" style={mv({ d: 1.4 })} pathLength={1} d="M92 118L126 102L160 70L194 38L230 16" stroke={ORANGE} strokeWidth="2" strokeLinejoin="round" />
+      {[[126, 102], [160, 70], [194, 38]].map(([x, y], i) => (
+        <rect key={x} className="sc-pop" style={mv({ d: 1.6 + i * 0.25 })} x={x - 3.5} y={y - 3.5} width="7" height="7" rx="1.5" fill={TOP} stroke={ORANGE} strokeWidth="1.6" />
+      ))}
+      <path className="sc-pop" style={mv({ d: 2.5 })} d="M220 13.5L233 14L227 25.5Z" fill={ORANGE} />
+    </>
+  ),
+
+  /* Scan the part, lock on to it, light up the layers behind. */
+  'deep-learning-computer-vision': () => (
+    <>
+      <Guides />
+      <Panel x={172} y={24} w={68} h={70} fill={SIDE} line={MUTED}>
+        {[[0, 0], [2, 0], [1, 1], [3, 1], [0, 2], [2, 2]].map(([c, r], i) => (
+          <rect key={i} className="sc-lit" style={mv({ d: 2.4 + i * 0.18 })} x={c * 17} y={r * 23.33} width="17" height="23.33" fill={ORANGE} fillOpacity=".55" />
+        ))}
+        <path d="M17 0V70M34 0V70M51 0V70M0 23.3H68M0 46.6H68" stroke={GUIDE} strokeWidth=".85" />
+      </Panel>
+      <Panel x={130} y={46} w={68} h={70}>
+        {[[14, 12], [36, 12], [14, 36], [36, 36]].map(([x, y], i) => (
+          <g key={i}>
+            <rect x={x} y={y} width="19" height="21" fill={SOFT} stroke={MUTED} strokeWidth=".9" />
+            <rect className="sc-lit" style={mv({ d: 1.8 + i * 0.18 })} x={x} y={y} width="19" height="21" fill={PALE} stroke={ORANGE} strokeWidth="1.2" />
+          </g>
+        ))}
+      </Panel>
+      <Panel x={80} y={66} w={72} h={74}>
+        <path d="M36 18L50 26V42L36 50L22 42V26Z" fill={SIDE} stroke={INK} strokeWidth="1.3" strokeLinejoin="round" />
+        <path d="M36 26.5L43 30.5V38L36 42L29 38V30.5Z" fill={TOP} stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
+        <g className="sc-snap"><path d="M14 20V11H23M49 11H58V20M58 48V57H49M23 57H14V48" stroke={ORANGE} strokeWidth="2" /></g>
+        <g className="sc-pop" style={mv({ d: 1.3 })}>
+          <rect x="14" y="61" width="26" height="9" rx="1.5" fill={ORANGE} />
+          <path d="M17 65.5L19.5 68L23.5 63.5M27 65.7H36" stroke={TOP} strokeWidth="1.3" />
+        </g>
+        <g className="sc-scan"><rect width="72" height="12" y="-12" fill={ORANGE} fillOpacity=".12" /><path d="M0 0H72" stroke={ORANGE} strokeWidth="1.5" /></g>
+      </Panel>
+    </>
+  ),
+
+  /* The agent hands a task to one tool after another. */
+  'ai-agents': () => {
+    const tools = [
+      { x: 246, y: 62, n: 'mail' },
+      { x: 232, y: 132, n: 'chart' },
+      { x: 78, y: 118, n: 'database' },
+      { x: 96, y: 44, n: 'chat' },
+    ]
+    return (
+      <>
+        <ellipse className="sc-flow slow" cx="160" cy="94" rx="122" ry="60" stroke={MUTED} strokeWidth="1" strokeDasharray="3 5" />
+        {tools.map((t, i) => (
+          <g key={t.n}>
+            <path d={`M160 96L${t.x} ${t.y + 6}`} stroke={MUTED} strokeWidth="1" />
+            <g className="sc-go" style={mv({ d: i * 1.5, x: t.x - 160, y: t.y + 6 - 96 })}><Box x={160} y={92} r={8} h={5} line={ORANGE} top={ORANGE} /></g>
+          </g>
+        ))}
+        {tools.map((t, i) => (
+          <g key={t.n} className="sc-tile" style={mv({ d: i * 1.5 })}>
+            <Box x={t.x} y={t.y} r={27} h={8} line={MUTED} />
+            <path className="sc-lit" style={mv({ d: i * 1.5 + 0.7 })} d={`M${t.x} ${t.y - 13.5}L${t.x + 27} ${t.y}L${t.x} ${t.y + 13.5}L${t.x - 27} ${t.y}Z`} fill={PALE} stroke={ORANGE} strokeWidth="1.4" />
+            <TopIcon n={t.n} x={t.x} y={t.y} s={17} />
+          </g>
+        ))}
+        <g className="sc-bob soft">
+          <Box x={160} y={76} r={36} h={26} />
+          <TopIcon n="agents" x={160} y={76} s={26} line={ORANGE} />
+        </g>
+      </>
+    )
+  },
+
+  /* One window runs the task list, guarded by permissions. */
+  'agentic-os': () => (
+    <>
+      <Guides />
+      <g className="sc-fan" style={mv({ x: 14, y: -7 })}><Panel x={196} y={18} w={70} h={64} fill={SOFT} line={GUIDE} /></g>
+      <g className="sc-fan" style={mv({ x: 9, y: -4.5 })}><Panel x={175} y={29} w={70} h={64} fill={SIDE} line={MUTED} /></g>
+      <g className="sc-fan" style={mv({ x: 4, y: -2 })}><Panel x={154} y={40} w={70} h={64} line={MUTED} /></g>
+      <Panel x={126} y={49} w={78} h={70}>
+        <path d="M0 13H78M7 6.5H30" stroke={MUTED} strokeWidth="1.2" />
+        <rect className="sc-rows" x="4" y="17" width="70" height="15" fill={PALE} stroke={ORANGE} strokeWidth="1.1" />
+        {[0, 1, 2].map((i) => (
+          <g key={i} transform={`translate(0 ${i * 17})`}>
+            <rect x="9" y="20.5" width="8" height="8" rx="1.5" fill={TOP} stroke={INK} strokeWidth="1.1" />
+            <path className="sc-draw" style={mv({ d: 0.9 + i * 1.2 })} pathLength={1} d="M10.5 24.5L12.8 27L18.5 19.5" stroke={ORANGE} strokeWidth="2" />
+            <path d={`M23 24.5H${[62, 54, 66][i]}`} stroke={MUTED} strokeWidth="2" />
+          </g>
+        ))}
+      </Panel>
+      <path className="sc-flow" d="M112 128L132 118" stroke={ORANGE} strokeWidth="1.4" strokeDasharray="3 5" />
+      <g className="sc-bob soft">
+        <Panel x={62} y={84} w={52} h={50} fill={SIDE}>
+          <g className="sc-beat"><Icon n="shield" x={26} y={25} s={34} line={ORANGE} w={1.7} fill={TOP} /></g>
+        </Panel>
+      </g>
+    </>
+  ),
+
+  /* A deal moves across the pipeline until it is won. */
+  'crm-systems': () => {
+    const Person = ({ u, v, line = MUTED }: { u: number; v: number; line?: string }) => (
+      <g transform={`translate(${u} ${v})`}>
+        <path d="M4.5 13C4.5 9.5 12 9.5 12 13M8.2 8.2A2.4 2.4 0 1 0 8.2 3.4A2.4 2.4 0 1 0 8.2 8.2Z" stroke={line} strokeWidth="1.2" />
+        <path d="M15.5 6H23M15.5 10.5H20" stroke={line} strokeWidth="1.3" />
+      </g>
+    )
+    return (
+      <>
+        <Guides />
+        <path d="M46 84V92L160 149L274 92V84" fill={SIDE} stroke={MUTED} strokeWidth="1" />
+        <Floor x={160} y={27} s={114}>
+          <path d="M38 0V114M76 0V114" stroke={MUTED} strokeWidth="1" />
+          <path d="M6 8H20M44 8H58M82 8H96" stroke={INK} strokeWidth="2.2" />
+          {[[5, 17], [5, 41], [43, 17], [81, 17], [81, 41], [43, 88]].map(([u, v]) => (
+            <g key={`${u}-${v}`}><rect x={u} y={v} width="28" height="17" fill={TOP} stroke={MUTED} strokeWidth="1" /><Person u={u} v={v} /></g>
+          ))}
+          <rect x="81" y="65" width="28" height="17" stroke={ORANGE} strokeWidth="1" strokeDasharray="3 3" />
+        </Floor>
+        <g className="sc-hop">
+          <g transform="matrix(1 .5 -1 .5 160 27)">
+            <g className="sc-deal">
+              <rect x="5" y="65" width="28" height="17" fill={PALE} stroke={ORANGE} strokeWidth="1.5" />
+              <Person u={5} v={65} line={ORANGE} />
+            </g>
+          </g>
+        </g>
+        <g className="sc-pop" style={mv({ d: 3.5 })}>
+          <rect x="170" y="54" width="24" height="24" rx="7" fill={ORANGE} />
+          <path d="M176 66.5L180.5 71L188.5 61.5" stroke={TOP} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      </>
+    )
+  },
+
+  /* Goods circulate between stock, production, sales and reporting. */
+  'erp-systems': () => {
+    const units = [
+      { x: 160, y: 40, r: 30, h: 32, n: 'erp', d: 0.6 },
+      { x: 82, y: 86, r: 25, h: 24, n: 'cube', d: 2.1 },
+      { x: 238, y: 86, r: 25, h: 24, n: 'cart', d: 2.1 },
+      { x: 160, y: 131, r: 23, h: 16, n: 'chart', d: 0.6 },
+    ]
+    return (
+      <>
+        <Floor x={160} y={48} s={124} />
+        <path className="sc-flow" d="M82 110L160 71L238 110L160 149Z" stroke={ORANGE} strokeWidth="1.3" strokeDasharray="3 5" />
+        <g className="sc-loop"><Box x={82} y={100} r={9} h={9} line={ORANGE} top={PALE} /></g>
+        <g className="sc-loop" style={mv({ d: -3 })}><Box x={82} y={100} r={9} h={9} line={ORANGE} top={PALE} /></g>
+        {units.map((u, i) => (
+          <g key={u.n} className="sc-tile" style={mv({ d: u.d, t: 3 })}>
+            <Box x={u.x} y={u.y} r={u.r} h={u.h} top={i ? TOP : PALE} edge={i ? INK : ORANGE} />
+            <TopIcon n={u.n} x={u.x} y={u.y} s={i ? 17 : 21} line={i ? INK : ORANGE} />
+          </g>
+        ))}
+      </>
+    )
+  },
+
+  /* The page builds itself, then someone uses it. */
+  'websites-frontend': () => (
+    <>
+      <Guides />
+      <g className="sc-fan" style={mv({ x: 14, y: -7 })}><Panel x={178} y={16} w={84} h={66} fill={SOFT} line={GUIDE} /></g>
+      <g className="sc-fan" style={mv({ x: 7, y: -3.5 })}><Panel x={144} y={30} w={90} h={70} fill={SIDE} line={MUTED} /></g>
+      <Panel x={94} y={42} w={106} h={78}>
+        <path d="M0 12H106" stroke={MUTED} strokeWidth="1" />
+        <rect x="8" y="3.5" width="44" height="5.5" rx="2.75" stroke={MUTED} strokeWidth="1" />
+        <path className="sc-draw" pathLength={1} d="M9 22H50" stroke={INK} strokeWidth="3" />
+        <path className="sc-draw" style={mv({ d: 0.25 })} pathLength={1} d="M9 29H40" stroke={MUTED} strokeWidth="2" />
+        <g className="sc-pop" style={mv({ d: 0.6 })}><rect x="9" y="35" width="26" height="9" rx="4.5" fill={ORANGE} /></g>
+        <g className="sc-pop" style={mv({ d: 0.8 })}>
+          <rect x="60" y="18" width="38" height="28" fill={PALE} stroke={ORANGE} strokeWidth="1.1" />
+          <path d="M64 42L74 29L81 37L86 32L94 42Z" fill={ORANGE} />
+        </g>
+        {[9, 40, 71].map((x, i) => (
+          <g key={x} className="sc-pop" style={mv({ d: 1.1 + i * 0.2 })}><rect x={x} y="52" width="27" height="19" fill={SIDE} stroke={MUTED} strokeWidth="1" /></g>
+        ))}
+        <rect className="sc-ring" style={mv({ d: 2.95 })} x="9" y="35" width="26" height="9" rx="4.5" stroke={ORANGE} strokeWidth="1.5" />
+        <g className="sc-cursor"><path d={CURSOR} transform="translate(25 39)" fill="#171717" stroke={TOP} strokeWidth="1.2" strokeLinejoin="round" /></g>
+      </Panel>
+    </>
+  ),
+
+  /* Requests go in, the stack answers. */
+  'backend-apis': () => (
+    <>
+      <path d="M48 36L272 148" stroke={GUIDE} strokeWidth=".9" strokeDasharray="2 4" />
+      <path className="sc-flow" d="M22 152L104 111M216 111L298 70" stroke={ORANGE} strokeWidth="1.3" strokeDasharray="3 5" />
+      <g className="sc-go" style={mv({ d: 0, t: 3, x: 82, y: -41 })}><Box x={22} y={146} r={9} h={8} line={ORANGE} top={PALE} /></g>
+      <g className="sc-go" style={mv({ d: 1.5, t: 3, x: 82, y: -41 })}><Box x={216} y={105} r={9} h={8} line={ORANGE} top={ORANGE} /></g>
+      {[118, 88, 58].map((y, i) => (
+        <g key={y} className="sc-stack" style={mv({ y: [0, -4, -8][i], t: 3 })}>
+          <Box x={160} y={y} r={68} h={14} top={i === 2 ? TOP : SOFT} />
+          <g transform={`matrix(1 .5 0 1 92 ${y})`}>
+            {[8, 22, 36].map((x, k) => <rect key={x} className="sc-blink" style={mv({ d: (i * 2 + k) * 0.23, t: 1.6 })} x={x} y="5.5" width="10" height="3.5" rx="1" fill={ORANGE} />)}
+          </g>
+          {i === 2 && <TopIcon n="frontend" x={160} y={58} s={34} line={ORANGE} />}
+        </g>
+      ))}
+    </>
+  ),
+
+  /* Releases go out from the cloud; a new server appears when it is needed. */
+  'devops-cloud': () => (
+    <>
+      <Floor x={160} y={62} s={112}><path d="M37 0V112M75 0V112M0 37H112M0 75H112" stroke={GUIDE} strokeWidth=".85" /></Floor>
+      <path className="sc-flow" d="M160 56L92 92M160 56L228 92M160 56V126" stroke={ORANGE} strokeWidth="1.3" strokeDasharray="3 5" />
+      {[[-68, 36, 0], [68, 36, 0.35], [0, 66, 1.9]].map(([x, y, d]) => (
+        <g key={x} className="sc-go" style={mv({ x, y, d, t: x ? 3 : 6 })}><Box x={160} y={50} r={8} h={8} line={ORANGE} top={ORANGE} /></g>
+      ))}
+      {[92, 228].map((x, i) => (
+        <g key={x} className="sc-tile" style={mv({ d: i * 0.35, t: 3 })}>
+          <Box x={x} y={92} r={25} h={28} />
+          <g transform={`matrix(1 .5 0 1 ${x - 25} 92)`}>
+            {[7, 14, 21].map((y, k) => <rect key={y} className="sc-blink" style={mv({ d: k * 0.3 + i * 0.4, t: 1.6 })} x="5" y={y - 1} width="14" height="3" rx="1" fill={ORANGE} />)}
+          </g>
+        </g>
+      ))}
+      <Rise id="ca-devops" x={160} y={124} r={24} h={24} d={0.9} top={PALE} edge={ORANGE} />
+      <g className="sc-bob soft">
+        <Icon n="cloud" x={160} y={34} s={84} w={1.4} fill={TOP} />
+        <path className="sc-up" d="M160 54V36M152.5 43L160 35.5L167.5 43" stroke={ORANGE} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </>
+  ),
+
+  /* Screens swipe by; a message slides in. */
+  'mobile-apps': () => (
+    <>
+      <Guides />
+      <g className="sc-fan" style={mv({ x: 10, y: -5 })}>
+        <Panel x={186} y={30} w={52} h={98} rx={7} fill={SIDE} line={MUTED}><path d="M19 6H33M8 20H44M8 28H34M8 36H40" stroke={MUTED} strokeWidth="1.6" strokeLinecap="round" /></Panel>
+      </g>
+      <Panel x={122} y={22} w={60} h={112} rx={8}>
+        <clipPath id="ca-mobile"><rect x="4" y="12" width="52" height="84" /></clipPath>
+        <path d="M23 6.5H37" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+        <g clipPath="url(#ca-mobile)">
+          <g className="sc-swipe">
+            {['chart', 'cart', 'vision', 'chart'].map((n, i) => (
+              <g key={i} transform={`translate(${4 + i * 52} 12)`}>
+                <rect x="5" y="4" width="42" height="42" rx="4" fill={i % 3 ? SIDE : PALE} stroke={i % 3 ? INK : ORANGE} strokeWidth="1.2" />
+                <Icon n={n} x={26} y={25} s={25} line={i % 3 ? INK : ORANGE} w={1.6} />
+                <path d="M5 56H42M5 64H32" stroke={MUTED} strokeWidth="2.2" strokeLinecap="round" />
+                <rect x="5" y="71" width="24" height="9" rx="4.5" fill={ORANGE} />
+              </g>
+            ))}
+          </g>
+        </g>
+        <path d="M22 104H38" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+      </Panel>
+      <g className="sc-note">
+        <Panel x={76} y={66} w={66} h={24} rx={5} line={ORANGE}>
+          <Icon n="chat" x={14} y={12.5} s={15} line={ORANGE} w={1.7} />
+          <path d="M27 9H56M27 15.5H46" stroke={INK} strokeWidth="1.7" strokeLinecap="round" />
+        </Panel>
+      </g>
+    </>
+  ),
+
+  /* A designer places a block and draws a curve. */
+  'ui-ux-graphic-design': () => (
+    <>
+      <Guides />
+      <g className="sc-fan" style={mv({ x: 10, y: -5 })}>
+        <Panel x={180} y={20} w={72} h={70} fill={SOFT} line={MUTED}>
+          <Icon n="design" x={22} y={24} s={27} />
+          <path d="M42 17H62M42 25H56" stroke={MUTED} strokeWidth="1.8" />
+          {[ORANGE, '#171717', '#E3DAD0'].map((c, i) => <rect key={c} x={9 + i * 19} y="47" width="14" height="14" rx="2" fill={c} />)}
+          <rect className="sc-pick" x="6.5" y="44.5" width="19" height="19" rx="4" stroke={INK} strokeWidth="1.3" />
+        </Panel>
+      </g>
+      <Panel x={88} y={42} w={98} h={82}>
+        <path d="M0 27.3H98M0 54.6H98M32.7 0V82M65.3 0V82" stroke={GUIDE} strokeWidth=".8" />
+        <rect x="54" y="42" width="34" height="28" stroke={MUTED} strokeWidth="1" strokeDasharray="3 3" />
+        <path className="sc-draw" style={mv({ d: 2.4 })} pathLength={1} d="M10 70C22 38 34 82 48 50" stroke={INK} strokeWidth="1.8" />
+        <g className="sc-pop" style={mv({ d: 2.3 })}><rect x="7" y="67" width="6" height="6" fill={TOP} stroke={ORANGE} strokeWidth="1.3" /></g>
+        <g className="sc-pop" style={mv({ d: 3.3 })}><rect x="45" y="47" width="6" height="6" fill={TOP} stroke={ORANGE} strokeWidth="1.3" /></g>
+        <g className="sc-drag">
+          <rect className="sc-tint" x="54" y="42" width="34" height="28" fill={PALE} stroke={ORANGE} strokeWidth="1.5" />
+          <path d="M51.5 39.5H56.5V44.5H51.5ZM85.5 39.5H90.5V44.5H85.5ZM51.5 67.5H56.5V72.5H51.5ZM85.5 67.5H90.5V72.5H85.5Z" fill={TOP} stroke={ORANGE} strokeWidth="1.2" />
+          <path d={CURSOR} transform="translate(77 59)" fill="#171717" stroke={TOP} strokeWidth="1.2" strokeLinejoin="round" />
+        </g>
+      </Panel>
+    </>
+  ),
+}
+
+/** Fallback for services added later in the CMS. */
+const Default = () => (
+  <>
+    <Guides />
+    <Floor x={160} y={78} s={76} fill={SIDE} />
+    <path className="sc-flow" d="M112 72V110M208 72V110" stroke={ORANGE} strokeWidth="1.2" strokeDasharray="3 5" />
+    <g className="sc-bob">
+      <Box x={160} y={62} r={68} h={8} />
+      <TopIcon n="cube" x={160} y={62} s={36} line={ORANGE} />
+    </g>
+  </>
+)
+
+/** Animated isometric scene for each service card. */
+export function CapabilityArt({ slug }: { slug: string }) {
+  return <LiveArt className="cx-art" viewBox="0 0 320 184">{(ART[slug] || Default)()}</LiveArt>
 }

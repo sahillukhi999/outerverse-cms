@@ -15,7 +15,7 @@ export function ServicesExplorer({ groups }: { groups: Group[]; projects?: Recor
   const [phase, setPhase] = useState<'idle' | 'leaving'>('idle')
   const [dir, setDir] = useState<1 | -1>(1)
   const [highlighted, setHighlighted] = useState<string | null>(null)
-  const [thumb, setThumb] = useState<{ x: number; w: number; ready: boolean }>({ x: 0, w: 0, ready: false })
+  const [thumb, setThumb] = useState({ x: 0, y: 0, w: 0, h: 0, ready: false })
 
   const navRef = useRef<HTMLDivElement | null>(null)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -60,7 +60,7 @@ export function ServicesExplorer({ groups }: { groups: Group[]; projects?: Recor
   const measureThumb = useCallback(() => {
     const btn = tabRefs.current[g]
     if (!btn) return
-    setThumb({ x: btn.offsetLeft, w: btn.offsetWidth, ready: true })
+    setThumb({ x: btn.offsetLeft, y: btn.offsetTop, w: btn.offsetWidth, h: btn.offsetHeight, ready: true })
   }, [g])
 
   useLayoutEffect(() => {
@@ -114,7 +114,7 @@ export function ServicesExplorer({ groups }: { groups: Group[]; projects?: Recor
           <span
             className={`cx-thumb${thumb.ready ? ' ready' : ''}`}
             aria-hidden="true"
-            style={{ width: thumb.w, transform: `translate3d(${thumb.x}px, 0, 0)` }}
+            style={{ width: thumb.w, height: thumb.h, transform: `translate3d(${thumb.x}px, ${thumb.y}px, 0)` }}
           />
           {groups.map((x, i) => (
             <button
