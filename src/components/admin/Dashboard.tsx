@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link'
 import type { Payload, TypedUser } from 'payload'
 import { Icon } from './icons'
 import { StarterImport } from './StarterImport'
@@ -71,7 +72,7 @@ export default async function Dashboard({ payload, user }: Props) {
         </div>
         <div className="ov-dash__head-actions">
           <a className="ov-btn ov-btn--ghost" href="/" target="_blank" rel="noreferrer"><Icon name="external" size={16} />View website</a>
-          <a className="ov-btn ov-btn--primary" href="/admin/collections/pages/create"><Icon name="plus" size={16} />New page</a>
+          <Link className="ov-btn ov-btn--primary" href="/admin/collections/pages/create"><Icon name="plus" size={16} />New page</Link>
         </div>
       </header>
 

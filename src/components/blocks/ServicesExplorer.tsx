@@ -99,6 +99,8 @@ export function ServicesExplorer({ groups }: { groups: Group[]; projects?: Recor
   }, [groups, switchTo])
 
   useEffect(() => {
+    // The URL hash only exists in the browser, so it is read after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fromHash()
     window.addEventListener('hashchange', fromHash)
     return () => window.removeEventListener('hashchange', fromHash)

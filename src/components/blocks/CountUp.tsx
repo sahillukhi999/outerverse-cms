@@ -11,6 +11,8 @@ export function CountUp({ value }: { value: string }) {
 
   useEffect(() => {
     if (!m || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // The server renders the final number; only a browser that allows motion counts up from 0.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setN(0)
     const el = ref.current!
     let raf = 0

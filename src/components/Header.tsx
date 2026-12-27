@@ -100,6 +100,8 @@ export function Header({ siteName, logoUrl, nav, button, email, projectCount }: 
     show(false)
   }
 
+  // Close the panel when the route changes.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => show(false), [pathname, show])
 
   // Spring that drives width, height, outline and panel fade together.

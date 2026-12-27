@@ -21,7 +21,7 @@ export function Principles({ block }: { block: BlockOf<'principles'> }) {
               </div>
               {p.proof && (
                 <div className="pr-proof">
-                  <small>Where we've done it</small>
+                  <small>Where we’ve done it</small>
                   <span>{p.proof}</span>
                 </div>
               )}

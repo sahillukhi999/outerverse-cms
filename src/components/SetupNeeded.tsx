@@ -10,9 +10,9 @@ export function SetupNeeded() {
     <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: '48px 20px', fontFamily: 'Geist, system-ui, sans-serif', background: '#fff', color: '#171717' }}>
       <div style={{ maxWidth: 640, width: '100%' }}>
         <span style={{ display: 'inline-block', fontSize: 12, fontWeight: 600, padding: '5px 12px', borderRadius: 999, background: '#F26004', color: '#fff' }}>Almost there</span>
-        <h1 style={{ marginTop: 18, fontSize: 44, lineHeight: 1.05, letterSpacing: '-0.04em', fontWeight: 500 }}>The database isn't connected yet.</h1>
+        <h1 style={{ marginTop: 18, fontSize: 44, lineHeight: 1.05, letterSpacing: '-0.04em', fontWeight: 500 }}>The database isn’t connected yet.</h1>
         <p style={{ marginTop: 16, color: '#6E6E6A', fontSize: 17 }}>
-          The website and CMS are deployed, but the site can't reach its database. This usually fixes itself on the next deploy.
+          The website and CMS are deployed, but the site can’t reach its database. This usually fixes itself on the next deploy.
         </p>
         <ol style={{ listStyle: 'none', marginTop: 32, display: 'grid', gap: 12, padding: 0 }}>
           {steps.map(([t, d], i) => (

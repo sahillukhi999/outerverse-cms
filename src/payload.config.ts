@@ -90,7 +90,8 @@ export default buildConfig({
   db: usePostgres
     ? postgresAdapter({
         pool: { connectionString: dbUrl, max: 5 },
-        // Tables are created from SQL migrations in netlify/database/migrations, applied by Netlify on each deploy.
+        // Tables come from the migrations in src/migrations: Vercel runs them before each build (npm run vercel-build);
+        // Netlify applies the same SQL from netlify/database/migrations.
         push: false,
         migrationDir: path.resolve(dirname, 'migrations'),
       })

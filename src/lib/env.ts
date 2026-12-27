@@ -11,8 +11,11 @@ export const databaseUrl = process.env.NETLIFY_DB_URL || process.env.DATABASE_UR
 /** True when running on Netlify (build or functions). */
 export const onNetlify = !!(process.env.NETLIFY || process.env.NETLIFY_DB_URL || process.env.NETLIFY_BLOBS_CONTEXT || process.env.SITE_ID)
 
-/** Locally we fall back to a SQLite file. On Netlify a database must exist. */
-export const isConfigured = !!databaseUrl || !onNetlify
+/** True when running on Vercel (build or functions). */
+export const onVercel = !!process.env.VERCEL
+
+/** Locally we fall back to a SQLite file. On a host a database must exist: its disk is read-only. */
+export const isConfigured = !!databaseUrl || !(onNetlify || onVercel)
 
 export const resolvedDbUrl = databaseUrl || 'file:./outerverse.db'
 
@@ -24,5 +27,8 @@ export const payloadSecret =
   process.env.PAYLOAD_SECRET ||
   (databaseUrl ? crypto.createHash('sha256').update('outerverse:' + databaseUrl).digest('hex') : 'local-dev-secret-change-me')
 
-/** Public site URL: set it, or let Netlify tell us. */
-export const serverUrl = process.env.NEXT_PUBLIC_SERVER_URL || process.env.URL || ''
+/** Public site URL: set it, or let Netlify (URL) or Vercel (its production domain) tell us. */
+export const serverUrl =
+  process.env.NEXT_PUBLIC_SERVER_URL ||
+  process.env.URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
