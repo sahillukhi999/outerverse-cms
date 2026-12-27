@@ -5,6 +5,7 @@ import { isConfigured } from '@/lib/env'
 import { getPayloadClient, mediaAlt, mediaUrl } from '@/lib/payload'
 import { ArrowUpRight, SmartLink } from '@/components/ui'
 import { ProjectSections } from '@/components/ProjectSections'
+import { FeaturedWorkArt } from '@/components/blocks/FeaturedWorkArt'
 
 type Args = { params: Promise<{ slug: string }> }
 
@@ -37,7 +38,12 @@ export default async function ProjectPage({ params }: Args) {
           {p.externalLink && (
             <p className="proj-link"><SmartLink href={p.externalLink} className="btn btn-o" style={{ marginTop: 20 }}>Visit live product <ArrowUpRight /></SmartLink></p>
           )}
-          {p.image && <div className="proj-cover" data-reveal><img src={mediaUrl(p.image, 'large')} alt={mediaAlt(p.image)} /></div>}
+          {p.image ? (
+            <div className="proj-cover" data-reveal><img src={mediaUrl(p.image, 'large')} alt={mediaAlt(p.image)} /></div>
+          ) : (
+            // No screenshot (or it was withheld for privacy): the project's drawn artwork instead.
+            <div className="proj-cover proj-cover-art" data-reveal><FeaturedWorkArt slug={p.slug} title={p.title} practice={p.practice} status={p.status} /></div>
+          )}
           {!!p.metrics?.length && (
             <div className="proj-results">
               {p.metrics.map((m, i) => <div key={i} data-reveal style={{ ['--d' as string]: `${i * 0.1}s` }}><b>{m.value}</b><span>{m.label}</span></div>)}

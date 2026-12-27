@@ -1,5 +1,6 @@
 import { practiceMeta } from '@/lib/practice'
 import { ServiceIcon } from '../ServiceIcon'
+import { sceneFor } from './FeaturedWorkScenes'
 
 type Props = {
   slug: string
@@ -15,7 +16,7 @@ const WAVE_BARS = [
   24, 34, 20, 26, 14,
 ]
 
-/** Full-bleed studio artwork for FeaturedWork plates. Renders a framed studio mockup for uploaded CMS images, tailored dark editorial art for Voice AI & Computer Vision, and a practice-toned schematic fallback for any future project without an image. */
+/** Full-bleed studio artwork for FeaturedWork plates. Renders a framed studio mockup for uploaded CMS images, tailored dark editorial art for Voice AI, Computer Vision and the projects in FeaturedWorkScenes, and a practice-toned schematic fallback for any future project without an image. */
 export function FeaturedWorkArt({ slug, title, practice, status, imageUrl, imageAlt }: Props) {
   const m = practiceMeta(practice)
   const p = (practice || '').toLowerCase()
@@ -44,7 +45,11 @@ export function FeaturedWorkArt({ slug, title, practice, status, imageUrl, image
     )
   }
 
-  if (/voice/.test(p) || /voice/.test(s)) {
+  // Projects with their own drawn scene (see FeaturedWorkScenes).
+  const scene = sceneFor(s)
+  if (scene) return scene
+
+  if (/voice/.test(p) || /voice|calling/.test(s)) {
     return (
       <div className="fwa fwa-voice" aria-hidden="true">
         <div className="fwa-glow fwa-voice-glow" />

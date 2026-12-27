@@ -5073,6 +5073,595 @@ body.loaded.in-fw header:not(.open) {
   }
 }
 
+/* Drawn scenes (FeaturedWorkScenes): a board in the middle, side cards, warm dark plate */
+.fwa-scene {
+  background: linear-gradient(180deg, #100d0c 0%, #15100d 55%, #0c0b0b 100%);
+}
+
+.fwa-board {
+  position: relative;
+  z-index: 2;
+  width: min(54%, 520px);
+  padding: 18px 20px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 15, 13, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 38px 80px -28px rgba(0, 0, 0, 0.85);
+}
+
+.fwa-board-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.62);
+  white-space: nowrap;
+}
+
+.fwa-board-right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fwa-calls-key i {
+  width: 14px;
+  height: 2px;
+  background: #fff;
+}
+
+.fwa-calls-chart {
+  display: block;
+  width: 100%;
+  height: 150px;
+  overflow: visible;
+}
+
+.fwa-calls-bar {
+  fill: rgba(255, 255, 255, 0.22);
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+.fwa-calls-bar.is-hot {
+  fill: #f26004;
+}
+
+.fwa-calls-line {
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.fwa-calls-dot {
+  fill: #fff;
+  stroke: rgba(242, 96, 4, 0.9);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.fwa-calls-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.4);
+  font-variant-numeric: tabular-nums;
+}
+
+.fwa-voice-wing .fwa-calls-num {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fwa-calls-bar {
+    animation: fwaCallsBar 3.2s cubic-bezier(.22, 1, .36, 1) infinite alternate;
+    animation-delay: var(--d, 0s);
+  }
+  .fwa-calls-line {
+    stroke-dasharray: 1;
+    animation: fwaCallsLine 6.4s ease-in-out infinite;
+  }
+  .fwa-calls-dot {
+    animation: fwaCallsDot 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fwaCallsBar {
+  0% { transform: scaleY(0.72); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes fwaCallsLine {
+  0% { stroke-dashoffset: 1; }
+  45%, 80% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1; }
+}
+
+@keyframes fwaCallsDot {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* POS: barcode scan, receipt, stock per store */
+.fwa-pos-scan {
+  position: relative;
+  height: 44px;
+  margin-bottom: 12px;
+}
+
+.fwa-pos-scan svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fwa-pos-beam {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: 48%;
+  height: 2px;
+  background: #f26004;
+  box-shadow: 0 0 14px 2px rgba(242, 96, 4, 0.6);
+}
+
+.fwa-pos-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fwa-pos-lines li {
+  display: grid;
+  grid-template-columns: 1fr 40px 64px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.09);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.fwa-pos-lines b,
+.fwa-pos-total b {
+  text-align: right;
+  color: #fff;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fwa-pos-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 8px 0 14px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.fwa-pos-total b {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: #ff8a3d;
+}
+
+.fwa-pos-stores,
+.fwa-wall-classes {
+  display: grid;
+  gap: 6px;
+}
+
+.fwa-pos-stores > div,
+.fwa-wall-classes > div {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.fwa-pos-stores i,
+.fwa-wall-classes i {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.fwa-pos-stores em,
+.fwa-wall-classes em {
+  display: block;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.45);
+  transform-origin: left;
+}
+
+.fwa-pos-stores em,
+.fwa-wall-classes em.is-hot {
+  background: #f26004;
+}
+
+/* Finance: screening filters over a candlestick chart */
+.fwa-fin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.fwa-fin-filters span {
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.fwa-fin-chart {
+  display: block;
+  width: 100%;
+  height: 150px;
+  overflow: visible;
+}
+
+.fwa-fin-candle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* School: a week's timetable */
+.fwa-tt {
+  display: grid;
+  grid-template-columns: 26px repeat(5, 1fr);
+  gap: 4px;
+  align-items: center;
+}
+
+.fwa-tt b,
+.fwa-tt em {
+  font-size: 10px;
+  font-weight: 500;
+  font-style: normal;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.fwa-tt span {
+  padding: 8px 2px;
+  font-size: 10.5px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.fwa-tt span:first-child {
+  background: none;
+  border: 0;
+}
+
+.fwa-tt .t-o {
+  background: #f26004;
+  border-color: #f26004;
+  color: #fff;
+}
+
+.fwa-tt .t-w {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.fwa-tt .is-moved {
+  outline: 1.5px dashed #ff8a3d;
+  outline-offset: 2px;
+}
+
+/* Storefront: product cards */
+.fwa-store {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.fwa-store-card {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.fwa-store-card b {
+  font-size: 12px;
+  color: #fff;
+}
+
+.fwa-store-img {
+  aspect-ratio: 4 / 3.2;
+  margin-bottom: 4px;
+  display: grid;
+  place-items: center;
+}
+
+.fwa-store-img i {
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 40% 40% 12px 12px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.6);
+}
+
+.fwa-store-img.s-a { background: linear-gradient(160deg, #ff9a57, #b84300); }
+.fwa-store-img.s-b { background: linear-gradient(160deg, #3c3631, #1b1816); }
+.fwa-store-img.s-c { background: linear-gradient(160deg, #6b4a33, #2b1d14); }
+.fwa-store-img.s-b i { border-radius: 8px 8px 30% 30%; background: #e9dfd5; }
+.fwa-store-img.s-c i { width: 50%; aspect-ratio: 1.4; border-radius: 6px; background: #c08354; }
+
+.fwa-store-card em {
+  margin-top: 6px;
+  padding: 5px 0;
+  text-align: center;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.fwa-store-card em.is-hot {
+  background: #f26004;
+  border-color: #f26004;
+  color: #fff;
+}
+
+/* Wall defects: crack traced and classified */
+.fwa-wall-board,
+.fwa-cms-board {
+  width: min(56%, 540px);
+}
+
+.fwa-wall {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.fwa-wall svg {
+  display: block;
+  width: 100%;
+  height: 150px;
+}
+
+.fwa-wall-crack {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.fwa-vision-box.fwa-wall-box {
+  left: 44%;
+  top: 6%;
+  width: 16%;
+  height: 88%;
+  transform: none;
+}
+
+.fwa-wall-classes > div {
+  grid-template-columns: 56px 1fr 30px;
+}
+
+.fwa-wall-classes b {
+  text-align: right;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fall detection: pose skeleton on a camera feed */
+.fwa-fall-board {
+  width: min(50%, 480px);
+}
+
+.fwa-fall {
+  position: relative;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.05), transparent 70%), #0b0a0a;
+}
+
+.fwa-fall svg {
+  display: block;
+  width: 100%;
+  height: 180px;
+}
+
+.fwa-fall-body {
+  transform: rotate(-84deg);
+}
+
+.fwa-fall-alert {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  background: #f26004;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Headless CMS: content blocks become page sections */
+.fwa-cms {
+  display: grid;
+  grid-template-columns: 1fr 28px 1.15fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.fwa-cms-blocks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.fwa-cms-blocks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.fwa-cms-blocks i {
+  width: 6px;
+  height: 6px;
+  background: #f26004;
+}
+
+.fwa-cms-arrow {
+  position: relative;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f26004);
+}
+
+.fwa-cms-arrow::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -4px;
+  border: 5px solid transparent;
+  border-left-color: #f26004;
+}
+
+.fwa-cms-page {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.fwa-cms-page .p-0 { height: 52px; background: linear-gradient(120deg, rgba(242, 96, 4, 0.9), rgba(242, 96, 4, 0.35)); }
+.fwa-cms-page .p-1 { height: 30px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 30%, transparent 30% 35%); }
+.fwa-cms-page .p-2 { height: 30px; background: rgba(255, 255, 255, 0.08); }
+.fwa-cms-page .p-3 { height: 16px; width: 44%; margin: 2px auto 0; background: #f26004; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fwa-pos-beam { animation: fwaPosBeam 1.6s ease-in-out infinite alternate; }
+  .fwa-pos-lines li,
+  .fwa-tt span:not(:first-child),
+  .fwa-cms-page > div { animation: fwaRowIn 7s ease-out infinite; animation-delay: var(--d, 0s); }
+  .fwa-pos-stores em,
+  .fwa-wall-classes em { animation: fwaBarGrow 2.8s cubic-bezier(.22, 1, .36, 1) infinite alternate; animation-delay: var(--d, 0s); }
+  .fwa-fin-filters span,
+  .fwa-cms-blocks li { animation: fwaChipOn 2.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .fwa-fin-candle { animation: fwaCallsBar 3s cubic-bezier(.22, 1, .36, 1) infinite alternate; animation-delay: var(--d, 0s); }
+  .fwa-tt .is-moved { animation: fwaRowIn 7s ease-out infinite, fwaCallsDot 1.2s ease-in-out infinite alternate; animation-delay: var(--d, 0s), 0s; }
+  .fwa-store-card { animation: fwaFloat 4s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+  .fwa-store-card em.is-hot { animation: fwaCallsDot 1s ease-in-out infinite alternate; }
+  .fwa-wall-crack { animation: fwaCallsLine 6s ease-in-out infinite; }
+  .fwa-wall-box { animation: fwaBoxOn 6s ease-in-out infinite; }
+  .fwa-fall-body { animation: fwaFall 6s cubic-bezier(.55, 0, .4, 1) infinite; }
+  .fwa-fall-alert { animation: fwaAlert 6s step-end infinite; }
+}
+
+@keyframes fwaPosBeam {
+  0% { top: 6%; }
+  100% { top: 90%; }
+}
+
+@keyframes fwaRowIn {
+  0% { opacity: 0; transform: translateY(4px); }
+  6%, 86% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes fwaBarGrow {
+  0% { transform: scaleX(0.55); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes fwaChipOn {
+  0%, 60%, 100% { border-color: rgba(255, 255, 255, 0.14); background: transparent; }
+  20%, 40% { border-color: rgba(242, 96, 4, 0.8); background: rgba(242, 96, 4, 0.12); }
+}
+
+@keyframes fwaFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-4px); }
+}
+
+@keyframes fwaBoxOn {
+  0%, 40% { opacity: 0; }
+  50%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes fwaFall {
+  0%, 38% { transform: rotate(0deg); }
+  50%, 86% { transform: rotate(-84deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes fwaAlert {
+  0% { opacity: 0; }
+  52% { opacity: 1; }
+  88% { opacity: 0; }
+}
+
+/* Project page cover for projects without a screenshot: the same artwork, fully revealed */
+.proj-cover-art {
+  aspect-ratio: 16 / 8.5;
+  position: relative;
+}
+
+.proj-cover-art > .fwa {
+  --p: 1;
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 760px) {
+  .proj-cover-art {
+    aspect-ratio: 4 / 3;
+  }
+  .proj-cover-art .fwa-voice-wing,
+  .proj-cover-art .fwa-vision-box.is-left,
+  .proj-cover-art .fwa-vision-box.is-right {
+    display: none;
+  }
+  .proj-cover-art .fwa-board {
+    width: 88%;
+    padding: 14px 14px 12px;
+  }
+  .proj-cover-art .fwa-board-head > span:nth-child(2) {
+    display: none;
+  }
+  /* Keep each board inside the 4:3 phone cover: drop secondary rows, shorten the drawings */
+  .proj-cover-art .fwa-board-head { margin-bottom: 10px; }
+  .proj-cover-art .fwa-pos-stores,
+  .proj-cover-art .fwa-wall-classes > div:nth-child(n + 3) {
+    display: none;
+  }
+  .proj-cover-art .fwa-pos-scan { height: 30px; margin-bottom: 8px; }
+  .proj-cover-art .fwa-wall svg { height: 104px; }
+  .proj-cover-art .fwa-fin-chart { height: 110px; }
+  .proj-cover-art .fwa-cms-blocks li { padding: 6px 10px; }
+}
+
 @keyframes fwaWavePulse {
   0% { transform: scaleY(0.55); opacity: 0.65; }
   100% { transform: scaleY(1); opacity: 1; }
