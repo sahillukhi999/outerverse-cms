@@ -3,7 +3,8 @@
  * anything an editor has already changed. Safe to run any number of times:  npm run sync:content
  *
  *  - Pages → Products (the product library), if there is no "products" page.
- *  - Pages → Privacy, Terms, Cookies with their full wording, if missing or still the old placeholder drafts.
+ *  - Pages → Privacy, Terms, Cookies and Data deletion with their full wording, if missing or still the old
+ *    placeholder drafts. Data deletion is not in the menus, as on the old site: Meta and the privacy policy link to it.
  *  - Site settings: legal contact and 404 wording if empty; Products and the policies in the menus;
  *    links to the removed /blog dropped; the footer button labelled instead of showing the email twice.
  */
@@ -27,7 +28,7 @@ const legalLayout = (slug: LegalSlug) => {
   return [{
     blockType: 'legalDocument',
     title: L.title,
-    style: slug,
+    style: slug === 'data-deletion' ? 'deletion' : slug,
     updated: L.updated,
     intro: L.intro,
     sections: L.sections.map((s) => ({ title: s.title, paragraphs: s.text.map((text) => ({ text })) })),
@@ -50,7 +51,7 @@ export async function syncSiteStructure(payload: Payload, log: (m: string) => vo
     log('created page: Products')
   }
 
-  for (const slug of ['privacy', 'terms', 'cookies'] as const) {
+  for (const slug of ['privacy', 'terms', 'cookies', 'data-deletion'] as const) {
     const page = await findPage(slug)
     const data = { title: LEGAL[slug].title, slug, meta: { title: LEGAL[slug].title }, layout: legalLayout(slug), _status: 'published' } as any
     if (!page) {

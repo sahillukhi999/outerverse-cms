@@ -178,7 +178,7 @@ export interface Page {
             /**
              * How the headline is drawn.
              */
-            style?: ('privacy' | 'terms' | 'cookies' | 'plain') | null;
+            style?: ('privacy' | 'terms' | 'cookies' | 'deletion' | 'plain') | null;
             /**
              * e.g. Last updated: 28 November 2026
              */

@@ -3,7 +3,7 @@ import { slugify } from '@/lib/slug'
 import { LegalIndex } from './LegalIndex'
 import { ArrowUpRight, SmartLink } from './ui'
 
-export type LegalStyle = 'privacy' | 'terms' | 'cookies' | 'plain'
+export type LegalStyle = 'privacy' | 'terms' | 'cookies' | 'deletion' | 'plain'
 export type LegalContact = { name?: string | null; address?: string | null; phone?: string | null; email?: string | null }
 export type LegalDoc = { title: string; style: LegalStyle; updated?: string | null; intro?: string | null; sections: { title: string; text: string[] }[] }
 
@@ -55,6 +55,18 @@ function Title({ slug, title }: { slug: LegalStyle; title: string }) {
   if (slug === 'privacy') return <><span className="lg-word lg-bar">Privacy</span> <span className="lg-word lg-bar two">Policy</span></>
   if (slug === 'cookies') return <><span className="lg-word">C<Cookie /><Cookie eaten />kie</span> <span className="lg-word">Policy</span></>
   if (slug === 'terms') return <><span className="lg-word">Terms of</span> <span className="lg-word">Service</span></>
+  if (slug === 'deletion') {
+    // "Data" is backspaced letter by letter, then typed back. Each caret sits after one letter (c0 before the first).
+    return (
+      <>
+        <span className="lg-word lg-del">
+          <i className="lg-caret c0" />
+          {[...'Data'].map((ch, i) => <span key={i} className={`lg-ch l${i}`}>{ch}<i className={`lg-caret c${i + 1}`} /></span>)}
+        </span>{' '}
+        <span className="lg-word">Deletion</span>
+      </>
+    )
+  }
   return <>{title.split(' ').map((w, i) => <React.Fragment key={i}>{i > 0 && ' '}<span className="lg-word">{w}</span></React.Fragment>)}</>
 }
 

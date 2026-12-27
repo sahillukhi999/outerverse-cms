@@ -1,8 +1,8 @@
 /**
- * Starter wording of the legal pages. Seed input only: the import copies it into Pages → Privacy, Terms
- * and Cookies, and from then on it is edited in the CMS. **Double stars** mark a key phrase, [label](link) makes a link.
+ * Starter wording of the legal pages. Seed input only: the import copies it into Pages → Privacy, Terms,
+ * Cookies and Data deletion, and from then on it is edited in the CMS. **Double stars** mark a key phrase, [label](link) makes a link.
  */
-export type LegalSlug = 'privacy' | 'terms' | 'cookies'
+export type LegalSlug = 'privacy' | 'terms' | 'cookies' | 'data-deletion'
 export type LegalText = { title: string; updated: string; intro: string; sections: { title: string; text: string[] }[] }
 
 export const LEGAL_CONTACT = {
@@ -64,7 +64,7 @@ export const LEGAL: Record<LegalSlug, LegalText> = {
       {
         title: 'Data deletion',
         text: [
-          'To have your data deleted, email info@outerversetech.com from the address you used with us, with the subject "Data deletion request" (include the WhatsApp phone number concerned, if any). We acknowledge requests within 3 business days and **complete deletion within 30 days**, then confirm by email. Full instructions are on our [data deletion page](https://www.outerversetech.com/data-deletion).',
+          'To have your data deleted, email info@outerversetech.com from the address you used with us, with the subject "Data deletion request" (include the WhatsApp phone number concerned, if any). We acknowledge requests within 3 business days and **complete deletion within 30 days**, then confirm by email. Full instructions are on our [data deletion page](/data-deletion).',
         ],
       },
       {
@@ -152,6 +152,27 @@ export const LEGAL: Record<LegalSlug, LegalText> = {
         title: 'Your choices',
         text: [
           'You can **block or delete cookies** in your browser settings; some features may not work as a result. Questions can be sent to info@outerversetech.com.',
+        ],
+      },
+    ],
+  },
+  // Meta's WhatsApp Business Platform asks for this address (Data deletion instructions URL): keep the slug.
+  'data-deletion': {
+    title: 'Data Deletion',
+    updated: 'Last updated: 28 November 2026',
+    intro: 'This page applies to the website outerversetech.com operated by Outerverse Tech ("OuterVerse", "we", "us"), a proprietorship registered at 322, Opera Business Hub, Near Shanti Niketan Society, Mota Varachha, Surat, Gujarat 394101, India.',
+    sections: [
+      {
+        title: 'How to request deletion',
+        text: [
+          'You can ask Outerverse Tech to **delete the personal data we hold about you**, including data processed through our WhatsApp messaging platform and Meta\'s WhatsApp Business Platform.',
+          'Email info@outerversetech.com with the subject **"Data deletion request"**. Include your name and the email address or WhatsApp phone number (with country code) the data relates to. We may ask you to confirm your identity before we act.',
+        ],
+      },
+      {
+        title: 'What happens next',
+        text: [
+          'We acknowledge your request within 3 business days and **complete deletion within 30 days**, then confirm by email. If we hold your data on behalf of a business that uses our platform, we may pass your request to that business. Data we must keep by law (for example billing records) is retained only for the legally required period.',
         ],
       },
     ],

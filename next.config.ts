@@ -14,6 +14,16 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Addresses from the old outerversetech.com site, so saved links and search results still land somewhere.
+  async redirects() {
+    return [
+      { source: '/portfolio/:id*', destination: '/projects', permanent: true },
+      { source: '/case-studies/:slug*', destination: '/projects', permanent: true },
+      { source: '/leadership', destination: '/about', permanent: true },
+      { source: '/team', destination: '/about', permanent: true },
+      { source: '/blog/:id*', destination: '/', permanent: true },
+    ]
+  },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],

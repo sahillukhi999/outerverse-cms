@@ -9976,6 +9976,55 @@ body.loaded .lg-cookies :is(.lg-cookie.eaten svg, .lg-bite, .lg-crumb) {
   98%, 100% { transform: scale(.7); opacity: 0 }
 }
 
+/* Data deletion: "Data" is backspaced letter by letter, the caret waits, then the word is typed back.
+   Letters keep their width (colour goes transparent), so "Deletion" never moves. */
+.lg-deletion { --fit: 18.2cqw }
+
+.lg-ch {
+  position: relative;
+  display: inline-block;
+  animation: lg-ch3 9s step-end infinite paused
+}
+
+.lg-ch.l0 { animation-name: lg-ch0 }
+.lg-ch.l1 { animation-name: lg-ch1 }
+.lg-ch.l2 { animation-name: lg-ch2 }
+
+.lg-caret {
+  position: absolute;
+  top: .12em;
+  bottom: .15em;
+  right: -.06em;
+  width: .036em;
+  background: var(--orange);
+  visibility: hidden;
+  animation: lg-c4 9s step-end infinite paused, lg-blink 1.1s step-end infinite paused
+}
+
+.lg-caret.c0 { left: -.04em; right: auto; animation-name: lg-c0, lg-blink }
+.lg-caret.c1 { animation-name: lg-c1, lg-blink }
+.lg-caret.c2 { animation-name: lg-c2, lg-blink }
+.lg-caret.c3 { animation-name: lg-c3, lg-blink }
+.lg-caret.c4 { visibility: visible }
+
+body.loaded .lg-deletion :is(.lg-ch, .lg-caret) {
+  animation-play-state: running
+}
+
+/* letters go right to left at 10/14/18/22%, come back left to right at 60/64/68/72% */
+@keyframes lg-ch0 { 0% { color: var(--ink) } 22% { color: transparent } 60% { color: var(--ink) } }
+@keyframes lg-ch1 { 0% { color: var(--ink) } 18% { color: transparent } 64% { color: var(--ink) } }
+@keyframes lg-ch2 { 0% { color: var(--ink) } 14% { color: transparent } 68% { color: var(--ink) } }
+@keyframes lg-ch3 { 0% { color: var(--ink) } 10% { color: transparent } 72% { color: var(--ink) } }
+
+/* the caret stands after the last letter still there */
+@keyframes lg-c0 { 0% { visibility: hidden } 22% { visibility: visible } 60% { visibility: hidden } }
+@keyframes lg-c1 { 0% { visibility: hidden } 18% { visibility: visible } 22% { visibility: hidden } 60% { visibility: visible } 64% { visibility: hidden } }
+@keyframes lg-c2 { 0% { visibility: hidden } 14% { visibility: visible } 18% { visibility: hidden } 64% { visibility: visible } 68% { visibility: hidden } }
+@keyframes lg-c3 { 0% { visibility: hidden } 10% { visibility: visible } 14% { visibility: hidden } 68% { visibility: visible } 72% { visibility: hidden } }
+@keyframes lg-c4 { 0% { visibility: visible } 10% { visibility: hidden } 72% { visibility: visible } }
+@keyframes lg-blink { 0% { opacity: 1 } 50% { opacity: 0 } }
+
 /* text */
 .lg-body {
   display: grid;
@@ -10231,6 +10280,7 @@ body.loaded .lg-privacy [data-reveal]:not(.in) .lg-key {
   .lg-privacy { --fit: 34.5cqw }
   .lg-terms { --fit: 29cqw }
   .lg-cookies { --fit: 34cqw }
+  .lg-deletion { --fit: 30cqw }
 
   .lg-title {
     line-height: .92
@@ -10272,8 +10322,14 @@ body.loaded .lg-privacy [data-reveal]:not(.in) .lg-key {
   .lg-sign path,
   .lg-cookie.eaten svg,
   .lg-bite,
-  .lg-crumb {
+  .lg-crumb,
+  .lg-ch,
+  .lg-caret {
     animation: none
+  }
+
+  .lg-caret.c4 {
+    visibility: hidden
   }
 
   .lg-sign path {

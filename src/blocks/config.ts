@@ -830,6 +830,7 @@ export const LegalDocument: Block = {
             { label: 'Privacy (underlined)', value: 'privacy' },
             { label: 'Terms (signature)', value: 'terms' },
             { label: 'Cookies (bitten cookie)', value: 'cookies' },
+            { label: 'Data deletion (backspaced)', value: 'deletion' },
             { label: 'Plain', value: 'plain' },
           ],
           admin: { width: '40%', description: 'How the headline is drawn.' },
