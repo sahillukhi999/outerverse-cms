@@ -155,8 +155,58 @@ export interface Page {
     | (
         | {
             /**
-             * The small orange tag above the heading, e.g. "Our services".
+             * The product family name, written on the folder.
              */
+            name: string;
+            /**
+             * The line above the folder.
+             */
+            intro?: string | null;
+            /**
+             * Leave empty to show every product, in its set order. Edit the products under Content → Products.
+             */
+            products?: (number | Product)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'productLibrary';
+          }
+        | {
+            /**
+             * e.g. Privacy Policy
+             */
+            title: string;
+            /**
+             * How the headline is drawn.
+             */
+            style?: ('privacy' | 'terms' | 'cookies' | 'plain') | null;
+            /**
+             * e.g. Last updated: 28 November 2026
+             */
+            updated?: string | null;
+            /**
+             * **Double stars** highlight a key phrase. [label](https://…) makes a link. Email addresses link by themselves.
+             */
+            intro?: string | null;
+            /**
+             * Each section gets a heading and a place in the side index. "Contact us" is added at the end from Site settings → Legal.
+             */
+            sections?:
+              | {
+                  title: string;
+                  paragraphs?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'legalDocument';
+          }
+        | {
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -189,9 +239,6 @@ export interface Page {
             blockType: 'locations';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -224,9 +271,6 @@ export interface Page {
             blockType: 'servicesHero';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -265,26 +309,17 @@ export interface Page {
             blockType: 'solutionFinder';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
              */
             heading: string;
+            /**
+             * One or two short sentences under the heading. Leave empty for just the heading and button.
+             */
             subheading?: string | null;
-            /**
-             * Services on the spinning ring. Leave empty to show all services, in their order (10–14 works best). Edit them under Content → Services.
-             */
             services?: (number | Service)[] | null;
-            /**
-             * Small heading above the ring, e.g. What we build
-             */
             ringHeading?: string | null;
-            /**
-             * One line under that heading.
-             */
             ringText?: string | null;
             dragHint?: string | null;
             /**
@@ -306,9 +341,6 @@ export interface Page {
             blockType: 'heroRing';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -321,9 +353,6 @@ export interface Page {
             blockType: 'pageHeader';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -352,9 +381,6 @@ export interface Page {
             blockType: 'slidingText';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -389,9 +415,6 @@ export interface Page {
             blockType: 'services';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -429,9 +452,6 @@ export interface Page {
             blockType: 'practices';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -478,9 +498,6 @@ export interface Page {
             blockType: 'process';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -519,9 +536,6 @@ export interface Page {
             blockType: 'bands';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -537,9 +551,6 @@ export interface Page {
             blockType: 'team';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -581,9 +592,6 @@ export interface Page {
             blockType: 'richText';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -600,9 +608,6 @@ export interface Page {
             blockType: 'projectsGrid';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             heading?: string | null;
             images: (number | Media)[];
@@ -628,9 +633,6 @@ export interface Page {
             blockType: 'cta';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             heading?: string | null;
             items?:
@@ -646,9 +648,6 @@ export interface Page {
             blockType: 'statsStrip';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -675,9 +674,6 @@ export interface Page {
             blockType: 'processSteps';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -693,9 +689,6 @@ export interface Page {
             blockType: 'testimonials';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -713,9 +706,6 @@ export interface Page {
             blockType: 'faq';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -730,9 +720,6 @@ export interface Page {
             blockType: 'postsList';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -743,6 +730,11 @@ export interface Page {
              * Cal.com path, e.g. name/meeting, or a full URL. Shown as a "Book a call" button.
              */
             bookingLink?: string | null;
+            bookingLabel?: string | null;
+            /**
+             * Shown above the list of services. The list itself comes from Content → Services.
+             */
+            topicsPrompt?: string | null;
             addresses?:
               | {
                   text: string;
@@ -770,9 +762,6 @@ export interface Page {
             blockType: 'contactInfo';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Wrap words in *stars* to make them orange, e.g. runs in *production*.
@@ -804,9 +793,6 @@ export interface Page {
             blockType: 'aboutHero';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -822,6 +808,10 @@ export interface Page {
              * Photos and names shown under the story.
              */
             founders?: (number | Team)[] | null;
+            /**
+             * Small line under the founders’ names.
+             */
+            foundersLabel?: string | null;
             tagsLabel?: string | null;
             tags?:
               | {
@@ -834,9 +824,6 @@ export interface Page {
             blockType: 'story';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             heading?: string | null;
             /**
@@ -864,9 +851,6 @@ export interface Page {
             blockType: 'numbersBand';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -906,9 +890,6 @@ export interface Page {
             blockType: 'serviceLines';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -928,9 +909,6 @@ export interface Page {
             blockType: 'principles';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -949,9 +927,6 @@ export interface Page {
             blockType: 'chipsBand';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -973,9 +948,6 @@ export interface Page {
             blockType: 'featuredWork';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -993,9 +965,6 @@ export interface Page {
             blockType: 'commitments';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -1025,9 +994,6 @@ export interface Page {
             blockType: 'aboutBento';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -1106,9 +1072,6 @@ export interface Page {
             blockType: 'serviceAreas';
           }
         | {
-            /**
-             * The small orange tag above the heading, e.g. "Our services".
-             */
             pill?: string | null;
             /**
              * Press Enter for a line break.
@@ -1143,6 +1106,83 @@ export interface Page {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * OuterVerse's own products.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  name: string;
+  /**
+   * First line: one-sentence summary. Each line after it becomes a key point on the Products page.
+   */
+  description: string;
+  image: number | Media;
+  /**
+   * Optional badge, e.g. LIVE or NEW
+   */
+  tag?: string | null;
+  tagStyle?: ('orange' | 'dark') | null;
+  order?: number | null;
+  linkLabel?: string | null;
+  link?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * All images used on the site. Upload once, use anywhere.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Describe the image for screen readers and Google.
+   */
+  alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumb?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    large?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * The services shown on the spinning ring on the homepage: a name and a logo.
@@ -1213,80 +1253,6 @@ export interface Service {
    * Lower numbers show first.
    */
   order?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * All images used on the site. Upload once, use anywhere.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  /**
-   * Describe the image for screen readers and Google.
-   */
-  alt: string;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    thumb?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    card?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    large?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
-}
-/**
- * OuterVerse's own products.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "products".
- */
-export interface Product {
-  id: number;
-  name: string;
-  description: string;
-  image: number | Media;
-  /**
-   * Optional badge, e.g. LIVE or NEW
-   */
-  tag?: string | null;
-  tagStyle?: ('orange' | 'dark') | null;
-  order?: number | null;
-  linkLabel?: string | null;
-  link?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1672,6 +1638,37 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
+        productLibrary?:
+          | T
+          | {
+              name?: T;
+              intro?: T;
+              products?: T;
+              id?: T;
+              blockName?: T;
+            };
+        legalDocument?:
+          | T
+          | {
+              title?: T;
+              style?: T;
+              updated?: T;
+              intro?: T;
+              sections?:
+                | T
+                | {
+                    title?: T;
+                    paragraphs?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
         locations?:
           | T
           | {
@@ -2087,6 +2084,8 @@ export interface PagesSelect<T extends boolean = true> {
               heading?: T;
               text?: T;
               bookingLink?: T;
+              bookingLabel?: T;
+              topicsPrompt?: T;
               addresses?:
                 | T
                 | {
@@ -2145,6 +2144,7 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T;
                   };
               founders?: T;
+              foundersLabel?: T;
               tagsLabel?: T;
               tags?:
                 | T
@@ -2768,6 +2768,29 @@ export interface SiteSetting {
       }[]
     | null;
   copyright?: string | null;
+  legalContact?: {
+    /**
+     * Registered business name
+     */
+    name?: string | null;
+    address?: string | null;
+    /**
+     * Leave empty to use the main phone number.
+     */
+    phone?: string | null;
+    /**
+     * Leave empty to use the main email.
+     */
+    email?: string | null;
+  };
+  notFound?: {
+    heading?: string | null;
+    text?: string | null;
+    /**
+     * The button always goes to the home page.
+     */
+    buttonLabel?: string | null;
+  };
   defaultTitle?: string | null;
   defaultDescription?: string | null;
   shareImage?: (number | null) | Media;
@@ -2824,6 +2847,21 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   copyright?: T;
+  legalContact?:
+    | T
+    | {
+        name?: T;
+        address?: T;
+        phone?: T;
+        email?: T;
+      };
+  notFound?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        buttonLabel?: T;
+      };
   defaultTitle?: T;
   defaultDescription?: T;
   shareImage?: T;

@@ -1,4 +1,6 @@
 import { ArrowUpRight, RiseLines, SmartLink } from '@/components/ui'
+import { isConfigured } from '@/lib/env'
+import { getSettings } from '@/lib/payload'
 
 /** A small satellite, drawn around 0,0 so it can travel along the orbit. */
 const Satellite = () => (
@@ -13,8 +15,14 @@ const Satellite = () => (
   </>
 )
 
-/** Stands alone: styles.css hides the header and footer whenever this page is shown. */
-export default function NotFound() {
+const FALLBACK = { heading: 'This page drifted out of orbit.', text: 'The link may be old, or the page may have moved.', buttonLabel: 'Back to home' }
+
+/** Stands alone: styles.css hides the header and footer whenever this page is shown. Wording: Site settings → 404 page. */
+export default async function NotFound() {
+  const nf = isConfigured ? (await getSettings().catch(() => null))?.notFound : null
+  const heading = nf?.heading || FALLBACK.heading
+  const text = nf?.text ?? FALLBACK.text
+  const buttonLabel = nf?.buttonLabel || FALLBACK.buttonLabel
   return (
     <section className="nf">
       <svg className="nf-art" viewBox="0 0 1200 480" role="img" aria-label="404: the zero is a planet with a lost satellite circling it">
@@ -40,9 +48,9 @@ export default function NotFound() {
           <g className="nf-sat front"><Satellite /></g>
         </g>
       </svg>
-      <h1><RiseLines text="This page drifted out of orbit." /></h1>
-      <p>The link may be old, or the page may have moved.</p>
-      <SmartLink href="/" className="btn btn-o">Back to home <ArrowUpRight /></SmartLink>
+      <h1><RiseLines text={heading} /></h1>
+      {text && <p>{text}</p>}
+      <SmartLink href="/" className="btn btn-o">{buttonLabel} <ArrowUpRight /></SmartLink>
     </section>
   )
 }

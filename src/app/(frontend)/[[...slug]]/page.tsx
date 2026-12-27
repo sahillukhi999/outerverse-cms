@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
 import { isConfigured } from '@/lib/env'
 import { getPayloadClient, getSettings, mediaUrl } from '@/lib/payload'
 import { RenderBlocks } from '@/components/RenderBlocks'
@@ -45,11 +46,11 @@ export default async function Page({ params }: Args) {
       <section className="page-header dots" style={{ minHeight: '70vh' }}>
         <div className="wrap">
           <h1>The site is live. Add the content to finish.</h1>
-          <p>Open <a href="/admin" style={{ textDecoration: 'underline' }}>/admin</a>, create your admin account, then click <b>Import starter content</b> on the dashboard.</p>
+          <p>Open <Link href="/admin" style={{ textDecoration: 'underline' }}>/admin</Link>, create your admin account, then click <b>Import starter content</b> on the dashboard.</p>
         </div>
       </section>
     )
   }
   if (!page) notFound()
-  return <RenderBlocks blocks={page.layout} />
+  return <RenderBlocks blocks={page.layout} pageSlug={page.slug} />
 }

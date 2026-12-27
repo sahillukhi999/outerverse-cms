@@ -120,6 +120,42 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
+          label: 'Legal',
+          description: 'The "Contact us" details at the end of every legal page. The policies themselves are pages: Pages → Privacy, Terms, Cookies.',
+          fields: [
+            {
+              name: 'legalContact',
+              type: 'group',
+              label: 'Legal contact',
+              fields: [
+                { type: 'row', fields: [
+                  { name: 'name', type: 'text', admin: { width: '40%', description: 'Registered business name' } },
+                  { name: 'address', type: 'text', admin: { width: '60%' } },
+                ] },
+                { type: 'row', fields: [
+                  { name: 'phone', type: 'text', admin: { width: '40%', description: 'Leave empty to use the main phone number.' } },
+                  { name: 'email', type: 'email', admin: { width: '60%', description: 'Leave empty to use the main email.' } },
+                ] },
+              ],
+            },
+          ],
+        },
+        {
+          label: '404 page',
+          fields: [
+            {
+              name: 'notFound',
+              type: 'group',
+              label: 'Page not found',
+              fields: [
+                { name: 'heading', type: 'text', defaultValue: 'This page drifted out of orbit.' },
+                { name: 'text', type: 'text', defaultValue: 'The link may be old, or the page may have moved.' },
+                { name: 'buttonLabel', type: 'text', defaultValue: 'Back to home', admin: { description: 'The button always goes to the home page.' } },
+              ],
+            },
+          ],
+        },
+        {
           label: 'SEO defaults',
           fields: [
             { name: 'defaultTitle', type: 'text' },

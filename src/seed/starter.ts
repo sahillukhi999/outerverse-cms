@@ -14,8 +14,9 @@ import path from 'path'
 import type { Payload } from 'payload'
 import services from './legacy/services.json'
 import { ABOUT, LEADERS, LOCATIONS } from './legacy/about'
-import { CONTACT_PAGE, FAQ_ITEMS, HOME, PRIVACY, RING, SERVICES_PAGE, TERMS, WORK_PAGE } from './legacy/restructure'
+import { CONTACT_PAGE, FAQ_ITEMS, HOME, RING, SERVICES_PAGE, WORK_PAGE } from './legacy/restructure'
 import { SITE, TEAM } from './legacy/content'
+import { syncSiteStructure } from './sync'
 
 const SUPABASE_URL = (process.env.LEGACY_SUPABASE_URL || 'https://roheisdmgdbmlzpihdnn.supabase.co').replace(/\/$/, '')
 // Public (anon, read-only) key that the old website shipped to every browser.
@@ -37,6 +38,12 @@ const CATEGORY_LABELS: Record<string, string> = {
   voice_ai: 'Voice AI', ai: 'AI & Generative AI', ml: 'Machine learning', cv: 'Computer vision', agentic: 'Agentic AI',
   software: 'Software', frontend: 'Frontend & Websites', mobile: 'Mobile apps', ui_ux: 'UI/UX design', crm: 'CRM & Operations',
 }
+
+/**
+ * Never import these projects' screenshots: they show personal data (customer calls, phone numbers).
+ * The projects themselves are imported; their pages use drawn illustrations instead.
+ */
+const NO_SCREENSHOTS = new Set(['ai-calling-platform', 'call-analytics-dashboard'])
 
 const slugify = (s: string) => s.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 const prettify = (s: string) => (/^[a-z0-9-]+$/.test(s) ? s.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') : s.trim())
@@ -167,7 +174,7 @@ async function importProjects(c: Ctx): Promise<{ ids: Record<string, number>; im
     if (timeUp(c)) return { ids, images: covers, done: false }
 
     const title = prettify(r.title)
-    const srcs = imageList(r._caseImages?.[0], r._caseImages?.[1], r._portfolioImages, r.images).slice(0, 8)
+    const srcs = NO_SCREENSHOTS.has(slug) ? [] : imageList(r._caseImages?.[0], r._caseImages?.[1], r._portfolioImages, r.images).slice(0, 8)
     const mids: number[] = []
     for (const s of srcs) { const id = await image(c, s, title); if (id) mids.push(id) }
     const m = r.metrics && typeof r.metrics === 'object' ? r.metrics : null
@@ -331,22 +338,6 @@ export async function importContent(c: Ctx, covers: Record<string, number>, ids:
   }
   for (const pg of [home, about, servicesPage, projectsPage, contact]) await upsert(payload, 'pages', 'slug', pg.slug, pg, true)
 
-  /* Legal pages: DRAFTS (contain [brackets] a lawyer must fill in). Created once, never overwritten, never public until published. */
-  const legalDoc = (L: typeof PRIVACY) => doc(para(L.updated), ...L.sections.flatMap(([title, paras, items]) => [
-    ...(title ? [h(title)] : []),
-    ...paras.map((t) => para(t)),
-    ...(items?.length ? [ul(items)] : []),
-  ]))
-  for (const [slug, L] of [['privacy', PRIVACY], ['terms', TERMS]] as const) {
-    const have = await payload.find({ collection: 'pages', where: { slug: { equals: slug } }, limit: 1, draft: true, overrideAccess: true, depth: 0 })
-    if (!have.docs[0]) {
-      await payload.create({
-        collection: 'pages', draft: true, overrideAccess: true,
-        data: { title: L.title, slug, _status: 'draft', meta: { title: `${L.title} | OuterVerse` }, layout: [{ blockType: 'pageHeader', pill: 'Legal', heading: L.title }, { blockType: 'richText', content: legalDoc(L) }] } as any,
-      })
-    }
-  }
-
   /* The old newsletter post ends mid-sentence: take it offline until it's finished. */
   const posts = await payload.find({ collection: 'posts', limit: 50, draft: false, overrideAccess: true, depth: 0 })
   for (const po of posts.docs) {
@@ -380,14 +371,21 @@ export async function importContent(c: Ctx, covers: Record<string, number>, ids:
       headerButtonLabel: 'Book a free call', headerButtonUrl: '/contact',
       email: SITE.contact.email, phone: SITE.contact.phone, location: SITE.contact.addresses.join(' • '),
       socials: [],
-      footerHeading: SITE.footer.heading, footerText: SITE.footer.text, footerButtonLabel: SITE.contact.email, footerButtonUrl: `mailto:${SITE.contact.email}`,
+      footerHeading: SITE.footer.heading, footerText: SITE.footer.text, footerButtonLabel: 'Start a project', footerButtonUrl: '/contact',
       ribbonImages: cover.slice(0, 8), bigText: 'OuterVerse',
       footerLocations: LOCATIONS.items.map((l) => ({ city: l.city, country: l.country, flag: l.flag, landmark: l.landmark })) as any,
-      footerLinks: [{ label: 'About', url: '/about' }, { label: 'Services', url: '/services' }, { label: 'Work', url: '/projects' }, { label: 'Contact', url: '/contact' }, { label: 'LinkedIn', url: SITE.contact.linkedin }],
+      footerLinks: [
+        { label: 'About', url: '/about' }, { label: 'Services', url: '/services' }, { label: 'Products', url: '/products' }, { label: 'Work', url: '/projects' },
+        { label: 'Contact', url: '/contact' }, { label: 'LinkedIn', url: SITE.contact.linkedin },
+        { label: 'Privacy', url: '/privacy' }, { label: 'Terms', url: '/terms' }, { label: 'Cookies', url: '/cookies' },
+      ],
       copyright: `© ${new Date().getFullYear()} OuterVerse. All rights reserved.`,
       defaultTitle: HOME.title, defaultDescription: HOME.description, shareImage: cover[0],
     },
   })
+
+  /* Products page, legal pages, legal contact and 404 wording (only what is missing). */
+  await syncSiteStructure(payload, c.log)
 }
 
 /**

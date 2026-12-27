@@ -1,11 +1,14 @@
-/** Wording of the legal pages. **Double stars** mark a sentence's key phrase, [label](link) makes a link. */
+/**
+ * Starter wording of the legal pages. Seed input only: the import copies it into Pages → Privacy, Terms
+ * and Cookies, and from then on it is edited in the CMS. **Double stars** mark a key phrase, [label](link) makes a link.
+ */
 export type LegalSlug = 'privacy' | 'terms' | 'cookies'
 export type LegalText = { title: string; updated: string; intro: string; sections: { title: string; text: string[] }[] }
 
 export const LEGAL_CONTACT = {
   name: 'Outerverse Tech',
   address: '322, Opera Business Hub, Near Shanti Niketan Society, Mota Varachha, Surat, Gujarat 394101',
-  phone: '+91 7874527239',
+  phone: '+91 78745 27239', // Sahil. The main number in Site settings is Devang's.
   email: 'info@outerversetech.com',
 }
 

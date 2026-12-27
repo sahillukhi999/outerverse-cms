@@ -1,14 +1,15 @@
 import React from 'react'
-import { LEGAL, LEGAL_CONTACT, type LegalSlug } from '@/lib/legal'
 import { slugify } from '@/lib/slug'
 import { LegalIndex } from './LegalIndex'
 import { ArrowUpRight, SmartLink } from './ui'
 
-const ORDER: LegalSlug[] = ['privacy', 'terms', 'cookies']
+export type LegalStyle = 'privacy' | 'terms' | 'cookies' | 'plain'
+export type LegalContact = { name?: string | null; address?: string | null; phone?: string | null; email?: string | null }
+export type LegalDoc = { title: string; style: LegalStyle; updated?: string | null; intro?: string | null; sections: { title: string; text: string[] }[] }
 
 const curl = (s: string) => s.replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”').replace(/'/g, '’')
 
-/** Turns the light marks in legal.ts, and bare email addresses, into elements. */
+/** Turns the light marks typed in the CMS, and bare email addresses, into elements. */
 function Rich({ text }: { text: string }) {
   return text.split(/(\*\*.+?\*\*|\[.+?\]\(.+?\)|[\w.]+@[\w.]+\w)/).map((part, i) => {
     if (i % 2 === 0) return curl(part)
@@ -50,21 +51,22 @@ const Cookie = ({ eaten }: { eaten?: boolean }) => (
 )
 
 /** The headline of each page acts out what the page is about. */
-function Title({ slug }: { slug: LegalSlug }) {
+function Title({ slug, title }: { slug: LegalStyle; title: string }) {
   if (slug === 'privacy') return <><span className="lg-word lg-bar">Privacy</span> <span className="lg-word lg-bar two">Policy</span></>
   if (slug === 'cookies') return <><span className="lg-word">C<Cookie /><Cookie eaten />kie</span> <span className="lg-word">Policy</span></>
-  return <><span className="lg-word">Terms of</span> <span className="lg-word">Service</span></>
+  if (slug === 'terms') return <><span className="lg-word">Terms of</span> <span className="lg-word">Service</span></>
+  return <>{title.split(' ').map((w, i) => <React.Fragment key={i}>{i > 0 && ' '}<span className="lg-word">{w}</span></React.Fragment>)}</>
 }
 
-export function LegalPage({ slug }: { slug: LegalSlug }) {
-  const doc = LEGAL[slug]
+/** One policy page. Everything comes from the CMS: the page's Legal document block, and Site settings → Legal. */
+export function LegalPage({ doc, contact: c, others }: { doc: LegalDoc; contact: LegalContact; others: { url: string; title: string }[] }) {
+  const slug = doc.style
   const items = [...doc.sections.map((s) => s.title), 'Contact us'].map((title) => ({ id: slugify(title), title }))
-  const c = LEGAL_CONTACT
   return (
     <article className={`lg lg-${slug}`}>
       <div className="wrap">
         <div className="lg-top">
-          <h1 aria-label={doc.title}><span className="lg-title" aria-hidden="true"><Title slug={slug} /></span></h1>
+          <h1 aria-label={doc.title}><span className="lg-title" aria-hidden="true"><Title slug={slug} title={doc.title} /></span></h1>
           <div className="lg-line">
             {slug === 'terms' && (
               <svg className="lg-sign" viewBox="0 0 420 170" fill="none" aria-hidden="true">
@@ -72,19 +74,19 @@ export function LegalPage({ slug }: { slug: LegalSlug }) {
               </svg>
             )}
           </div>
-          <p className="lg-date">{doc.updated}</p>
+          {doc.updated && <p className="lg-date">{doc.updated}</p>}
         </div>
 
         <div className="lg-body">
           <LegalIndex items={items} />
           <div className="lg-text">
-            <p className="lg-intro" data-reveal><Rich text={doc.intro} /></p>
+            {doc.intro && <p className="lg-intro" data-reveal><Rich text={doc.intro} /></p>}
             <details className="lg-jump">
               <summary>On this page</summary>
               {items.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}
             </details>
             {doc.sections.map((s, i) => (
-              <section key={s.title} id={items[i].id}>
+              <section key={i} id={items[i].id}>
                 <h2>{s.title}</h2>
                 {s.text.map((t, k) => <p key={k} data-reveal><Rich text={t} /></p>)}
               </section>
@@ -92,19 +94,21 @@ export function LegalPage({ slug }: { slug: LegalSlug }) {
             <section id="contact-us">
               <h2>Contact us</h2>
               <address data-reveal>
-                {c.name}<br />{c.address}
-                <a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a>
-                <a href={`mailto:${c.email}`}>{c.email}</a>
+                {c.name}{c.name && c.address && <br />}{c.address}
+                {c.phone && <a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a>}
+                {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
               </address>
             </section>
           </div>
         </div>
 
-        <nav className="lg-more" aria-label="Other policies">
-          {ORDER.filter((o) => o !== slug).map((o) => (
-            <SmartLink key={o} href={`/${o}`}><span>{LEGAL[o].title}</span><ArrowUpRight size={40} /></SmartLink>
-          ))}
-        </nav>
+        {!!others.length && (
+          <nav className="lg-more" aria-label="Other policies">
+            {others.map((o) => (
+              <SmartLink key={o.url} href={o.url}><span>{o.title}</span><ArrowUpRight size={40} /></SmartLink>
+            ))}
+          </nav>
+        )}
       </div>
     </article>
   )

@@ -11,7 +11,7 @@ export async function ContactInfo({ block }: { block: BlockOf<'contactInfo'> }) 
   return (
     <section className="contact-sec" id="contact">
       <div className="wrap">
-        <ContactTopics heading={block.heading} text={block.text} book={book} email={s.email} topics={docs.map((d) => d.name)} />
+        <ContactTopics heading={block.heading} text={block.text} book={book} bookLabel={block.bookingLabel || 'Book a free call'} prompt={block.topicsPrompt} email={s.email} topics={docs.map((d) => d.name)} />
         <ul className="contact-direct" data-reveal>
           {s.phone && (
             <li>

@@ -429,7 +429,14 @@ export const ContactInfo: Block = {
     { name: 'pill', type: 'text', admin: { hidden: true } },
     headingField(),
     { name: 'text', type: 'textarea' },
-    { name: 'bookingLink', type: 'text', admin: { description: 'Cal.com path, e.g. name/meeting, or a full URL. Shown as a "Book a call" button.' } },
+    {
+      type: 'row',
+      fields: [
+        { name: 'bookingLink', type: 'text', admin: { width: '60%', description: 'Cal.com path, e.g. name/meeting, or a full URL. Shown as a "Book a call" button.' } },
+        { name: 'bookingLabel', type: 'text', defaultValue: 'Book a free call', admin: { width: '40%' } },
+      ],
+    },
+    { name: 'topicsPrompt', type: 'text', defaultValue: 'What do you need? Pick one and your email to us starts with it.', admin: { description: 'Shown above the list of services. The list itself comes from Content → Services.' } },
     {
       name: 'addresses',
       type: 'array',
@@ -486,6 +493,7 @@ export const Story: Block = {
     headingField(),
     { name: 'paragraphs', type: 'array', fields: [{ name: 'text', type: 'textarea', required: true }] },
     { name: 'founders', type: 'relationship', relationTo: 'team', hasMany: true, admin: { description: 'Photos and names shown under the story.' } },
+    { name: 'foundersLabel', type: 'text', defaultValue: 'Founders, 2023', admin: { description: 'Small line under the founders’ names.' } },
     { name: 'tagsLabel', type: 'text' },
     { name: 'tags', type: 'array', label: 'Scrolling tags (areas we work in)', fields: [{ name: 'tag', type: 'text', required: true }] },
   ],
@@ -786,7 +794,66 @@ export const WaysToWork: Block = {
   ],
 }
 
+/** The Products page: the product family as a folder of files, one per product. */
+export const ProductLibrary: Block = {
+  slug: 'productLibrary',
+  admin: { disableBlockName: true },
+  labels: { singular: 'Product library', plural: 'Product libraries' },
+  fields: [
+    { name: 'name', type: 'text', required: true, defaultValue: 'Autoverse', admin: { description: 'The product family name, written on the folder.' } },
+    { name: 'intro', type: 'text', defaultValue: 'One library for your calls, chats and leads.', admin: { description: 'The line above the folder.' } },
+    {
+      name: 'products',
+      type: 'relationship',
+      relationTo: 'products',
+      hasMany: true,
+      admin: { description: 'Leave empty to show every product, in its set order. Edit the products under Content → Products.' },
+    },
+  ],
+}
+
+/** Privacy, Terms, Cookies and any other policy page. */
+export const LegalDocument: Block = {
+  slug: 'legalDocument',
+  admin: { disableBlockName: true },
+  labels: { singular: 'Legal document', plural: 'Legal documents' },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'title', type: 'text', required: true, admin: { width: '60%', description: 'e.g. Privacy Policy' } },
+        {
+          name: 'style',
+          type: 'select',
+          defaultValue: 'plain',
+          options: [
+            { label: 'Privacy (underlined)', value: 'privacy' },
+            { label: 'Terms (signature)', value: 'terms' },
+            { label: 'Cookies (bitten cookie)', value: 'cookies' },
+            { label: 'Plain', value: 'plain' },
+          ],
+          admin: { width: '40%', description: 'How the headline is drawn.' },
+        },
+      ],
+    },
+    { name: 'updated', type: 'text', admin: { description: 'e.g. Last updated: 28 November 2026' } },
+    { name: 'intro', type: 'textarea', admin: { description: '**Double stars** highlight a key phrase. [label](https://…) makes a link. Email addresses link by themselves.' } },
+    {
+      name: 'sections',
+      type: 'array',
+      admin: { description: 'Each section gets a heading and a place in the side index. "Contact us" is added at the end from Site settings → Legal.' },
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        // Short table name: the default one is longer than Postgres allows.
+        { name: 'paragraphs', type: 'array', dbName: 'legal_paras', fields: [{ name: 'text', type: 'textarea', required: true }] },
+      ],
+    },
+  ],
+}
+
 export const allBlocks: Block[] = [
+  ProductLibrary,
+  LegalDocument,
   Locations,
   ServicesHero,
   SolutionFinder,

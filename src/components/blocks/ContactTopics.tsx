@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, RiseLines, SmartLink, SwapLine } from '../ui'
 
-type Props = { heading: string; text?: string | null; book?: string; email?: string | null; topics: string[] }
+type Props = { heading: string; text?: string | null; book?: string; bookLabel: string; prompt?: string | null; email?: string | null; topics: string[] }
 
 /** "Let's talk about what you want to build." → ["Let's talk about", "what you want to build."] */
 function splitHeading(heading: string): [string, string] {
@@ -12,7 +12,7 @@ function splitHeading(heading: string): [string, string] {
 }
 
 /** The headline finishes itself with the topic you point at or pick, and the email starts with it. */
-export function ContactTopics({ heading, text, book, email, topics }: Props) {
+export function ContactTopics({ heading, text, book, bookLabel, prompt, email, topics }: Props) {
   const [picked, setPicked] = useState<string | null>(null)
   const [hovered, setHovered] = useState<string | null>(null)
   const [touched, setTouched] = useState(false)
@@ -41,7 +41,7 @@ export function ContactTopics({ heading, text, book, email, topics }: Props) {
         <div data-reveal>
           {text && <p className="contact-text">{text}</p>}
           <div className="contact-actions">
-            {book && <SmartLink href={book} className="btn btn-o">Book a free call <ArrowUpRight /></SmartLink>}
+            {book && <SmartLink href={book} className="btn btn-o">{bookLabel} <ArrowUpRight /></SmartLink>}
             {email && (
               <a href={`mailto:${email}${picked ? `?subject=${encodeURIComponent(`Let's talk about ${picked}`)}` : ''}`} className="btn btn-k">
                 {email} <ArrowUpRight />
@@ -51,8 +51,8 @@ export function ContactTopics({ heading, text, book, email, topics }: Props) {
         </div>
         {!!topics.length && (
           <div data-reveal style={{ ['--d' as string]: '.1s' }}>
-            <p className="ct-ask" id="ct-ask">What do you need? Pick one and your email to us starts with it.</p>
-            <ul className="ct-list" aria-labelledby="ct-ask" onPointerLeave={() => preview(null)}>
+            {prompt && <p className="ct-ask" id="ct-ask">{prompt}</p>}
+            <ul className="ct-list" aria-labelledby={prompt ? 'ct-ask' : undefined} aria-label={prompt ? undefined : 'Topics'} onPointerLeave={() => preview(null)}>
               {topics.map((t) => (
                 <li key={t}>
                   <button

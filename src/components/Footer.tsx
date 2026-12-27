@@ -14,13 +14,6 @@ function splitHeading(text: string): { lead: string; main: string } | null {
   return null
 }
 
-/** Always in the footer, after the links set in the admin. */
-const LEGAL_LINKS = [
-  { label: 'Privacy', url: '/privacy' },
-  { label: 'Terms', url: '/terms' },
-  { label: 'Cookies', url: '/cookies' },
-]
-
 export function Footer({ s }: { s: SiteSetting }) {
   const customLabel = s.footerButtonLabel?.trim()
   const ctaLabel = !customLabel || customLabel === s.email || customLabel.includes('@') ? 'Start a project' : customLabel
@@ -29,7 +22,7 @@ export function Footer({ s }: { s: SiteSetting }) {
       ? s.footerButtonUrl
       : s.headerButtonUrl || '/contact'
   const links = s.footerLinks || []
-  const allLinks = [...links, ...LEGAL_LINKS.filter((l) => !links.some((o) => o.url === l.url))]
+  const allLinks = links
   const parts = s.footerHeading ? splitHeading(s.footerHeading) : null
 
   return (

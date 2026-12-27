@@ -20,7 +20,7 @@ export async function Story({ block }: { block: BlockOf<'story'> }) {
               <div className="faces">
                 {founders.slice(0, 3).map((f) => <img key={f.id} src={mediaUrl(f.photo, 'thumb')} alt={f.name} />)}
               </div>
-              <p>{founders.slice(0, 2).map((f) => f.name).join(' & ')}<span>Founders, 2023</span></p>
+              <p>{founders.slice(0, 2).map((f) => f.name).join(' & ')}{block.foundersLabel && <span>{block.foundersLabel}</span>}</p>
             </div>
           )}
         </div>

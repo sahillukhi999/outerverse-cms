@@ -37,8 +37,10 @@ import { WaysToWork } from './blocks/WaysToWork'
 import { Locations } from './blocks/Locations'
 import { ServicesHero } from './blocks/ServicesHero'
 import { SolutionFinder } from './blocks/SolutionFinder'
+import { ProductLibraryBlock } from './blocks/ProductLibraryBlock'
+import { LegalDocument } from './blocks/LegalDocument'
 
-export function RenderBlocks({ blocks }: { blocks?: LayoutBlock[] | null }) {
+export function RenderBlocks({ blocks, pageSlug }: { blocks?: LayoutBlock[] | null; pageSlug?: string }) {
   if (!blocks?.length) return null
   return (
     <>
@@ -82,6 +84,8 @@ export function RenderBlocks({ blocks }: { blocks?: LayoutBlock[] | null }) {
           case 'solutionFinder': return <SolutionFinder key={key} block={b} />
           case 'locations': return <Locations key={key} block={b} />
           case 'waysToWork': return <WaysToWork key={key} block={b} />
+          case 'productLibrary': return <ProductLibraryBlock key={key} block={b} />
+          case 'legalDocument': return <LegalDocument key={key} block={b} pageSlug={pageSlug} />
           default: return null
         }
       })}
