@@ -56,4 +56,5 @@ node_modules/
 /media
 *.db
 *.db-journal
+/backups
 .env

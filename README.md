@@ -78,6 +78,41 @@ Any Node host works (Railway, Render, a VPS). Set `DATABASE_URL` to a Postgres c
 `npx payload migrate`, then run `npm run build` and `npm start`.
 On a server with a permanent disk images are stored in `/media`; otherwise set the `S3_*` settings (see `env.example`).
 
+## Database on Supabase
+
+One Supabase project holds everything: the content (Postgres) and the images (Storage). The host (Vercel, Netlify…)
+only runs the site, so it can be replaced without losing anything.
+
+**Move in** (once). In `.env`, add the new project's details (Supabase → Connect → *Session pooler*, and
+Storage → S3 access keys; the bucket is `media`), and the live database if copying from it:
+
+```
+SUPABASE_DATABASE_URL=postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres
+SUPABASE_S3_ENDPOINT=https://<ref>.supabase.co/storage/v1/s3
+SUPABASE_S3_REGION=<region>
+SUPABASE_S3_ACCESS_KEY_ID=…
+SUPABASE_S3_SECRET_ACCESS_KEY=…
+SUPABASE_S3_BUCKET=media
+LIVE_DATABASE_URL=…        # optional: copy from the live site's database instead of the local one
+LIVE_SITE_URL=https://…    # optional: fetch images that aren't in the local media folder
+```
+
+Then `npm run db:move`. It creates the tables, copies every row (same IDs), uploads the images and checks the row
+counts. It refuses to touch a database that already has data unless you add `-- --replace`.
+
+**Switch over.** Point the site at Supabase, locally in `.env` and on the host under its environment variables:
+`DATABASE_URL` (on Vercel use the *Transaction pooler* string, port 6543), `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`,
+`S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, and keep `PAYLOAD_SECRET` the same everywhere. Redeploy.
+
+**Back up.** `npm run db:backup` saves the database as one SQLite file plus every image into `backups/<date>/`
+(or `BACKUP_DIR`, e.g. a Google Drive folder). The site runs straight from a backup (`DATABASE_URL=file:…/outerverse.db`),
+and `npm run db:copy -- --from file:…/outerverse.db --to <postgres url>` puts it back into any Postgres.
+After changing collections or blocks, run `npx payload migrate` against Supabase before deploying.
+
+**Keep the tables private.** Supabase offers every table to its public web API. `db:move` switches on row level
+security for all of them, but tables added later by migrations start open. Simplest: turn the Data API off
+(Project settings → Data API). The CMS never uses it; it talks to Postgres directly.
+
 ---
 
 ## Changing the content model

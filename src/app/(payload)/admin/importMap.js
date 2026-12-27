@@ -29,6 +29,7 @@ import { default as default_7b77c0a8bf5649eadd846d28c5d927eb } from '../../../co
 import { default as default_d7dd6c791c113ce8ff240c7282294e70 } from '../../../components/admin/NavBrand'
 import { default as default_16b88e9b8c48e393fa86591406efd08f } from '../../../components/admin/Dashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -62,5 +63,6 @@ export const importMap = {
   "/components/admin/LoginIntro#default": default_7b77c0a8bf5649eadd846d28c5d927eb,
   "/components/admin/NavBrand#default": default_d7dd6c791c113ce8ff240c7282294e70,
   "/components/admin/Dashboard#default": default_16b88e9b8c48e393fa86591406efd08f,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }
