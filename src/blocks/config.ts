@@ -16,21 +16,21 @@ const metricFields = [
 export const HeroRing: Block = {
   slug: 'heroRing',
   admin: { disableBlockName: true },
-  labels: { singular: 'Hero with 3D ring', plural: 'Heroes with 3D ring' },
+  labels: { singular: 'Home hero', plural: 'Home heroes' },
   fields: [
     { name: 'pill', type: 'text', admin: { hidden: true } },
     headingField('We build AI products that businesses run on.'),
-    { name: 'subheading', type: 'textarea', admin: { description: 'One or two short sentences. On wide screens it sits beside the second line of the heading.' } },
+    { name: 'subheading', type: 'textarea', admin: { description: 'One or two short sentences under the heading. Leave empty for just the heading and button.' } },
     {
       name: 'services',
       type: 'relationship',
       relationTo: 'services',
       hasMany: true,
-      admin: { description: 'Services on the spinning ring. Leave empty to show all services, in their order (10–14 works best). Edit them under Content → Services.' },
+      admin: { hidden: true },
     },
     { name: 'ringHeading', type: 'text', admin: { hidden: true } },
     { name: 'ringText', type: 'text', admin: { hidden: true } },
-    { name: 'dragHint', type: 'text', defaultValue: 'DRAG TO SPIN' },
+    { name: 'dragHint', type: 'text', defaultValue: 'DRAG TO SPIN', admin: { hidden: true } },
     {
       name: 'stats',
       type: 'array',
