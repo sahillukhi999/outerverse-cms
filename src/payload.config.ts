@@ -2,7 +2,7 @@ import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { s3Storage } from '@payloadcms/storage-s3'
 import { netlifyBlobsStorage } from './lib/netlifyBlobs'
-import { payloadSecret, resolvedDbUrl, serverUrl, useNetlifyBlobs } from './lib/env'
+import { onVercel, payloadSecret, resolvedDbUrl, serverUrl, useNetlifyBlobs } from './lib/env'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -89,7 +89,12 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: usePostgres
     ? postgresAdapter({
-        pool: { connectionString: dbUrl, max: 5 },
+        // On Vercel many copies of the site run at once, each with its own pool, so DATABASE_URL there must be
+        // Supabase's transaction pooler (port 6543): the session pooler (5432) refuses the 16th client, which
+        // shows up as "This page couldn't load". Idle connections are let go quickly.
+        pool: onVercel
+          ? { connectionString: dbUrl, max: 5, idleTimeoutMillis: 5000, connectionTimeoutMillis: 10000 }
+          : { connectionString: dbUrl, max: 5 },
         // Tables come from the migrations in src/migrations: Vercel runs them before each build (npm run vercel-build);
         // Netlify applies the same SQL from netlify/database/migrations.
         push: false,

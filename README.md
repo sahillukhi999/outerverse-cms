@@ -101,8 +101,13 @@ Then `npm run db:move`. It creates the tables, copies every row (same IDs), uplo
 counts. It refuses to touch a database that already has data unless you add `-- --replace`.
 
 **Switch over.** Point the site at Supabase, locally in `.env` and on the host under its environment variables:
-`DATABASE_URL` (on Vercel use the *Transaction pooler* string, port 6543), `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`,
-`S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, and keep `PAYLOAD_SECRET` the same everywhere. Redeploy.
+`DATABASE_URL`, `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, and keep
+`PAYLOAD_SECRET` the same everywhere. Redeploy.
+
+On Vercel, `DATABASE_URL` must be the *Transaction pooler* string (port **6543**). The session pooler (5432) accepts
+only 15 clients, and a few copies of the site running at once use them up: pages then fail at random with
+"This page couldn't load" and work on retry. Do not copy `NEXT_PUBLIC_SERVER_URL` from a local `.env` to the host;
+without it the site uses its Vercel address.
 
 **Back up.** `npm run db:backup` saves the database as one SQLite file plus every image into `backups/<date>/`
 (or `BACKUP_DIR`, e.g. a Google Drive folder). The site runs straight from a backup (`DATABASE_URL=file:…/outerverse.db`),
