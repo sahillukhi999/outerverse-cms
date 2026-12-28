@@ -22,6 +22,13 @@ async function getPage(slug: string) {
   return docs[0]
 }
 
+/** Every published page is built at deploy time; pages added later are built on their first visit, then cached. */
+export async function generateStaticParams() {
+  if (!isConfigured) return []
+  const { docs } = await (await getPayloadClient()).find({ collection: 'pages', limit: 200, depth: 0, select: { slug: true } })
+  return docs.filter((d) => d.slug).map((d) => ({ slug: d.slug === 'home' ? [] : d.slug!.split('/') }))
+}
+
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   if (!isConfigured) return {}
   const { slug } = await params

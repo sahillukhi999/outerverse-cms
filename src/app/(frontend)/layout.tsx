@@ -9,9 +9,10 @@ import { SiteEffects } from '@/components/SiteEffects'
 import { SetupNeeded } from '@/components/SetupNeeded'
 import { isConfigured } from '@/lib/env'
 
-// Render every request from the database: on Netlify the tables are created after the build,
-// and content edits should show immediately.
-export const dynamic = 'force-dynamic'
+// Pages are built once and served from the cache. Saving anything in the admin clears the whole cache
+// (revalidateSite in fields/shared.ts), so edits still show on the next visit; the hour is only a safety net
+// for changes made outside the admin, such as npm run sync:content.
+export const revalidate = 3600
 
 export async function generateMetadata(): Promise<Metadata> {
   if (!isConfigured) return { title: 'Finish setting up' }

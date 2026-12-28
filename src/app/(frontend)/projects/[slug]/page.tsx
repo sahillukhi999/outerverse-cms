@@ -15,6 +15,13 @@ async function getProject(slug: string) {
   return docs[0]
 }
 
+/** Every project page is built at deploy time; projects added later are built on their first visit, then cached. */
+export async function generateStaticParams() {
+  if (!isConfigured) return []
+  const { docs } = await (await getPayloadClient()).find({ collection: 'projects', limit: 500, depth: 0, select: { slug: true } })
+  return docs.filter((d) => d.slug).map((d) => ({ slug: d.slug! }))
+}
+
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   if (!isConfigured) return {}
   const p = await getProject((await params).slug)

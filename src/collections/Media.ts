@@ -20,6 +20,12 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
+    // Let Vercel's edge keep images close to visitors instead of fetching each one from storage on every view.
+    // The edge refreshes its copy in the background once a day, so a replaced image still shows up.
+    modifyResponseHeaders: ({ headers }) => {
+      headers.set('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=2592000')
+      return headers
+    },
     mimeTypes: ['image/*'],
     focalPoint: true,
     imageSizes: [
