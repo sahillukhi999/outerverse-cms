@@ -32,7 +32,7 @@ export function FooterMark({ text }: { text: string }) {
       const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2)
       const m = Math.hypot(dx, dy) || 1, k = Math.min(1, m / 140)
       eyes.classList.add('track')
-      eyes.style.transform = `translate(${((dx / m) * k * 0.045).toFixed(3)}em, ${((dy / m) * k * 0.085).toFixed(3)}em)`
+      eyes.style.transform = `translate(${((dx / m) * k * 0.07).toFixed(3)}em, ${((dy / m) * k * 0.085).toFixed(3)}em)`
     }
     const io = new IntersectionObserver(([e]) => {
       el.classList.toggle('live', e.isIntersecting)
