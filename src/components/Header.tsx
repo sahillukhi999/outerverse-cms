@@ -13,7 +13,10 @@ type Props = {
   projectCount: number
 }
 
-const CLOSED = { w: 185, h: 32 }
+const CLOSED = { w: 204, h: 40 }
+/** Height at the top of a page, where the notch rests wide enough to show the page links. */
+const BAR_H = 44
+const BAR_MIN_SCREEN = 641
 const PANEL_MAX = 540
 /** The two curved shoulders (19px each) sit outside the panel. */
 const SHOULDERS = 38
@@ -36,6 +39,16 @@ function notchPath(w: number, h: number, open: number) {
     `L${w - s} ${s}Q${w - s} 0 ${w} 0Z`,
   ]
   return p.join('')
+}
+
+/** Whether the page behind the notch is dark there, so the notch can switch to white. */
+function darkBehind(root: HTMLElement) {
+  for (const el of document.elementsFromPoint(innerWidth / 2, CLOSED.h / 2)) {
+    if (root.contains(el) || el.closest('#loader')) continue
+    const [r, g, b, a = 1] = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || []).map(Number)
+    if (a > 0.5) return 0.299 * r + 0.587 * g + 0.114 * b < 90
+  }
+  return false
 }
 
 /** The visitor's own local time. Empty until mounted, because the server cannot know their time zone. */
@@ -62,6 +75,8 @@ const Icon = ({ d }: { d: string }) => (
 /** Site-wide navigation: a notch at the top centre that springs open on hover, tap or keyboard focus. */
 export function Header({ siteName, logoUrl, nav, button, email, projectCount }: Props) {
   const [open, setOpen] = useState(false)
+  const [wide, setWide] = useState(false)
+  const [dark, setDark] = useState(false)
   const [copied, setCopied] = useState(false)
   const { time, zone, place } = useLocalTime()
   const pathname = usePathname()
@@ -69,8 +84,11 @@ export function Header({ siteName, logoUrl, nav, button, email, projectCount }: 
   const rootRef = useRef<HTMLElement>(null)
   const pathRef = useRef<SVGPathElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const mainRef = useRef<HTMLDivElement>(null)
   const tapRef = useRef<HTMLButtonElement>(null)
   const openRef = useRef(false)
+  const wideRef = useRef(false)
+  const pressedOpen = useRef(false)
   const wakeRef = useRef<() => void>(() => {})
   const closeTimer = useRef(0)
   const copyTimer = useRef(0)
@@ -92,7 +110,7 @@ export function Header({ siteName, logoUrl, nav, button, email, projectCount }: 
   }, [show])
   /** Close from inside the panel, handing keyboard focus back to the notch without reopening it. */
   const collapse = () => {
-    if (rootRef.current?.contains(document.activeElement)) {
+    if (!wideRef.current && rootRef.current?.contains(document.activeElement)) {
       ignoreFocus.current = true
       tapRef.current?.focus({ preventScroll: true })
       ignoreFocus.current = false
@@ -104,7 +122,47 @@ export function Header({ siteName, logoUrl, nav, button, email, projectCount }: 
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => show(false), [pathname, show])
 
-  // Spring that drives width, height, outline and panel fade together.
+  // At the top of a page the notch rests wide, with the page links showing; it shrinks to a "Menu" button on scroll.
+  useEffect(() => {
+    let timer = 0, ready = false
+    const update = () => {
+      timer = 0
+      if (rootRef.current) setDark(darkBehind(rootRef.current))
+      const next = ready && scrollY < 60 && innerWidth >= BAR_MIN_SCREEN
+      if (next === wideRef.current) return
+      wideRef.current = next
+      setWide(next)
+      wakeRef.current()
+    }
+    const queue = () => { timer ||= window.setTimeout(update, 90) }
+    // Widens just after it has dropped into view, so visitors see it unfold.
+    let intro = 0
+    const start = () => {
+      clearTimeout(intro)
+      intro = window.setTimeout(() => { ready = true; update() }, document.body.classList.contains('no-loader') ? 500 : 2000)
+    }
+    queue()
+    if (document.body.classList.contains('loaded')) start()
+    addEventListener('site:loaded', start)
+    addEventListener('scroll', queue, { passive: true })
+    addEventListener('resize', queue)
+    return () => {
+      clearTimeout(timer)
+      clearTimeout(intro)
+      removeEventListener('site:loaded', start)
+      removeEventListener('scroll', queue)
+      removeEventListener('resize', queue)
+    }
+  }, [])
+
+  // A new page may start on a different background.
+  useEffect(() => {
+    const check = () => { if (rootRef.current) setDark(darkBehind(rootRef.current)) }
+    const ids = [60, 700].map((ms) => window.setTimeout(check, ms))
+    return () => ids.forEach(clearTimeout)
+  }, [pathname])
+
+  // Two springs, one for width and one for height, drive the size, outline and fades together.
   useEffect(() => {
     const root = rootRef.current, path = pathRef.current, panel = panelRef.current
     if (!root || !path || !panel) return
@@ -112,34 +170,39 @@ export function Header({ siteName, logoUrl, nav, button, email, projectCount }: 
     const still = matchMedia('(prefers-reduced-motion: reduce)')
     const omega = (2 * Math.PI) / 0.42
     const damping = 0.78
-    let x = openRef.current ? 1 : 0, v = 0, raf = 0, last = 0
+    const width = { x: 0, v: 0 }, height = { x: 0, v: 0 }
+    let raf = 0, last = 0
     let full = { w: PANEL_MAX + SHOULDERS, h: 166 }
 
     const draw = () => {
-      const w = lerp(CLOSED.w, full.w, x), h = lerp(CLOSED.h, full.h, x)
+      const x = width.x, y = height.x
+      const w = lerp(CLOSED.w, full.w, x), h = lerp(lerp(CLOSED.h, BAR_H, x), full.h, y)
       root.style.width = `${w.toFixed(2)}px`
       root.style.height = `${h.toFixed(2)}px`
       svg.setAttribute('viewBox', `0 0 ${w.toFixed(2)} ${h.toFixed(2)}`)
-      path.setAttribute('d', notchPath(w, h, x))
+      path.setAttribute('d', notchPath(w, h, Math.max(0, x * 0.4, y)))
       // Content only appears once there is room for it; the closed label leaves first.
-      const k = Math.max(0, Math.min(1, (x - 0.55) / 0.4))
-      const fade = k * k * (3 - 2 * k)
+      const ease = (u: number) => { const k = Math.max(0, Math.min(1, (u - 0.55) / 0.4)); return k * k * (3 - 2 * k) }
+      const fade = ease(x)
       panel.style.opacity = fade.toFixed(3)
       panel.style.filter = fade < 1 ? `blur(${((1 - fade) * 6).toFixed(2)}px)` : ''
       panel.style.transform = `translateX(-50%) scale(${(0.94 + 0.06 * fade).toFixed(4)})`
+      if (mainRef.current) mainRef.current.style.opacity = ease(y).toFixed(3)
       if (tapRef.current) tapRef.current.style.opacity = Math.max(0, Math.min(1, 1 - x / 0.3)).toFixed(3)
     }
     const step = (now: number) => {
-      const target = openRef.current ? 1 : 0
+      const goals: [typeof width, number][] = [[width, openRef.current || wideRef.current ? 1 : 0], [height, openRef.current ? 1 : 0]]
       let dt = Math.min(0.1, last ? (now - last) / 1000 : 1 / 60)
       last = now
       for (; dt > 0; dt -= 1 / 240) {
         const t = Math.min(dt, 1 / 240)
-        v += (omega * omega * (target - x) - 2 * damping * omega * v) * t
-        x += v * t
+        for (const [s, target] of goals) {
+          s.v += (omega * omega * (target - s.x) - 2 * damping * omega * s.v) * t
+          s.x += s.v * t
+        }
       }
-      const settled = still.matches || (Math.abs(target - x) < 0.001 && Math.abs(v) < 0.01)
-      if (settled) { x = target; v = 0 }
+      const settled = still.matches || goals.every(([s, target]) => Math.abs(target - s.x) < 0.001 && Math.abs(s.v) < 0.01)
+      if (settled) for (const [s, target] of goals) { s.x = target; s.v = 0 }
       draw()
       raf = settled ? 0 : requestAnimationFrame(step)
       if (settled) last = 0
@@ -189,7 +252,8 @@ export function Header({ siteName, logoUrl, nav, button, email, projectCount }: 
     <header
       id="hdr"
       ref={rootRef}
-      className={open ? 'open' : undefined}
+      className={[open && 'open', wide && 'wide', dark && 'on-dark'].filter(Boolean).join(' ') || undefined}
+      onPointerDownCapture={() => { pressedOpen.current = openRef.current }}
       onPointerEnter={(e) => { if (hoverDriven(e)) show(true) }}
       onPointerLeave={(e) => { if (hoverDriven(e)) closeSoon() }}
       onFocus={() => { if (!ignoreFocus.current) show(true) }}
@@ -200,12 +264,12 @@ export function Header({ siteName, logoUrl, nav, button, email, projectCount }: 
         <path ref={pathRef} d={notchPath(CLOSED.w, CLOSED.h, 0)} />
       </svg>
 
-      <button ref={tapRef} type="button" className="nt-tap" aria-expanded={open} aria-controls="nt-panel" aria-label="Open menu" onClick={() => show(true)}>
+      <button ref={tapRef} type="button" className="nt-tap" aria-expanded={open} aria-controls="nt-panel" inert={wide && !open} onClick={() => show(true)}>
         <span className="nt-tap-name">{siteName}</span>
-        <span className="nt-tap-time">{time || '--:--'}{zone.length <= 5 && ` ${zone}`}</span>
+        <span className="nt-tap-menu">Menu <i aria-hidden="true" /></span>
       </button>
 
-      <div id="nt-panel" ref={panelRef} className="nt-panel" inert={!open}>
+      <div id="nt-panel" ref={panelRef} className="nt-panel" inert={!open && !wide}>
         <div className="nt-top">
           <SmartLink href="/" className="nt-tab nt-brand" aria-label={`${siteName} home`} aria-current={pathname === '/' ? 'page' : undefined}>
             {logoUrl && <img src={logoUrl} alt="" />}
@@ -218,12 +282,14 @@ export function Header({ siteName, logoUrl, nav, button, email, projectCount }: 
               </SmartLink>
             ))}
           </nav>
-          <button type="button" className="nt-shut" aria-label="Close menu" onClick={collapse}>
-            <Icon d="M12 19V5M6 11l6-6 6 6" />
+          <button type="button" className="nt-shut" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
+            // Focus opens the notch before the click lands, so go by how it was when pressed.
+            onClick={(e) => (e.detail && !pressedOpen.current ? show(true) : collapse())}>
+            <Icon d="M6 9l6 6 6-6" />
           </button>
         </div>
 
-        <div className="nt-main">
+        <div className="nt-main" ref={mainRef} inert={!open}>
           <div className="nt-clock">
             <p className="nt-time"><time>{time || '--:--'}</time><small>{zone}</small></p>
             <p className="nt-where">{place ? `Your local time, ${place}` : 'Your local time'}</p>
