@@ -1,6 +1,9 @@
 import type { SiteSetting } from '@/payload-types'
 import { ArrowUpRight, Lines, SmartLink } from './ui'
 import { flags } from './blocks/LocationArt'
+import { FooterMark, OfficeTime } from './FooterLive'
+
+const ZONES: Record<string, string> = { in: 'Asia/Kolkata', gb: 'Europe/London', jo: 'Asia/Amman', ae: 'Asia/Dubai' }
 
 function splitHeading(text: string): { lead: string; main: string } | null {
   const clean = text.trim()
@@ -56,7 +59,7 @@ export function Footer({ s }: { s: SiteSetting }) {
           {(ctaLabel || s.email) && (
             <div className="cta-actions">
               {ctaLabel && (
-                <SmartLink href={ctaUrl} className="btn btn-w">
+                <SmartLink href={ctaUrl} className="btn btn-o">
                   {ctaLabel} <ArrowUpRight />
                 </SmartLink>
               )}
@@ -72,14 +75,17 @@ export function Footer({ s }: { s: SiteSetting }) {
           <div className="wrap fl">
             {s.footerLocations.map((l, i) => (
               <div key={l.id || i} className="fl-tile">
-                <svg className="fl-flag" viewBox="0 0 60 60" role="img" aria-label={`${l.country || l.city} flag`}>
-                  <clipPath id={`ff-${i}`}>
-                    <circle cx="30" cy="30" r="30" />
-                  </clipPath>
-                  <g clipPath={`url(#ff-${i})`}>{flags[l.flag || 'in']}</g>
-                </svg>
                 <b>{l.city}</b>
-                {l.country && <span>{l.country}</span>}
+                <OfficeTime zone={ZONES[l.flag || 'in']} />
+                <span className="fl-where">
+                  <svg className="fl-flag" viewBox="0 0 60 60" aria-hidden="true">
+                    <clipPath id={`ff-${i}`}>
+                      <circle cx="30" cy="30" r="30" />
+                    </clipPath>
+                    <g clipPath={`url(#ff-${i})`}>{flags[l.flag || 'in']}</g>
+                  </svg>
+                  {l.country}
+                </span>
               </div>
             ))}
           </div>
@@ -95,7 +101,7 @@ export function Footer({ s }: { s: SiteSetting }) {
           </nav>
           {!s.footerLocations?.length && s.location && <span>{s.location}</span>}
         </div>
-        {s.bigText && <div className="wrap big-mark">{s.bigText}</div>}
+        {s.bigText && <FooterMark text={s.bigText} />}
       </footer>
     </>
   )
