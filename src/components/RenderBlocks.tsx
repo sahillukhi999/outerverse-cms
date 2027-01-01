@@ -1,6 +1,7 @@
 import React from 'react'
 import type { LayoutBlock } from './blocks/types'
 import { HeroRing } from './blocks/HeroRing'
+import { MetaPartner } from './MetaPartner'
 import { About } from './blocks/About'
 import { SlidingText } from './blocks/SlidingText'
 import { Services } from './blocks/Services'
@@ -47,7 +48,7 @@ export function RenderBlocks({ blocks, pageSlug }: { blocks?: LayoutBlock[] | nu
       {blocks.map((b, i) => {
         const key = b.id || i
         switch (b.blockType) {
-          case 'heroRing': return <HeroRing key={key} block={b} />
+          case 'heroRing': return <React.Fragment key={key}><HeroRing block={b} /><MetaPartner /></React.Fragment>
           case 'about': return <About key={key} block={b} />
           case 'slidingText': return <SlidingText key={key} block={b} />
           case 'services': return <Services key={key} block={b} />

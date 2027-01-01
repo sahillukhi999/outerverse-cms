@@ -2045,13 +2045,6 @@ body.loaded header {
   transition-delay: var(--d, 0s)
 }
 
-h2[data-reveal],
-h3[data-reveal],
-.center[data-reveal] {
-  filter: blur(8px);
-  transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1), filter .9s ease
-}
-
 [data-reveal].in {
   opacity: 1;
   transform: none;
@@ -10461,5 +10454,197 @@ body.loaded .lg-privacy [data-reveal]:not(.in) .lg-key {
 
   .lg-key {
     transition: none
+  }
+}
+
+/* ================= Meta partnership ================= */
+.mp {
+  padding: clamp(72px, 9vw, 136px) 0
+}
+
+.mp-in {
+  display: grid;
+  justify-items: center;
+  gap: clamp(28px, 3.4vw, 48px);
+  text-align: center
+}
+
+.mp-duo {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3.4vw, 48px)
+}
+
+.mp-duo img {
+  width: auto;
+  height: clamp(58px, 7vw, 96px)
+}
+
+.mp-duo img:last-child {
+  height: clamp(66px, 8vw, 110px)
+}
+
+.mp-swap {
+  flex: none;
+  width: clamp(32px, 3.8vw, 52px);
+  fill: none;
+  stroke: #8A8A84;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.mp h2 {
+  font-family: var(--display);
+  font-size: clamp(40px, 5.6vw, 76px);
+  line-height: 1;
+  letter-spacing: -.03em;
+  font-weight: 500;
+  text-wrap: balance
+}
+
+.mp-ticks {
+  display: inline-block;
+  width: 1.05em;
+  height: .65em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 6.5
+}
+
+.mp-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px
+}
+
+.mp-line .mp-ticks {
+  width: 19px;
+  height: 12px;
+  margin: 0
+}
+
+.lib-meta {
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #6b4a36
+}
+
+/* ================= Quiet motion, shared by every page ================= */
+
+/* FAQ answers ease open where the browser can animate to an automatic height */
+:root {
+  interpolate-size: allow-keywords
+}
+
+@media (prefers-reduced-motion:no-preference) {
+
+  /* press: everything clickable gives a little under the finger */
+  .btn,
+  .lib-tab,
+  .ct-list button,
+  .faq-list summary span {
+    transition-property: background-color, color, border-color, transform, scale;
+    transition-duration: .25s, .25s, .25s, .25s, .35s;
+    transition-timing-function: ease, ease, ease, ease, cubic-bezier(.3, 1.6, .5, 1)
+  }
+
+  .btn:active,
+  .lib-tab:active,
+  .ct-list button:active {
+    scale: .96;
+    transition-duration: .25s, .25s, .25s, .25s, .08s
+  }
+
+  /* hover: the arrow flies off and a new one arrives */
+  @media (hover:hover) {
+    :is(.btn, .wt-card):hover svg path[d^="M3 11"] {
+      animation: arrow-pass .5s cubic-bezier(.6, 0, .2, 1)
+    }
+  }
+
+  @keyframes arrow-pass {
+    49% {
+      transform: translate(14px, -14px)
+    }
+
+    50% {
+      transform: translate(-14px, 14px)
+    }
+
+    100% {
+      transform: none
+    }
+  }
+
+  .faq-list details::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height .45s cubic-bezier(.3, .8, .2, 1), opacity .3s, content-visibility .45s allow-discrete
+  }
+
+  .faq-list details[open]::details-content {
+    height: auto;
+    opacity: 1
+  }
+}
+
+/* scroll: headings rise from behind an edge, photos settle into their frames */
+@media (prefers-reduced-motion:no-preference) and (scripting:enabled) {
+  [data-reveal] .h2,
+  .mp-in h2 {
+    clip-path: inset(-.1em -.1em 100%);
+    translate: 0 .35em;
+    transition: clip-path 1s cubic-bezier(.16, 1, .3, 1) .08s, translate 1s cubic-bezier(.16, 1, .3, 1) .08s
+  }
+
+  [data-reveal].in .h2,
+  .mp-in.in h2 {
+    clip-path: inset(-.1em -.3em -.25em -.1em);
+    translate: 0
+  }
+
+  .ashort-team .ph img,
+  .proj-cover[data-reveal] img {
+    scale: 1.14;
+    transition: transform .8s cubic-bezier(.2, .8, .2, 1), scale 1.5s cubic-bezier(.16, 1, .3, 1) var(--d, 0s)
+  }
+
+  .ashort-team .in .ph img,
+  .proj-cover.in img {
+    scale: 1
+  }
+
+  /* the two marks come together, then the arrows between them draw */
+  .mp-duo img {
+    opacity: 0;
+    translate: -28px 0;
+    transition: opacity .7s ease .1s, translate 1.1s cubic-bezier(.16, 1, .3, 1) .1s
+  }
+
+  .mp-duo img:last-child {
+    translate: 28px 0
+  }
+
+  .mp-in.in .mp-duo img {
+    opacity: 1;
+    translate: 0
+  }
+
+  .mp-swap path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1
+  }
+
+  .mp-in.in .mp-swap path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset .8s cubic-bezier(.6, 0, .2, 1) .7s
+  }
+
+  .mp-in.in .mp-swap path+path {
+    transition-delay: 1.1s
   }
 }

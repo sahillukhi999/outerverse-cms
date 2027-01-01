@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { MetaLine } from './MetaPartner'
 import { ArrowUpRight, SmartLink } from './ui'
 
 export type LibraryProduct = {
@@ -89,6 +90,7 @@ export function ProductLibrary({ name, intro, maker, items }: { name: string; in
               <p>{p.summary}</p>
               {!!p.points.length && <ul>{p.points.map((t) => <li key={t}>{t}</li>)}</ul>}
               {p.link && <SmartLink href={p.link} className="btn btn-o">{p.linkLabel} <ArrowUpRight /></SmartLink>}
+              {/^autotalk$/i.test(p.name.trim()) && <MetaLine className="lib-meta" />}
             </div>
             <div className="lib-shot"><img src={p.imageUrl} alt={p.imageAlt} loading="lazy" /></div>
           </article>,
